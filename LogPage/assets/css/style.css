@@ -1,0 +1,186 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+}
+
+/* ============================================================
+   TRANG ĐĂNG KÝ (dangky.html)
+   - Chỉ có 1 <form> là con trực tiếp của <body>
+   - Dùng body > form để căn giữa, không ảnh hưởng auth.html
+   ============================================================ */
+body > form {
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   TRANG ĐĂNG NHẬP (auth.html) — layout 2 cột
+   ============================================================ */
+.auth {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Cột trái --- */
+.auth-left {
+    flex: 1;
+    background: #4f46e5;
+    color: #fff;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+
+    background-image: url('../images/background-auth.jpg');
+    background-repeat: no-repeat;
+    /* background-position: center; */
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.brand:hover { text-decoration: none; }
+
+/* Đẩy .auth-label ra giữa theo chiều dọc */
+.auth-label {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.auth-label .slogan {
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    opacity: 0.85;
+}
+
+.auth-label h2 {
+    margin: 0 0 20px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.auth-label p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Cột phải --- */
+.auth-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #fff;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-form h1 {
+    margin: 0 0 20px;
+    font-size: 26px;
+}
+
+/* ============================================================
+   FIELDSET / LEGEND
+   - dangky.html: legend hiển thị như tiêu đề form
+   - auth.html: đã có h1 nên ẩn legend
+   ============================================================ */
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0; /* cần cho fieldset trên Firefox */
+}
+
+legend {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.auth-form legend { display: none; }
+
+/* ============================================================
+   Ô INPUT
+   ============================================================ */
+.input-form { margin-bottom: 16px; }
+
+.input-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-form input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-form input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ============================================================
+   THÔNG BÁO LỖI
+   - JS sẽ tạo <small class="error"> dưới mỗi ô input
+   ============================================================ */
+.error {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+/* ============================================================
+   NÚT SUBMIT
+   ============================================================ */
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    color: #fff;
+    background: #4f46e5;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn:hover { 
+    color: #4f46e5;
+    background: #d3d2e1; }
+

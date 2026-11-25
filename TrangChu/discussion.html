@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thảo luận - StudySupporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="trangchu.html" title="Trang chủ">@</a>
+    <nav>
+      <a href="trangchu.html" title="Trang chủ" aria-label="Trang chủ">⌂</a>
+      <a href="discussion.html" title="Thảo luận" aria-label="Thảo luận">＋</a>
+      <a href="user-profile.html" title="Cá nhân" aria-label="Cá nhân">♙</a>
+      <a href="../LogPage/auth.html" data-logout title="Đăng xuất" aria-label="Đăng xuất">⇥</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Thảo luận</h1>
+    </header>
+    <section class="feed">
+      <div class="form-box">
+        <h2>Tạo bài thảo luận</h2>
+        <form id="discussion-form">
+          <label for="title">Chủ đề</label>
+          <input id="title" name="title" type="text" placeholder="Ví dụ: Ôn thi Lập trình mạng">
+
+          <label for="content">Nội dung</label>
+          <textarea id="content" name="content" rows="5" placeholder="Viết câu hỏi hoặc chia sẻ của bạn..."></textarea>
+
+          <label for="scope">Phạm vi hiển thị</label>
+          <select id="scope" name="scope">
+            <option value="Public">Public</option>
+            <option value="Friends">Friends</option>
+            <option value="Only Me">Only Me</option>
+          </select>
+
+          <label for="mediaUrl">Liên kết ảnh hoặc video</label>
+          <input id="mediaUrl" name="mediaUrl" type="url" placeholder="https://...">
+          <button class="button" type="submit">Đăng bài</button>
+        </form>
+        <p class="muted">Bài mới sẽ chờ kiểm duyệt; bạn vẫn có thể xem bài của mình.</p>
+      </div>
+
+      <h2 class="section-title">Bài thảo luận</h2>
+      <div id="discussion-list"></div>
+    </section>
+  </main>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/disscussion.js"></script>
+</body>
+
+</html>
