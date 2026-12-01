@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài liệu</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/kiemDuyet.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="thaoLuan.html">Thảo luận</a>
+        <a href="taiLieu.html">Tài liệu</a>
+        <span id="link-kiemDuyet" style="display: none">
+          <a href="kiemDuyet.html">Kiểm duyệt</a>
+          <a href="baoCao.html">Báo cáo</a>
+          <a href="thongKe.html">Thống kê</a>
+        </span>
+        <span id="user-info"></span>
+      </nav>
+    </header>
+    <main class="container-b">
+        <h1>Tài liệu học tập</h1>
+        <p id="login-hint" class="khung-noi-dung" style="display: none;">Bạn chưa đăng nhập. <a href="dangNhap.html">Đăng nhập</a> để chia sẻ và lưu tài liệu.</p>
+        <section id="share-section" class="khung-noi-dung">
+            <form id="form-taiLieu">
+                <fieldset>
+                    <legend>Chia sẻ tài liệu</legend>
+
+                    <label for="tenTaiLieu">Tên tài liệu:</label>
+                    <input type="text" id="tenTaiLieu" name="tenTaiLieu" required />
+
+                    <label for="moTaTaiLieu">Mô tả tài liệu:</label>
+                    <textarea id="moTaTaiLieu" name="moTaTaiLieu" required></textarea>
+
+                    <label for="linkTaiLieu">Link tài liệu:</label>
+                    <input type="url" id="linkTaiLieu" name="linkTaiLieu" required />
+                    
+                    <div class="form-row">
+                        <div>
+                            <label for="loaiTaiLieu">Loại tài liệu:</label>
+                            <select id="loaiTaiLieu">
+                                <option value="document">Tài liệu</option>
+                                <option value="video">Video</option>
+                                <option value="image">Hình ảnh</option>
+                                <option value="link">Liên kết </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="phamViChiaSe">Phạm vi chia sẻ:</label>
+                            <select id="phamViChiaSe">
+                                <option value="public">Công khai</option>
+                                <option value="friends">Bạn bè</option>
+                                <option value="private">Riêng tư</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Chia sẻ</button>
+                    
+                </fieldset>
+                </form>
+                </section>
+
+                <section class="khung-noi-dung">
+                    <div class="thanh-bo-loc">
+                        <div class="timKiem">
+                            <label for="timKiemTaiLieu">Tìm kiếm tài liệu:</label>
+                            <input type="text" id="timKiemTaiLieu" placeholder="Nhập từ khóa..." />
+                        </div>
+                        <div>
+                            <label for="boLocLoaiTaiLieu">Lọc theo loại:</label>
+                            <select id="boLocLoaiTaiLieu">
+                                <option value="all">Tất cả</option>
+                                <option value="document">Tài liệu</option>
+                                <option value="video">Video</option>
+                                <option value="image">Hình ảnh</option>
+                                <option value="link">Liên kết</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="boLocPhamViChiaSe">Lọc theo phạm vi:</label>
+                            <select id="boLocPhamViChiaSe">
+                                <option value="all">Tất cả</option>
+                                <option value="public">Công khai</option>
+                                <option value="friends">Bạn bè</option>
+                                <option value="private">Riêng tư</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sapXep">Sắp xếp theo:</label>
+                            <select id="sapXep">
+                                <option value="newest">Mới nhất</option>
+                                <option value="oldest">Cũ nhất</option>
+                                <option value="name">Tên(A → Z)</option>
+                            </select>
+                        </div>              
+                    </div>
+
+                    <div class="check-row">
+                        <label><input type="checkbox" id="only-saved" /> Chỉ hiển thị tài liệu đã lưu</label>
+                        <label><input type="checkbox" id="only-shared" /> Chỉ hiển thị tài liệu đã chia sẻ</label>
+
+                    </div>
+
+                </section>
+
+                <div class="resultCount" id="resultCount"></div>
+                <ul id="list"></ul>
+                
+
+        
+    </main>
+    <script src="js/taiLieu.js"></script>
+  </body>
+</html>

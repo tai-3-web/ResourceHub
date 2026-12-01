@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/baoCao.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="thaoLuan.html">Thảo luận</a>
+        <a href="taiLieu.html">Tài liệu</a>
+        <span id="link-kiemDuyet" style="display: none">
+          <a href="kiemDuyet.html">Kiểm duyệt</a>
+          <a href="baoCao.html">Báo cáo</a>
+          <a href="thongKe.html">Thống kê</a>
+        </span>
+        <span id="user-info"></span>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Xử lý báo cáo</h1>
+      <section class="panel table-wrap">
+        <table>
+          <caption>
+            Bài đang bị báo cáo
+          </caption>
+          <thead>
+            <tr>
+              <th>Bài viết</th>
+              <th>Tác giả</th>
+              <th>Trạng thái bài</th>
+              <th>Số báo cáo</th>
+              <th>Lý do</th>
+              <th>Xử lý</th>
+            </tr>
+          </thead>
+          <tbody id="baoCao"></tbody>
+        </table>
+      </section>
+
+      <h2>Báo cáo đã xử lý</h2>
+      <section class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bài viết</th>
+              <th>Lý do</th>
+              <th>Người báo cáo</th>
+              <th>Thời gian báo cáo</th>
+              <th>Kết quả</th>
+            </tr>
+          </thead>
+          <tbody id="daBaoCao"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="js/baoCao.js"></script>
+  </body>
+</html>
