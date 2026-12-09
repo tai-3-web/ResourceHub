@@ -10,6 +10,7 @@ Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên ch�
 - Thống nhất khoảng cách, hỗ trợ xuống dòng trên màn hình hẹp và đánh dấu mục đang xem trên nav.
 - Đổi `TrangChu/trangchu.html` thành `TrangChu/index.html` và cập nhật mọi liên kết liên quan.
 - Bỏ ô “Có gì mới?” và nút “Viết bài” không có chức năng ở trang chủ.
+- Trang xem không đăng nhập chỉ hiển thị Trang chủ với các bài viết công khai và liên kết Đăng nhập; bỏ liên kết Tài liệu khỏi thanh điều hướng của trang này.
 
 ## Giao diện
 
