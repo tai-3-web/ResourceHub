@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/tai_style.css">
     <link rel="stylesheet" href="css/kiemDuyet.css">
 </head>
-<body>
+<body class="moderation-page">
     <header class="header">
       <nav class="menu" aria-label="Điều hướng chính">
         <a href="../TrangChu/index.html">Trang chủ</a>
@@ -20,21 +20,28 @@
         <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
       </nav>
     </header>
-    <main>
-        <h2>Hàng chờ kiểm duyệt</h2>
-
-        <div class="panel table-wrap">
-            <label for="timeFilter">Lọc theo thời gian</label>
-            <select id="timeFilter">
-                <option value="newTime">Mới nhất</option>
-                <option value="oldTime">Cũ nhất</option>
-            </select>
-            <p class="result-kiemDuyet">Đang chờ duyệt: <strong id="count-kiemDuyet">0</strong> bài</p>
+    <main class="moderation-main">
+        <div class="moderation-heading">
+            <div>
+                <h1>Hàng chờ kiểm duyệt</h1>
+                <p>Xem nội dung và chọn cách xử lý từng bài viết.</p>
+            </div>
+            <p class="result-kiemDuyet">Đang chờ duyệt <strong id="count-kiemDuyet">0</strong> bài</p>
         </div>
-        <div class="kiemDuyet">
-            <section class="kiemDuyet kiemDuyet-table">
+
+        <div class="moderation-layout">
+            <section class="moderation-card kiemDuyet-table" aria-label="Danh sách bài chờ duyệt">
+                <div class="table-heading">
+                    <h2>Bài chờ duyệt</h2>
+                    <label for="timeFilter">Sắp xếp
+                        <select id="timeFilter">
+                            <option value="newTime">Mới nhất</option>
+                            <option value="oldTime">Cũ nhất</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="table-scroll">
                 <table>
-                    <caption>Bài chờ duyệt</caption>
                     <thead>
                         <tr>
                             <th>Tiêu đề</th>
@@ -47,10 +54,14 @@
                     </thead>
                     <tbody id="data-tbody"></tbody>
                 </table>
+                </div>
             </section>
 
-            <section class="kiemDuyet" id="hienThiChiTiet">
-                <p>Xem chi tiết</p>
+            <section class="moderation-card detail-card" aria-labelledby="detail-heading">
+                <h2 id="detail-heading">Chi tiết bài viết</h2>
+                <div id="hienThiChiTiet" aria-live="polite">
+                    <p>Chọn “Xem” ở một bài viết để đọc nội dung chi tiết.</p>
+                </div>
             </section>
         </div>
     </main>

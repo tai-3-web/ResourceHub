@@ -94,7 +94,7 @@ function hienThiDanhSachBaiChoDuyet() {
           <td>${baiViet.title}</td>
           <td>${baiViet.author}</td>
           <td>${baiViet.scope}</td>
-          <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
+          <td>${new Date(baiViet.createdAt).toLocaleString("vi-VN")}</td>
           <td><span class="priority priority-${String(baiViet.priority).toLowerCase()}">${baiViet.priority}</span></td>
           <td class="table-actions">
             <button type="button" class="detail-btn" data-action="detail" data-id="${baiViet.id}">Xem</button>
@@ -122,7 +122,7 @@ function hienThiChiTietBaiViet(maBaiViet) {
     <h3>${baiViet.title}</h3>
     <p><strong>Tác giả:</strong> ${baiViet.author}</p>
     <p><strong>Phạm vi:</strong> ${baiViet.scope}</p>
-    <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString()}</p>
+    <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString("vi-VN")}</p>
     <p><strong>Ưu tiên:</strong> ${baiViet.priority}</p>
     <p>${baiViet.content}</p>
     ${baiViet.editRequest ? `<p><strong>Yêu cầu chỉnh sửa:</strong> ${baiViet.editRequest}</p>` : ""}
