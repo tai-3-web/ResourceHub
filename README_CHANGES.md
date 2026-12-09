@@ -16,6 +16,8 @@ Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên ch�
 - Đổi nền `TrangChu` sang `#f5f5f5` như `tai_Spck`, giữ vùng nội dung màu trắng.
 - Chỉnh màu chữ, viền, nút và biểu mẫu để phù hợp nền sáng.
 - Thu gọn bố cục bài viết và phần tạo bài; đặt ô liên kết ảnh/video, phạm vi hiển thị và nút đăng bài trên một hàng khi đủ chỗ.
+- Sắp xếp lại trang Kiểm duyệt: bảng hàng chờ và khung chi tiết nằm cạnh nhau trên màn hình rộng; trên màn hình hẹp, khung chi tiết chuyển xuống dưới và bảng có thể cuộn ngang.
+- Làm rõ bộ lọc thời gian, số bài chờ duyệt, nút thao tác và nhãn mức ưu tiên; hiển thị thời gian theo định dạng tiếng Việt.
 
 ## Bài viết và bình luận
 
