@@ -1,6 +1,6 @@
 # Ghi chú thay đổi dự án
 
-Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên chỉnh sửa từ đầu đến ngày 09/12/2026. Xem `README.md` để biết phân công và cách chạy dự án.
+Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên chỉnh sửa. Xem `README.md` để biết phân công và cách chạy dự án.
 
 ## Điều hướng và cấu trúc trang
 
@@ -26,10 +26,3 @@ Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên ch�
 - Chuyển bình luận sang dạng bong bóng; chỉ hiện ô trả lời dưới bình luận khi chọn “Trả lời”.
 - Thu gọn ô nhập bình luận thành một hàng, có tùy chọn thêm liên kết ảnh/video.
 - Hiển thị trực tiếp ảnh từ URL có đuôi ảnh trong bài viết hoặc bình luận; các URL media khác vẫn mở bằng liên kết.
-
-## Trạng thái cần hoàn thiện
-
-- Bài viết mới lưu trong `posts`, còn trang kiểm duyệt dùng `pendingPosts`; cần nối hai luồng để duyệt bài thật.
-- Trang báo cáo và thống kê hiện dùng dữ liệu mẫu, chưa phản ánh đầy đủ bài viết thật.
-- Tài liệu dùng khóa `documents`, trong khi thống kê hồ sơ đang đọc các khóa khác; nút lưu tài liệu chưa có xử lý.
-- `scripts/disscussion.js` còn đoạn xóa bài viết cũ một lần theo cờ `postsCleared20261125`; cần bỏ trước khi dùng dữ liệu thật.
