@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê</title>
+    <link rel="stylesheet" href="css/tai_style.css">
+    <link rel="stylesheet" href="css/thongKe.css">
+</head>
+<body>
+    <header class="header">
+      <nav class="menu" aria-label="Điều hướng chính">
+        <a href="../TrangChu/index.html">Trang chủ</a>
+        <a href="../TrangChu/discussion.html">Thảo luận</a>
+        <a href="taiLieu.html">Tài liệu</a>
+        <a href="kiemDuyet.html">Kiểm duyệt</a>
+        <a href="baoCao.html">Báo cáo</a>
+        <a href="thongKe.html" aria-current="page">Thống kê</a>
+        <a href="../TrangChu/user-profile.html">Cá nhân</a>
+        <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
+      </nav>
+    </header>
+
+  <main>
+    <h1>Thống kê cộng đồng</h1>
+
+    <div id="thongKe" class="thongKe"></div>
+
+    <section class="panel table-wrap">
+        <table>
+            <caption>5 bài hữu ích nhất (nhiều lượt thích nhất)</caption>
+            <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Tiêu đề</th>
+                  <th>Tác giả</th>
+                  <th>Lượt thích</th>
+                  <th>Bình luận</th>
+                </tr>
+            </thead>
+            <tbody id="top-posts-body"></tbody>
+        </table>
+    </section>
+
+    <section class="panel table-wrap">
+      <table>
+        <caption>5 tài liệu được lưu nhiều nhất</caption>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Tiêu đề</th>
+            <th>Người chia sẻ</th>
+            <th>Phạm vi</th>
+            <th>Lượt lưu</th>
+          </tr>
+        </thead>
+        <tbody id="top-resources-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel table-wrap">
+      <table>
+        <caption>Bài bị báo cáo nhiều nhất</caption>
+        <thead>
+          <tr>
+            <th>Bài viết</th>
+            <th>Trạng thái bài</th>
+            <th>Tổng báo cáo</th>
+            <th>Đang mở</th>
+          </tr>
+        </thead>
+        <tbody id="reported-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/thongKe.js"></script>
+  <script src="../scripts/utils.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #1f2933;
+  line-height: 1.6;
+}
+
+a {
+  color: #0f5c6e;
+}
+
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #d8dee4;
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.header .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.header .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #1f2933;
+    font-weight: bold;
+}
+
+.header .menu a:hover,
+.header .menu a:focus-visible {
+    color: #0f5c6e;
+    text-decoration: underline;
+}
+
+.header .menu a[aria-current="page"] {
+    background: #e6f2f4;
+    color: #0f5c6e;
+}
+
+@media (max-width: 700px) {
+  .header { padding: 12px 16px; }
+}
+
+
+.item {
+  position: relative;
+  list-style: none;
+  border: 1px solid black;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: antiquewhite;
+}
+
+.btn-luuTaiLieu {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
+.btn-moTaiLieu {
+  display: inline-block;
+  margin: 10px 8px 0 0;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-moTaiLieu:hover {
+  background-color: #e6f2f4;
+  color: blue;
+}
+
+.btn-luuTaiLieu:hover {
+  background-color: #ffffff;
+  color: #0f5c6e;
+}

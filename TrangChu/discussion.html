@@ -9,15 +9,18 @@
 </head>
 
 <body>
-  <aside class="sidebar">
-    <a class="logo" href="trangchu.html" title="Trang chủ">@</a>
-    <nav>
-      <a href="trangchu.html" title="Trang chủ" aria-label="Trang chủ">⌂</a>
-      <a href="discussion.html" title="Thảo luận" aria-label="Thảo luận">＋</a>
-      <a href="user-profile.html" title="Cá nhân" aria-label="Cá nhân">♙</a>
-      <a href="../LogPage/auth.html" data-logout title="Đăng xuất" aria-label="Đăng xuất">⇥</a>
+  <header class="site-header">
+    <nav class="menu" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="discussion.html" aria-current="page">Thảo luận</a>
+      <a href="../tai_Spck/taiLieu.html">Tài liệu</a>
+      <a href="../tai_Spck/kiemDuyet.html">Kiểm duyệt</a>
+      <a href="../tai_Spck/baoCao.html">Báo cáo</a>
+      <a href="../tai_Spck/thongKe.html">Thống kê</a>
+      <a href="user-profile.html">Cá nhân</a>
+      <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
     </nav>
-  </aside>
+  </header>
 
   <main>
     <header>
@@ -31,18 +34,21 @@
           <input id="title" name="title" type="text" placeholder="Ví dụ: Ôn thi Lập trình mạng">
 
           <label for="content">Nội dung</label>
-          <textarea id="content" name="content" rows="5" placeholder="Viết câu hỏi hoặc chia sẻ của bạn..."></textarea>
+          <textarea id="content" name="content" rows="4" placeholder="Viết câu hỏi hoặc chia sẻ của bạn..."></textarea>
 
-          <label for="scope">Phạm vi hiển thị</label>
-          <select id="scope" name="scope">
-            <option value="Public">Public</option>
-            <option value="Friends">Friends</option>
-            <option value="Only Me">Only Me</option>
-          </select>
-
-          <label for="mediaUrl">Liên kết ảnh hoặc video</label>
-          <input id="mediaUrl" name="mediaUrl" type="url" placeholder="https://...">
-          <button class="button" type="submit">Đăng bài</button>
+          <div class="compose-actions">
+            <label class="media-field" for="mediaUrl"><span>Ảnh</span>
+              <input id="mediaUrl" name="mediaUrl" type="url" placeholder="Dán liên kết ảnh hoặc video">
+            </label>
+            <label class="scope-field" for="scope"><span>Hiển thị</span>
+              <select id="scope" name="scope">
+                <option value="Public">Công khai</option>
+                <option value="Friends">Bạn bè</option>
+                <option value="Only Me">Chỉ mình tôi</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Đăng bài</button>
+          </div>
         </form>
         <p class="muted">Bài mới sẽ chờ kiểm duyệt; bạn vẫn có thể xem bài của mình.</p>
       </div>
@@ -51,10 +57,10 @@
       <div id="discussion-list"></div>
     </section>
   </main>
-  <script src="../js/storage.js"></script>
-  <script src="../js/utils.js"></script>
-  <script src="../js/validation.js"></script>
-  <script src="../js/disscussion.js"></script>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
+  <script src="../scripts/validation.js"></script>
+  <script src="../scripts/disscussion.js"></script>
 </body>
 
 </html>

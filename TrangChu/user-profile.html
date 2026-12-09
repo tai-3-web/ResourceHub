@@ -7,15 +7,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <a class="logo" href="trangchu.html" title="Trang chủ">@</a>
-    <nav>
-      <a href="trangchu.html" title="Trang chủ" aria-label="Trang chủ">⌂</a>
-      <a href="discussion.html" title="Thảo luận" aria-label="Thảo luận">＋</a>
-      <a href="user-profile.html" title="Cá nhân" aria-label="Cá nhân">♙</a>
-      <a href="../LogPage/auth.html" data-logout title="Đăng xuất" aria-label="Đăng xuất">⇥</a>
+  <header class="site-header">
+    <nav class="menu" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="discussion.html">Thảo luận</a>
+      <a href="../tai_Spck/taiLieu.html">Tài liệu</a>
+      <a href="../tai_Spck/kiemDuyet.html">Kiểm duyệt</a>
+      <a href="../tai_Spck/baoCao.html">Báo cáo</a>
+      <a href="../tai_Spck/thongKe.html">Thống kê</a>
+      <a href="user-profile.html" aria-current="page">Cá nhân</a>
+      <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
     </nav>
-  </aside>
+  </header>
 
   <main>
     <header><h1>Trang cá nhân</h1></header>
@@ -57,9 +60,9 @@
       </div>
     </section>
   </main>
-  <script src="../js/storage.js"></script>
-  <script src="../js/utils.js"></script>
-  <script src="../js/validation.js"></script>
-  <script src="../js/user.js"></script>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
+  <script src="../scripts/validation.js"></script>
+  <script src="../scripts/user.js"></script>
 </body>
 </html>

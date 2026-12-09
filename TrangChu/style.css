@@ -1,49 +1,48 @@
 /* Màu nền và chữ của trang */
 body {
   margin: 0;
-  background-color: #101010;
-  color: white;
-  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #1f2933;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
 }
 
 * { box-sizing: border-box; }
 
-/* Thanh điều hướng */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 70px;
-  height: 100vh;
-  text-align: center;
-  background-color: #101010;
+/* Thanh điều hướng đầu trang, cùng bố cục với tai_Spck */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #d8dee4;
+  padding: 13px 24px;
 }
 
-.logo {
-  display: block;
-  margin-top: 25px;
-  color: white;
-  font-size: 40px;
+.site-header .menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.site-header .menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #1f2933;
   font-weight: bold;
   text-decoration: none;
 }
 
-nav {
-  margin-top: 50px;
+.site-header .menu a:hover,
+.site-header .menu a:focus-visible {
+  color: #0f5c6e;
+  text-decoration: underline;
 }
 
-nav a, .guest-nav span {
-  display: block;
-  margin: 12px;
-  padding: 7px;
-  border-radius: 10px;
-  color: white;
-  font-size: 28px;
-  text-decoration: none;
-}
-
-nav a:hover {
-  background-color: #303030;
+.site-header .menu a[aria-current="page"] {
+  background: #e6f2f4;
+  color: #0f5c6e;
 }
 
 /* Phần nội dung ở giữa */
@@ -53,7 +52,7 @@ main {
   margin: auto;
 }
 
-header {
+main > header {
   height: 72px;
   display: flex;
   align-items: center;
@@ -67,17 +66,9 @@ h1 {
 
 .feed {
   min-height: 100vh;
-  border: 1px solid #303030;
+  border: 1px solid #d8dee4;
   border-radius: 25px 25px 0 0;
-}
-
-/* Ô viết bài */
-.write {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 22px;
-  border-bottom: 1px solid #303030;
+  background-color: #ffffff;
 }
 
 .avatar {
@@ -85,28 +76,19 @@ h1 {
   height: 38px;
   border-radius: 50%;
   background-color: #8067c7;
+  color: #ffffff;
   text-align: center;
   line-height: 38px;
   font-weight: bold;
 }
 
-.write input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: none;
-  color: white;
-  font-size: 15px;
-}
-
-.write button, .button {
+.button {
   display: inline-block;
   padding: 8px 16px;
-  border: 1px solid #404040;
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
-  background: none;
-  color: white;
+  background: #f8fafc;
+  color: #1f2933;
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
@@ -116,8 +98,8 @@ h1 {
 .post {
   display: flex;
   gap: 12px;
-  padding: 20px 22px;
-  border-bottom: 1px solid #303030;
+  padding: 18px 22px;
+  border-bottom: 1px solid #d8dee4;
 }
 
 .yellow { background-color: #dba631; }
@@ -130,7 +112,7 @@ h1 {
 
 .name span {
   margin-left: 8px;
-  color: #888;
+  color: #64748b;
 }
 
 .name .more {
@@ -141,22 +123,44 @@ h1 {
   line-height: 1.5;
 }
 
+.post-content {
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+
+.post-image {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0;
+}
+
+.post-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.media-link { display: inline-block; margin: 8px 0; }
+
 .image {
   padding: 35px 20px;
-  border: 1px solid #555;
+  border: 1px solid #d8dee4;
   border-radius: 10px;
-  background-color: #242424;
+  background-color: #f8fafc;
   font-size: 20px;
 }
 
 .quote {
   padding: 15px;
-  border: 1px solid #444;
+  border: 1px solid #d8dee4;
   border-radius: 10px;
 }
 
 .quote span, .quote small, .actions {
-  color: #aaa;
+  color: #64748b;
 }
 
 .actions {
@@ -164,21 +168,23 @@ h1 {
 }
 
 /* Nút Like và Dislike */
-.reactions {
+.post-toolbar {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .reaction {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 15px;
-  border: 1px solid #444;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
   border-radius: 12px;
   background: transparent;
-  color: white;
+  color: #1f2933;
   font: inherit;
 }
 
@@ -187,20 +193,44 @@ button.reaction {
 }
 
 button.reaction:hover, button.reaction[aria-pressed="true"] {
-  background: #292929;
-  border-color: #aaa;
+  background: #e6f2f4;
+  border-color: #0f5c6e;
 }
 
 /* Biểu mẫu và các trang mới */
 .form-box {
   padding: 22px;
-  border-bottom: 1px solid #303030;
+  border-bottom: 1px solid #d8dee4;
 }
 
 .form-box h2, .section-title {
   margin: 0 0 18px;
   font-size: 19px;
 }
+
+.compose-actions {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.compose-actions label { margin: 0; }
+.compose-actions label span { display: block; margin-bottom: 5px; font-size: 13px; color: #64748b; }
+.compose-actions .media-field { flex: 1; min-width: 0; }
+.compose-actions .scope-field { width: 135px; flex: none; }
+.compose-actions .button { flex: none; margin: 0; height: 42px; }
+
+.post-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.post-controls label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.post-controls .button { margin: 0; padding: 5px 9px; }
 
 .section-title {
   padding: 20px 22px 0;
@@ -214,10 +244,10 @@ label {
 form input, form textarea, form select, .post input {
   width: 100%;
   padding: 10px;
-  border: 1px solid #444;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background: #202020;
-  color: white;
+  background: #ffffff;
+  color: #1f2933;
   font: inherit;
 }
 
@@ -226,23 +256,102 @@ form .button, .post .button {
 }
 
 .muted, .friends span {
-  color: #999;
+  color: #64748b;
 }
 
-.comment {
-  margin-top: 10px;
-  padding: 10px;
-  border-left: 2px solid #555;
-  background: #202020;
+.comment-toggle {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #0f5c6e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comment-toggle:hover,
+.comment-toggle:focus-visible {
+  background: #e6f2f4;
+}
+
+.comments-panel[hidden] {
+  display: none;
+}
+
+.comments-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .comment-form {
-  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 16px;
 }
 
-.comment-form input {
-  margin-bottom: 8px;
+.comment-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e6f2f4;
+  color: #0f5c6e;
+  font-size: 13px;
+  font-weight: bold;
 }
+
+.comment-compose {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 6px 4px 12px;
+  border-radius: 18px;
+  background: #f1f5f9;
+}
+
+.comment-compose input[name="content"] {
+  flex: 1;
+  min-width: 110px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.comment-attachment summary { padding: 4px; cursor: pointer; list-style: none; }
+.comment-attachment summary::-webkit-details-marker { display: none; }
+.comment-attachment[open] { flex-basis: 100%; order: 2; }
+.comment-attachment input { width: 100%; margin-top: 4px; background: #fff; }
+.comment-send {
+  padding: 5px 9px;
+  border: 0;
+  background: transparent;
+  color: #0f5c6e;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comment-thread { margin: 10px 0; }
+.comment-row { display: flex; align-items: flex-start; gap: 8px; }
+.comment-body { min-width: 0; }
+.comment-bubble { padding: 8px 12px; border-radius: 14px; background: #f1f5f9; }
+.comment-bubble strong { font-size: 13px; }
+.comment-bubble p { margin: 2px 0 0; white-space: pre-wrap; }
+.comment-image img { display: block; max-width: 180px; max-height: 180px; margin-top: 7px; border-radius: 8px; }
+.comment-meta { display: flex; gap: 14px; align-items: center; margin: 3px 0 0 12px; color: #64748b; font-size: 12px; }
+.comment-meta button { padding: 0; border: 0; background: none; color: #475569; font: inherit; font-weight: bold; cursor: pointer; }
+.comment-meta button:hover { text-decoration: underline; }
+.comment-replies { margin-left: 40px; }
+.comment-thread > .comment-form { margin-left: 40px; }
 
 .post select {
   width: auto;
@@ -250,7 +359,7 @@ form .button, .post .button {
 }
 
 .post a {
-  color: white;
+  color: #0f5c6e;
 }
 
 .profile-head {
@@ -273,7 +382,7 @@ form .button, .post .button {
 .stats div {
   flex: 1;
   padding: 14px 8px;
-  border: 1px solid #444;
+  border: 1px solid #d8dee4;
   border-radius: 8px;
   text-align: center;
 }
@@ -284,7 +393,7 @@ form .button, .post .button {
 
 .stats span {
   margin-top: 5px;
-  color: #aaa;
+  color: #64748b;
   font-size: 12px;
 }
 
@@ -307,16 +416,11 @@ form .button, .post .button {
 
 /* Màn hình điện thoại */
 @media (max-width: 700px) {
-  .sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-  }
-
-  .logo { display: none; }
-  nav { margin: 0; }
-  nav a, .guest-nav span { display: inline-block; margin: 5px; }
+  .site-header { padding: 12px 16px; }
   main { width: 100%; max-width: 100%; }
   .feed { border-radius: 0; }
+  .compose-actions { flex-wrap: wrap; }
+  .compose-actions .media-field { flex-basis: 100%; }
+  .compose-actions .scope-field { flex: 1; }
   .stats { flex-direction: column; }
 }

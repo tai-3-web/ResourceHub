@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm duyệt</title>
+    <link rel="stylesheet" href="css/tai_style.css">
+    <link rel="stylesheet" href="css/kiemDuyet.css">
+</head>
+<body>
+    <header class="header">
+      <nav class="menu" aria-label="Điều hướng chính">
+        <a href="../TrangChu/index.html">Trang chủ</a>
+        <a href="../TrangChu/discussion.html">Thảo luận</a>
+        <a href="taiLieu.html">Tài liệu</a>
+        <a href="kiemDuyet.html" aria-current="page">Kiểm duyệt</a>
+        <a href="baoCao.html">Báo cáo</a>
+        <a href="thongKe.html">Thống kê</a>
+        <a href="../TrangChu/user-profile.html">Cá nhân</a>
+        <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
+      </nav>
+    </header>
+    <main>
+        <h2>Hàng chờ kiểm duyệt</h2>
+
+        <div class="panel table-wrap">
+            <label for="timeFilter">Lọc theo thời gian</label>
+            <select id="timeFilter">
+                <option value="newTime">Mới nhất</option>
+                <option value="oldTime">Cũ nhất</option>
+            </select>
+            <p class="result-kiemDuyet">Đang chờ duyệt: <strong id="count-kiemDuyet">0</strong> bài</p>
+        </div>
+        <div class="kiemDuyet">
+            <section class="kiemDuyet kiemDuyet-table">
+                <table>
+                    <caption>Bài chờ duyệt</caption>
+                    <thead>
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Tác giả</th>
+                            <th>Phạm vi</th>
+                            <th>Đăng lúc</th>
+                            <th>Ưu tiên</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-tbody"></tbody>
+                </table>
+            </section>
+
+            <section class="kiemDuyet" id="hienThiChiTiet">
+                <p>Xem chi tiết</p>
+            </section>
+        </div>
+    </main>
+    <script src="js/kiemDuyet.js"></script>
+  <script src="../scripts/utils.js"></script>
+</body>
+</html>

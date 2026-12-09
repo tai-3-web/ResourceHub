@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySupporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="menu" aria-label="Điều hướng chính">
+      <a href="index.html" aria-current="page">Trang chủ</a>
+      <a href="discussion.html">Thảo luận</a>
+      <a href="../tai_Spck/taiLieu.html">Tài liệu</a>
+      <a href="../tai_Spck/kiemDuyet.html">Kiểm duyệt</a>
+      <a href="../tai_Spck/baoCao.html">Báo cáo</a>
+      <a href="../tai_Spck/thongKe.html">Thống kê</a>
+      <a href="user-profile.html">Cá nhân</a>
+      <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
+    </nav>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main id="home">
+    <header>
+      <h1>Dành cho bạn</h1>
+      <span>⊞ &nbsp; •••</span>
+    </header>
+
+    <section class="feed">
+      <!-- Bài viết mới sẽ xuất hiện ở đây -->
+      <div id="posts"><p class="form-box">Chưa có bài viết nào.</p></div>
+    </section>
+  </main>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
+  <script src="../scripts/validation.js"></script>
+  <script src="../scripts/disscussion.js"></script>
+</body>
+
+</html>

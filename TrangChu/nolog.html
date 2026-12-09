@@ -9,28 +9,27 @@
 </head>
 
 <body data-guest="true">
-  <!-- Thanh bên chỉ để trang trí, không có liên kết -->
-  <aside class="sidebar" aria-hidden="true">
-    <span class="logo">@</span>
-    <nav class="guest-nav">
-
+  <header class="site-header">
+    <nav class="menu" aria-label="Điều hướng chính">
+      <a href="nolog.html" aria-current="page">Trang chủ</a>
+      <a href="../tai_Spck/taiLieu.html">Tài liệu</a>
+      <a href="../LogPage/auth.html">Đăng nhập</a>
     </nav>
-  </aside>
+  </header>
 
   <main>
     <header>
       <h1>Dành cho bạn</h1>
-      <a class="button" href="../LogPage/auth.html" data-logout>Log out</a>
     </header>
 
     <section class="feed" id="guest-posts" aria-label="Bài viết công khai">
       <p class="form-box">Chưa có bài viết nào.</p>
     </section>
   </main>
-  <script src="../js/storage.js"></script>
-  <script src="../js/utils.js"></script>
-  <script src="../js/validation.js"></script>
-  <script src="../js/disscussion.js"></script>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
+  <script src="../scripts/validation.js"></script>
+  <script src="../scripts/disscussion.js"></script>
 </body>
 
 </html>
