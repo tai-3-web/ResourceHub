@@ -34,6 +34,8 @@ body {
   text-decoration: none;
 }
 
+.site-header .menu a[hidden] { display: none; }
+
 .site-header .menu a:hover,
 .site-header .menu a:focus-visible {
   color: #0f5c6e;
@@ -207,6 +209,13 @@ button.reaction:hover, button.reaction[aria-pressed="true"] {
   margin: 0 0 18px;
   font-size: 19px;
 }
+
+.compose-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.compose-heading h2 { margin: 0; }
+.form-box .section-toggle { padding: 8px 12px; border: 1px solid #0f5c6e; border-radius: 6px; background: #fff; color: #0f5c6e; cursor: pointer; font: inherit; }
+.form-box .section-toggle:hover, .form-box .section-toggle:focus-visible { background: #e6f2f4; }
+#discussion-form-content { margin-top: 18px; }
+#discussion-form-content[hidden] { display: none; }
 
 .compose-actions {
   display: flex;
@@ -412,6 +421,18 @@ form .button, .post .button {
 .friends span {
   display: block;
   font-size: 13px;
+}
+
+.friend-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.friend-actions .button {
+  margin: 0;
+  white-space: nowrap;
 }
 
 /* Màn hình điện thoại */

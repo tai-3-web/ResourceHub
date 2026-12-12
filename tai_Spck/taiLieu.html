@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,8 +22,13 @@
     </header>
     <main class="container-b">
         <h1>Tài liệu học tập</h1>
-        <p id="login-hint" class="khung-noi-dung" style="display: none;">Bạn chưa đăng nhập. <a href="../LogPage/auth.html">Đăng nhập</a> để chia sẻ và lưu tài liệu.</p>
+        <p id="login-hint" class="khung-noi-dung" style="display: none;">Bạn đang xem tài liệu công khai. <a href="../LogPage/auth.html">Đăng nhập</a> để chia sẻ và lưu tài liệu.</p>
         <section id="share-section" class="khung-noi-dung">
+            <div class="share-heading">
+                <h2>Chia sẻ tài liệu</h2>
+                <button class="section-toggle" type="button" data-toggle-section aria-controls="document-form-content" aria-expanded="false" data-open-label="Mở phần chia sẻ" data-close-label="Đóng phần chia sẻ">Mở phần chia sẻ</button>
+            </div>
+            <div id="document-form-content" hidden>
             <form id="form-taiLieu">
                 <fieldset>
                     <legend>Chia sẻ tài liệu</legend>
@@ -61,6 +66,7 @@
 
                 </fieldset>
                 </form>
+                </div>
                 </section>
 
                 <section class="khung-noi-dung">
@@ -112,7 +118,9 @@
 
 
     </main>
-    <script src="js/taiLieu.js"></script>
+    <script src="../scripts/storage.js"></script>
     <script src="../scripts/utils.js"></script>
-</body>
+    <script src="js/taiLieu.js"></script>
+    <script src="../scripts/toggle-sections.js"></script>
+  </body>
 </html>

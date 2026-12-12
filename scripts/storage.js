@@ -1,29 +1,73 @@
-// Đọc dữ liệu từ trình duyệt. Nếu chưa có thì dùng giá trị mặc định.
-function readData(key, defaultValue) {
+// Kho dữ liệu chung cho các trang. Dữ liệu chỉ tồn tại trong trình duyệt hiện tại.
+function readData(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || defaultValue;
-  } catch (error) {
-    return defaultValue;
-  }
+    var value = JSON.parse(localStorage.getItem(key));
+    return value === null ? fallback : value;
+  } catch (error) { return fallback; }
 }
+function saveData(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+function dataId(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function encodePassword(value) { return btoa(unescape(encodeURIComponent(value))); }
+function getUsers() { return readData('users', []); }
+function saveUsers(value) { saveData('users', value); }
+function getPosts() { return readData('posts', []); }
+function savePosts(value) { saveData('posts', value); }
+function getComments() { return readData('comments', []); }
+function saveComments(value) { saveData('comments', value); }
+function getDocuments() { return readData('documents', []); }
+function saveDocuments(value) { saveData('documents', value); }
+function getReports() { return readData('reports', []); }
+function saveReports(value) { saveData('reports', value); }
+function getFriendRequests() { return readData('friendRequests', []); }
+function saveFriendRequests(value) { saveData('friendRequests', value); }
 
-// Lưu dữ liệu vào trình duyệt.
-function saveData(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+// Chuyển dữ liệu phiên bản cũ một lần; giữ nguyên mọi bản ghi hiện có.
+function migrateLocalData() {
+  if (localStorage.getItem('schemaVersion') === '2') return;
+  var users = getUsers();
+  var userIds = {};
+  users.forEach(function (user) {
+    if (!user.id) user.id = dataId('user');
+    userIds[user.email] = user.id;
+  });
+  users.forEach(function (user) {
+    if (!user.role) user.role = 'user';
+    if (!user.createdAt) user.createdAt = new Date().toISOString();
+    user.friends = (user.friends || []).map(function (friend) { return userIds[friend] || friend; });
+    if (user.password && !user.passwordEncoded) {
+      user.password = encodePassword(user.password);
+      user.passwordEncoded = true;
+    }
+  });
+  saveUsers(users);
+  var current = localStorage.getItem('currentUser');
+  if (userIds[current]) localStorage.setItem('currentUser', userIds[current]);
+  var comments = getComments();
+  var posts = getPosts().map(function (post) {
+    post.userId = post.userId || userIds[post.authorId] || post.authorId;
+    delete post.authorId;
+    post.scope = ({ Public: 'public', Friends: 'friends', 'Only Me': 'private' })[post.scope] || post.scope || 'public';
+    post.topic = post.topic || 'Khác';
+    post.likedBy = Array.isArray(post.likes) ? post.likes.map(function (id) { return userIds[id] || id; }) : (post.likedBy || []);
+    post.dislikedBy = Array.isArray(post.dislikes) ? post.dislikes.map(function (id) { return userIds[id] || id; }) : (post.dislikedBy || []);
+    post.likes = post.likedBy.length;
+    post.dislikes = post.dislikedBy.length;
+    (post.comments || []).forEach(function (comment) {
+      if (comments.some(function (item) { return item.id === comment.id; })) return;
+      comments.push({ id: comment.id || dataId('comment'), postId: post.id,
+        userId: userIds[comment.authorId] || comment.authorId, parentId: comment.parentId || null,
+        content: comment.content, mediaUrl: comment.mediaUrl || '', createdAt: comment.createdAt || post.createdAt });
+    });
+    delete post.comments;
+    return post;
+  });
+  savePosts(posts);
+  saveComments(comments);
+  saveDocuments(getDocuments().map(function (item) {
+    item.nguoiChiaSe = userIds[item.nguoiChiaSe] || item.nguoiChiaSe;
+    item.savedBy = (item.savedBy || []).map(function (id) { return userIds[id] || id; });
+    return item;
+  }));
+  localStorage.setItem('schemaVersion', '2');
 }
-
-function getUsers() {
-  return readData('users', []);
-}
-
-function saveUsers(users) {
-  saveData('users', users);
-}
-
-function getPosts() {
-  return readData('posts', []);
-}
-
-function savePosts(posts) {
-  saveData('posts', posts);
-}
+migrateLocalData();

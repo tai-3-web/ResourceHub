@@ -1,23 +1,17 @@
-// Xóa bài cũ một lần. Bài đăng sau lần này vẫn được lưu bình thường.
-if (localStorage.getItem('postsCleared20261125') !== '1') {
-  savePosts([]);
-  localStorage.setItem('postsCleared20261125', '1');
-}
-
 var postForm = document.querySelector('#discussion-form');
 var postList = document.querySelector('#discussion-list') || document.querySelector('#posts') || document.querySelector('#guest-posts');
 var guestPage = document.body.dataset.guest === 'true';
 var openComments = new Set();
 var activeReplyId = null;
 
-if (postForm && !currentEmail()) {
+if (postForm && !currentUserId()) {
   location.href = '../LogPage/auth.html';
 } else if (postList) {
   showPosts();
 }
 
 function showPosts() {
-  var viewer = guestPage ? null : currentEmail();
+  var viewer = guestPage ? null : currentUserId();
   var posts = getPosts().filter(function (post) {
     return canView(post, viewer);
   }).reverse();
@@ -33,10 +27,10 @@ function showPosts() {
 }
 
 function postHtml(post, viewer) {
-  var mine = post.authorId === viewer;
-  var likes = post.likes || [];
-  var dislikes = post.dislikes || [];
-  var comments = post.comments || [];
+  var mine = post.userId === viewer;
+  var likes = post.likedBy || [];
+  var dislikes = post.dislikedBy || [];
+  var comments = getComments().filter(function (item) { return item.postId === post.id; });
   var commentsVisible = openComments.has(post.id);
   var media = '';
   if (validUrl(post.mediaUrl) && post.mediaUrl) {
@@ -50,12 +44,12 @@ function postHtml(post, viewer) {
   if (!guestPage && viewer) {
     actions = '<div class="post-toolbar">' +
       '<button class="reaction" type="button" data-action="like" data-id="' + post.id + '" aria-pressed="' + likes.includes(viewer) + '">' +
-      '👍 <strong>' + likes.length + '</strong></button>' +
+      '👍 <strong>' + (post.likes || 0) + '</strong></button>' +
       '<button class="reaction" type="button" data-action="dislike" data-id="' + post.id + '" aria-pressed="' + dislikes.includes(viewer) + '">' +
-      '👎 <strong>' + dislikes.length + '</strong></button>';
+      '👎 <strong>' + (post.dislikes || 0) + '</strong></button>';
   } else {
-    actions = '<div class="post-toolbar"><span class="reaction">👍 <strong>' + likes.length + '</strong></span>' +
-      '<span class="reaction">👎 <strong>' + dislikes.length + '</strong></span>';
+    actions = '<div class="post-toolbar"><span class="reaction">👍 <strong>' + (post.likes || 0) + '</strong></span>' +
+      '<span class="reaction">👎 <strong>' + (post.dislikes || 0) + '</strong></span>';
   }
 
   var controls = '';
@@ -64,19 +58,21 @@ function postHtml(post, viewer) {
       '<button class="button" data-action="edit" data-id="' + post.id + '">Sửa</button>' +
       '<button class="button" data-action="delete" data-id="' + post.id + '">Xóa</button>' +
       '<label>Hiển thị <select data-scope="' + post.id + '">' +
-      ['Public', 'Friends', 'Only Me'].map(function (scope) {
+      ['public', 'friends', 'private'].map(function (scope) {
         return '<option value="' + scope + '"' + (scope === post.scope ? ' selected' : '') + '>' + scope + '</option>';
       }).join('') + '</select></label></div>';
   }
 
-  return '<article class="post"><div class="avatar">' + safeText(userName(post.authorId).charAt(0).toUpperCase()) + '</div>' +
-    '<div class="text"><div class="name"><strong>' + safeText(userName(post.authorId)) + '</strong>' +
+  return '<article class="post"><div class="avatar">' + safeText(userName(post.userId).charAt(0).toUpperCase()) + '</div>' +
+    '<div class="text"><div class="name"><strong>' + safeText(userName(post.userId)) + '</strong>' +
     '<span>' + new Date(post.createdAt).toLocaleDateString('vi-VN') + '</span></div>' +
-    '<p class="muted">#' + safeText(post.title) + ' · ' + post.scope + ' · ' + post.status + '</p>' +
+    '<p class="muted">#' + safeText(post.title) + ' · ' + safeText(post.topic || 'Khác') + ' · ' + post.scope + ' · ' + post.status + '</p>' +
+    (mine && post.moderatorNote ? '<p class="muted">Ghi chú kiểm duyệt: ' + safeText(post.moderatorNote) + '</p>' : '') +
     '<p class="post-content">' + safeText(post.content) + '</p>' + media + controls + actions +
     '<button class="comment-toggle" type="button" data-action="toggle-comments" data-id="' + post.id +
     '" aria-expanded="' + commentsVisible + '" aria-controls="comments-' + post.id + '">' +
-    '💬 ' + comments.length + ' bình luận' + (commentsVisible ? ' · Ẩn' : '') + '</button></div>' +
+    '💬 ' + comments.length + ' bình luận' + (commentsVisible ? ' · Ẩn' : '') + '</button>' +
+    (!guestPage && viewer && !mine ? '<button class="comment-toggle" type="button" data-action="report" data-id="' + post.id + '">Báo cáo</button>' : '') + '</div>' +
     '<div id="comments-' + post.id + '" class="comments-panel"' + (commentsVisible ? '' : ' hidden') + '>' +
     (commentsVisible ? (!guestPage && viewer ? commentForm(post.id, '') : '') + renderComments(post, '') : '') +
     '</div></div></article>';
@@ -84,7 +80,7 @@ function postHtml(post, viewer) {
 
 function commentForm(postId, parentId) {
   return '<form class="comment-form" data-post="' + postId + '" data-parent="' + parentId + '">' +
-    '<span class="comment-avatar" aria-hidden="true">' + safeText(userName(currentEmail()).charAt(0).toUpperCase()) + '</span>' +
+    '<span class="comment-avatar" aria-hidden="true">' + safeText(userName(currentUserId()).charAt(0).toUpperCase()) + '</span>' +
     '<div class="comment-compose"><input name="content" placeholder="' + (parentId ? 'Viết câu trả lời...' : 'Viết bình luận...') + '" aria-label="' + (parentId ? 'Viết câu trả lời' : 'Viết bình luận') + '" required>' +
     '<details class="comment-attachment"><summary title="Thêm liên kết ảnh hoặc video" aria-label="Thêm liên kết ảnh hoặc video">📷</summary>' +
     '<input name="mediaUrl" type="url" placeholder="Dán liên kết ảnh/video" aria-label="Liên kết ảnh hoặc video"></details>' +
@@ -92,7 +88,9 @@ function commentForm(postId, parentId) {
 }
 
 function renderComments(post, parentId) {
-  return (post.comments || []).filter(function (comment) {
+  return getComments().filter(function (comment) {
+    return comment.postId === post.id;
+  }).filter(function (comment) {
     return (comment.parentId || '') === parentId;
   }).map(function (comment) {
     var link = '';
@@ -104,12 +102,12 @@ function renderComments(post, parentId) {
     }
     var replyOpen = activeReplyId === comment.id;
     return '<div class="comment-thread"><div class="comment-row"><span class="comment-avatar" aria-hidden="true">' +
-      safeText(userName(comment.authorId).charAt(0).toUpperCase()) + '</span><div class="comment-body">' +
-      '<div class="comment-bubble"><strong>' + safeText(userName(comment.authorId)) + '</strong><p>' + safeText(comment.content) + '</p>' + link + '</div>' +
+      safeText(userName(comment.userId).charAt(0).toUpperCase()) + '</span><div class="comment-body">' +
+      '<div class="comment-bubble"><strong>' + safeText(userName(comment.userId)) + '</strong><p>' + safeText(comment.content) + '</p>' + link + '</div>' +
       '<div class="comment-meta"><time>' + new Date(comment.createdAt || post.createdAt).toLocaleDateString('vi-VN') + '</time>' +
-      (!guestPage && currentEmail() ? '<button type="button" data-action="reply-comment" data-id="' + post.id + '" data-comment="' + comment.id + '" aria-expanded="' + replyOpen + '">Trả lời</button>' : '') +
+      (!guestPage && currentUserId() ? '<button type="button" data-action="reply-comment" data-id="' + post.id + '" data-comment="' + comment.id + '" aria-expanded="' + replyOpen + '">Trả lời</button>' : '') +
       '</div></div></div>' +
-      (replyOpen && !guestPage && currentEmail() ? commentForm(post.id, comment.id) : '') +
+      (replyOpen && !guestPage && currentUserId() ? commentForm(post.id, comment.id) : '') +
       '<div class="comment-replies">' + renderComments(post, comment.id) + '</div></div>';
   }).join('');
 }
@@ -129,13 +127,15 @@ if (postForm) {
 
     var posts = getPosts();
     posts.push({
-      id: makeId(), authorId: currentEmail(), title: title, content: content,
-      mediaUrl: mediaUrl, scope: scope, status: 'pending',
-      createdAt: new Date().toISOString(), likes: [], dislikes: [], comments: []
+      id: makeId('post'), userId: currentUserId(), title: title, content: content,
+      topic: document.querySelector('#topic').value, mediaUrl: mediaUrl, scope: scope,
+      status: 'pending', moderatorNote: '', createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(), likes: 0, dislikes: 0, likedBy: [], dislikedBy: []
     });
     savePosts(posts);
     postForm.reset();
     showPosts();
+    alert('Đăng bài thành công! Bài viết đang chờ kiểm duyệt.');
   });
 }
 
@@ -153,15 +153,16 @@ if (postList) {
     var posts = getPosts();
     var post = posts.find(function (item) { return item.id === form.dataset.post; });
     if (!post) return;
-    post.comments = post.comments || [];
-    post.comments.push({
-      id: makeId(), authorId: currentEmail(), content: content,
-      mediaUrl: mediaUrl, parentId: form.dataset.parent,
+    var comments = getComments();
+    comments.push({
+      postId: post.id,
+      id: makeId('comment'), userId: currentUserId(), content: content,
+      mediaUrl: mediaUrl, parentId: form.dataset.parent || null,
       createdAt: new Date().toISOString()
     });
     openComments.add(post.id);
     activeReplyId = null;
-    savePosts(posts);
+    saveComments(comments);
     showPosts();
   });
 
@@ -170,8 +171,9 @@ if (postList) {
     if (!id || !validScope(event.target.value)) return;
     var posts = getPosts();
     var post = posts.find(function (item) { return item.id === id; });
-    if (post && post.authorId === currentEmail()) {
+    if (post && post.userId === currentUserId()) {
       post.scope = event.target.value;
+      post.updatedAt = new Date().toISOString();
       savePosts(posts);
       showPosts();
     }
@@ -204,24 +206,46 @@ if (postList) {
     if (!post) return;
     var action = button.dataset.action;
 
-    if (action === 'edit' && post.authorId === currentEmail()) {
+    if (action === 'edit' && post.userId === currentUserId()) {
       var content = prompt('Sửa nội dung:', post.content);
       if (content === null || !hasText(content)) return;
       post.content = content.trim();
+      post.updatedAt = new Date().toISOString();
+      if (post.status === 'needs_edit' || post.status === 'rejected') {
+        post.status = 'pending';
+        post.moderatorNote = '';
+      }
     }
-    if (action === 'delete' && post.authorId === currentEmail()) {
+    if (action === 'delete' && post.userId === currentUserId()) {
       if (!confirm('Xóa bài viết này?')) return;
       posts = posts.filter(function (item) { return item.id !== post.id; });
+      saveComments(getComments().filter(function (item) { return item.postId !== post.id; }));
     }
-    if ((action === 'like' || action === 'dislike') && currentEmail()) {
-      post.likes = post.likes || [];
-      post.dislikes = post.dislikes || [];
-      var wasLiked = post.likes.includes(currentEmail());
-      var wasDisliked = post.dislikes.includes(currentEmail());
-      post.likes = post.likes.filter(function (id) { return id !== currentEmail(); });
-      post.dislikes = post.dislikes.filter(function (id) { return id !== currentEmail(); });
-      if (action === 'like' && !wasLiked) post.likes.push(currentEmail());
-      if (action === 'dislike' && !wasDisliked) post.dislikes.push(currentEmail());
+    if ((action === 'like' || action === 'dislike') && currentUserId()) {
+      post.likedBy = post.likedBy || [];
+      post.dislikedBy = post.dislikedBy || [];
+      var wasLiked = post.likedBy.includes(currentUserId());
+      var wasDisliked = post.dislikedBy.includes(currentUserId());
+      post.likedBy = post.likedBy.filter(function (id) { return id !== currentUserId(); });
+      post.dislikedBy = post.dislikedBy.filter(function (id) { return id !== currentUserId(); });
+      if (action === 'like' && !wasLiked) post.likedBy.push(currentUserId());
+      if (action === 'dislike' && !wasDisliked) post.dislikedBy.push(currentUserId());
+      post.likes = post.likedBy.length;
+      post.dislikes = post.dislikedBy.length;
+    }
+    if (action === 'report' && currentUserId() && post.userId !== currentUserId()) {
+      var reason = prompt('Lý do báo cáo bài viết này?');
+      if (!reason || !reason.trim()) return;
+      var reports = getReports();
+      if (reports.some(function (item) { return item.postId === post.id && item.reporterId === currentUserId() && item.status === 'open'; })) {
+        alert('Bạn đã báo cáo bài này rồi.');
+        return;
+      }
+      reports.push({ id: makeId('report'), postId: post.id, reporterId: currentUserId(),
+        reason: reason.trim(), status: 'open', createdAt: new Date().toISOString() });
+      saveReports(reports);
+      alert('Đã gửi báo cáo.');
+      return;
     }
     savePosts(posts);
     showPosts();

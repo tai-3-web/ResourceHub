@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test admin · ResourceHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="../TrangChu/index.html">← Trang chủ</a><strong>Test admin</strong><a href="../LogPage/auth.html">Đăng nhập</a></header>
+  <main>
+    <h1>Thử chức năng quản trị</h1>
+    <p class="intro">Trang này dùng dữ liệu localStorage chung với dự án. Cần đăng nhập bằng tài khoản có vai trò <strong>moderator</strong>.</p>
+    <div id="access-message" role="status"></div>
+    <div id="admin-content" hidden>
+      <div class="stats"><div><strong id="pending-count">0</strong><span>Bài chờ duyệt</span></div><div><strong id="report-count">0</strong><span>Báo cáo mở</span></div><div><strong id="user-count">0</strong><span>Tài khoản</span></div></div>
+      <section class="panel">
+        <h2>Tạo tài khoản kiểm duyệt</h2>
+        <p>Chỉ tài khoản kiểm duyệt đang đăng nhập mới có thể tạo thêm tài khoản kiểm duyệt.</p>
+        <form id="create-moderator-form" class="account-form">
+          <label>Email <input name="email" type="email" autocomplete="off" required></label>
+          <label>Mật khẩu <input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+          <label>Nhập lại mật khẩu <input name="confirmPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+          <button type="submit">Tạo tài khoản</button>
+        </form>
+        <p id="create-moderator-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <h2>Tạo bài mẫu để thử</h2>
+        <p>Bài mẫu được lưu vào dữ liệu thật của trình duyệt và hiện trong hàng chờ kiểm duyệt.</p>
+        <button id="create-sample" type="button">Tạo bài chờ duyệt mẫu</button>
+      </section>
+      <section class="panel workspace">
+        <div class="heading"><h2>Chức năng quản trị của dự án</h2><a id="open-page" href="../tai_Spck/kiemDuyet.html" target="_blank" rel="noopener">Mở trang riêng</a></div>
+        <div class="tabs" role="group" aria-label="Chọn chức năng quản trị">
+          <button type="button" data-page="kiemDuyet" aria-pressed="true">Kiểm duyệt</button>
+          <button type="button" data-page="baoCao" aria-pressed="false">Báo cáo</button>
+          <button type="button" data-page="thongKe" aria-pressed="false">Thống kê</button>
+        </div>
+        <iframe id="admin-frame" title="Trang kiểm duyệt của dự án"></iframe>
+      </section>
+    </div>
+  </main>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
+  <script src="../scripts/validation.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

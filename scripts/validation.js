@@ -17,5 +17,5 @@ function validUrl(value) {
 }
 
 function validScope(value) {
-  return ['Public', 'Friends', 'Only Me'].includes(value);
+  return ['public', 'friends', 'private'].includes(value);
 }

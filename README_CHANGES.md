@@ -1,35 +1,52 @@
 # Ghi chú thay đổi dự án
 
-Tài liệu này ghi lại các thay đổi đã thực hiện trong phiên chỉnh sửa từ đầu đến ngày 09/12/2026. Xem `README.md` để biết phân công và cách chạy dự án.
+Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắt đầu chỉnh sửa đến ngày 13/12/2026. `README.md` mô tả phân công nhóm và cách chạy dự án; `Test_admin/README.md` hướng dẫn trang thử chức năng kiểm duyệt.
 
-## Điều hướng và cấu trúc trang
+## Liên kết, điều hướng và giao diện
 
-- Sửa các liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`; sửa đường dẫn CSS và JavaScript bị sai.
-- Bổ sung các script nền tảng cho trang đăng ký để biểu mẫu hoạt động.
-- Đổi thanh điều hướng dọc của `TrangChu` thành thanh ngang ở đầu trang, cùng kiểu với `tai_Spck`; thêm liên kết Cá nhân và Đăng xuất vào `tai_Spck`.
-- Thống nhất khoảng cách, hỗ trợ xuống dòng trên màn hình hẹp và đánh dấu mục đang xem trên nav.
-- Đổi `TrangChu/trangchu.html` thành `TrangChu/index.html` và cập nhật mọi liên kết liên quan.
-- Bỏ ô “Có gì mới?” và nút “Viết bài” không có chức năng ở trang chủ.
-- Trang xem không đăng nhập chỉ hiển thị Trang chủ với các bài viết công khai và liên kết Đăng nhập; bỏ liên kết Tài liệu khỏi thanh điều hướng của trang này.
+- Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.
+- Đổi `TrangChu/trangchu.html` thành `TrangChu/index.html` và cập nhật liên kết liên quan. Bỏ ô “Có gì mới?” và nút “Viết bài” không có chức năng ở trang chủ.
+- Đổi thanh điều hướng của `TrangChu` thành thanh ngang ở đầu trang theo kiểu `tai_Spck`; thêm mục Cá nhân và Đăng xuất vào `tai_Spck`. Căn khoảng cách, hỗ trợ màn hình hẹp và đánh dấu mục đang xem.
+- Dùng nền `#f5f5f5` như `tai_Spck`, vùng nội dung màu trắng; chỉnh lại màu chữ, viền, nút và biểu mẫu.
+- Khách chưa đăng nhập có thể xem bài thảo luận và tài liệu công khai qua trang chủ và mục Tài liệu công khai; các chức năng cần tài khoản không hiện cho khách.
+- Bỏ nút “Xem thảo luận” ở cuối trang Cá nhân; vẫn giữ mục Thảo luận trên thanh điều hướng và số bài trong thống kê cá nhân.
 
-## Giao diện
+## Tài khoản, hồ sơ và kết bạn
 
-- Đổi nền `TrangChu` sang `#f5f5f5` như `tai_Spck`, giữ vùng nội dung màu trắng.
-- Chỉnh màu chữ, viền, nút và biểu mẫu để phù hợp nền sáng.
-- Thu gọn bố cục bài viết và phần tạo bài; đặt ô liên kết ảnh/video, phạm vi hiển thị và nút đăng bài trên một hàng khi đủ chỗ.
-- Sắp xếp lại trang Kiểm duyệt: bảng hàng chờ và khung chi tiết nằm cạnh nhau trên màn hình rộng; trên màn hình hẹp, khung chi tiết chuyển xuống dưới và bảng có thể cuộn ngang.
-- Làm rõ bộ lọc thời gian, số bài chờ duyệt, nút thao tác và nhãn mức ưu tiên; hiển thị thời gian theo định dạng tiếng Việt.
+- Tài khoản dùng ID `user_xxx`, có vai trò `user` hoặc `moderator` và thời điểm tạo. Phiên đăng nhập lưu ID trong `currentUser`.
+- Giai đoạn đầu biểu mẫu đăng ký cho tự chọn vai trò để demo; sau đó đổi trang đăng ký công khai thành chỉ tạo tài khoản `user`. Tài khoản kiểm duyệt hiện có được giữ nguyên; tài khoản `moderator` đang đăng nhập có thể tạo thêm tài khoản kiểm duyệt trong `Test_admin`.
+- Hồ sơ cho phép sửa tên hiển thị và giới thiệu; thống kê số bài thảo luận, tài liệu đã chia sẻ và tài liệu đã lưu từ dữ liệu hiện có.
+- Kết bạn theo luồng gửi lời mời, chấp nhận/từ chối, hủy lời mời và hủy kết bạn. Danh sách bạn bè cũ lưu bằng email được chuyển sang ID; trang hồ sơ cập nhật khi dữ liệu đổi ở tab khác cùng trình duyệt.
 
-## Bài viết và bình luận
+## Bài thảo luận và bình luận
 
-- Thêm nút mở/ẩn bình luận cho từng bài viết.
-- Chuyển bình luận sang dạng bong bóng; chỉ hiện ô trả lời dưới bình luận khi chọn “Trả lời”.
-- Thu gọn ô nhập bình luận thành một hàng, có tùy chọn thêm liên kết ảnh/video.
-- Hiển thị trực tiếp ảnh từ URL có đuôi ảnh trong bài viết hoặc bình luận; các URL media khác vẫn mở bằng liên kết.
+- Bài viết lưu trong `posts` với `userId`, chủ đề, nội dung, liên kết media, phạm vi `public/friends/private` và trạng thái kiểm duyệt. Bài mới ở trạng thái `pending`; tác giả có thể sửa, xóa và đổi phạm vi bài của mình.
+- Có Like/Dislike, bình luận, trả lời bình luận, đính kèm liên kết ảnh/video và báo cáo bài viết. Bình luận lưu riêng trong `comments` và gắn với `postId`.
+- Có nút mở/ẩn bình luận từng bài; bình luận hiển thị dạng bong bóng, ô trả lời chỉ xuất hiện khi chọn “Trả lời”. Ô nhập bình luận thu gọn một hàng, có tùy chọn liên kết media.
+- Ảnh từ URL có đuôi ảnh được hiển thị trong bài viết hoặc bình luận; liên kết media khác mở ở trang mới.
+- Form tạo bài có nút mở/đóng, mặc định đóng và giữ nội dung đang nhập khi mở lại. Ô media, phạm vi và nút đăng bài nằm cùng hàng khi đủ chỗ. Sau khi lưu bài thành công có `alert` báo bài đang chờ kiểm duyệt.
+- Tác giả xem được ghi chú yêu cầu sửa và có thể sửa bài để gửi kiểm duyệt lại.
 
-## Trạng thái cần hoàn thiện
+## Tài liệu học tập
 
-- Bài viết mới lưu trong `posts`, còn trang kiểm duyệt dùng `pendingPosts`; cần nối hai luồng để duyệt bài thật.
-- Trang báo cáo và thống kê hiện dùng dữ liệu mẫu, chưa phản ánh đầy đủ bài viết thật.
-- Tài liệu dùng khóa `documents`, trong khi thống kê hồ sơ đang đọc các khóa khác; nút lưu tài liệu chưa có xử lý.
-- `scripts/disscussion.js` còn đoạn xóa bài viết cũ một lần theo cờ `postsCleared20261125`; cần bỏ trước khi dùng dữ liệu thật.
+- Chia sẻ tài liệu bằng URL với tên, mô tả, loại và phạm vi; tìm kiếm, lọc theo loại/phạm vi, sắp xếp, mở liên kết và lưu/bỏ lưu theo tài khoản.
+- Khách chỉ xem tài liệu công khai. Tài liệu phạm vi bạn bè chỉ hiện với bạn bè của người chia sẻ; tài liệu riêng tư chỉ hiện với người chia sẻ.
+- Form chia sẻ có nút mở/đóng, mặc định đóng và giữ dữ liệu đang nhập khi mở lại. Sau khi lưu thành công có `alert`.
+- Bộ lọc “Video” dựa vào loại `video` do người chia sẻ chọn; mã hiện chưa kiểm tra nội dung đích của URL có thật là video hay không.
+
+## Kiểm duyệt, báo cáo và thống kê
+
+- Hàng chờ kiểm duyệt đọc các bài `pending` thật từ `posts`, cho xem chi tiết, duyệt, từ chối hoặc yêu cầu sửa. Kết quả và ghi chú được lưu vào chính bài viết.
+- Bố cục kiểm duyệt đặt bảng chờ và khung chi tiết cạnh nhau trên màn hình rộng; màn hình hẹp đưa khung chi tiết xuống dưới và cho bảng cuộn ngang. Có số bài chờ, sắp xếp theo thời gian và mức ưu tiên dựa trên số báo cáo mở.
+- Người dùng có thể báo cáo bài viết. Trang Báo cáo nhóm báo cáo mở theo bài, cho bỏ qua hoặc xóa bài cùng bình luận; có lịch sử báo cáo đã xử lý.
+- Trang Thống kê đọc dữ liệu thật từ bài viết, bình luận, tài liệu và báo cáo để hiển thị tổng quan và các bảng nội dung được quan tâm.
+- Các trang kiểm duyệt, báo cáo và thống kê kiểm tra vai trò `moderator`; mục tương ứng trên nav được ẩn với tài khoản thường.
+- Tạo `Test_admin` làm trang thử: tài khoản kiểm duyệt xem số liệu, tạo tài khoản kiểm duyệt mới và tạo bài `pending` mẫu. Các mục Kiểm duyệt, Báo cáo, Thống kê trong trang thử nhúng trực tiếp trang thuộc `tai_Spck`, dùng chính mã xử lý của dự án thay vì viết lại chức năng.
+
+## Dữ liệu dùng chung và giới hạn
+
+- `scripts/storage.js` cung cấp hàm đọc/ghi chung cho `users`, `posts`, `comments`, `documents`, `reports`, `friendRequests`; các quan hệ dùng ID người dùng hoặc `postId`.
+- Có bước chuyển dữ liệu cũ khi tải trang lần đầu: giữ tài khoản, bài viết, bình luận, tài liệu đã lưu và đổi tham chiếu email cũ sang ID. Đã bỏ đoạn tự xóa bài viết cũ.
+- Dữ liệu lưu trong `localStorage` của từng origin/trình duyệt. Hai máy hoặc hai trình duyệt khác nhau không tự chia sẻ tài khoản, lời mời kết bạn, bài viết hay tài liệu.
+- Mật khẩu đang được biểu diễn bằng Base64 theo quy ước bản demo; đây không phải cách lưu mật khẩu an toàn. Quyền `moderator` cũng chỉ được kiểm tra ở JavaScript phía trình duyệt, chưa có máy chủ xác thực.
+- Chưa có tìm kiếm bài thảo luận theo nội dung/chủ đề hoặc nhắn tin riêng giữa bạn bè; đây là các phần cần xem xét nếu muốn đáp ứng đầy đủ mọi cách hiểu của yêu cầu sản phẩm.

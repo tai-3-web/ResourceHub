@@ -41,11 +41,15 @@ form.addEventListener('submit', function (event) {
     if (findUser(email)) return showError(emailInput, 'Email này đã được đăng ký');
 
     users.push({
+      id: dataId('user'),
       email: email,
-      password: password,
+      password: encodePassword(password),
+      passwordEncoded: true,
       name: email.split('@')[0],
+      role: 'user',
       bio: '',
-      friends: []
+      friends: [],
+      createdAt: new Date().toISOString()
     });
     saveUsers(users);
     alert('Đăng ký thành công!');
@@ -54,9 +58,9 @@ form.addEventListener('submit', function (event) {
   }
 
   var user = findUser(email);
-  if (!user || user.password !== password) {
+  if (!user || user.password !== encodePassword(password)) {
     return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
   }
-  localStorage.setItem('currentUser', email);
+  localStorage.setItem('currentUser', user.id);
   location.href = '../TrangChu/index.html';
 });

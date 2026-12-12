@@ -43,6 +43,8 @@ a {
     font-weight: bold;
 }
 
+.header .menu a[hidden] { display: none; }
+
 .header .menu a:hover,
 .header .menu a:focus-visible {
     color: #0f5c6e;

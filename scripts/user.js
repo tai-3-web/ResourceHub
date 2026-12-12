@@ -1,15 +1,15 @@
 // Trang cá nhân: sửa tên, giới thiệu và kết bạn.
 var profileForm = document.querySelector('#profile-form');
-var email = currentEmail();
+var userId = currentUserId();
 
-if (!email) {
+if (!userId) {
   location.href = '../LogPage/auth.html';
 } else if (profileForm) {
   showProfile();
 }
 
 function showProfile() {
-  var user = findUser(email);
+  var user = findUser(userId);
   if (!user) {
     location.href = '../LogPage/auth.html';
     return;
@@ -23,12 +23,14 @@ function showProfile() {
   document.querySelector('#profile-avatar').textContent = (user.name || user.email)[0].toUpperCase();
 
   document.querySelector('#post-count').textContent = getPosts().filter(function (post) {
-    return post.authorId === email;
+    return post.userId === userId;
   }).length;
-  document.querySelector('#resource-count').textContent = readData('resources', []).filter(function (item) {
-    return item.ownerId === email;
+  document.querySelector('#resource-count').textContent = getDocuments().filter(function (item) {
+    return item.nguoiChiaSe === userId;
   }).length;
-  document.querySelector('#saved-count').textContent = readData('savedResources', []).length;
+  document.querySelector('#saved-count').textContent = getDocuments().filter(function (item) {
+    return (item.savedBy || []).includes(userId);
+  }).length;
 
   showFriends();
 }
@@ -45,7 +47,7 @@ profileForm && profileForm.addEventListener('submit', function (event) {
   }
 
   var users = getUsers();
-  var user = users.find(function (item) { return item.email === email; });
+  var user = users.find(function (item) { return item.id === userId; });
   user.name = name;
   user.bio = bio;
   saveUsers(users);
@@ -53,43 +55,131 @@ profileForm && profileForm.addEventListener('submit', function (event) {
   showProfile();
 });
 
-function showFriends() {
-  var list = document.querySelector('#friends-list');
-  var user = findUser(email);
-  var others = getUsers().filter(function (item) { return item.email !== email; });
+function friendIds(user, users) {
+  return Array.from(new Set((user.friends || []).map(function (reference) {
+    var person = users.find(function (item) {
+      return item.id === reference || item.email === reference;
+    });
+    return person ? person.id : null;
+  }).filter(Boolean)));
+}
 
-  if (others.length === 0) {
-    list.innerHTML = '<li>Chưa có người dùng khác để kết bạn.</li>';
-    return;
-  }
-
-  list.innerHTML = '';
-  others.forEach(function (person) {
-    var friend = (user.friends || []).includes(person.email);
-    var item = document.createElement('li');
-    var label = document.createElement('span');
+function makeFriendRow(labelText, buttons) {
+  var item = document.createElement('li');
+  var label = document.createElement('span');
+  var actions = document.createElement('div');
+  label.textContent = labelText;
+  actions.className = 'friend-actions';
+  buttons.forEach(function (config) {
     var button = document.createElement('button');
-    label.textContent = person.name || person.email;
     button.className = 'button';
     button.type = 'button';
-    button.textContent = friend ? 'Hủy kết bạn' : 'Kết bạn';
-    button.addEventListener('click', function () { changeFriend(person.email); });
-    item.append(label, button);
-    list.appendChild(item);
+    button.textContent = config.label;
+    button.addEventListener('click', config.action);
+    actions.appendChild(button);
+  });
+  item.append(label, actions);
+  return item;
+}
+
+function showFriends() {
+  var list = document.querySelector('#friends-list');
+  var requestList = document.querySelector('#friend-requests');
+  var users = getUsers();
+  var me = users.find(function (item) { return item.id === userId; });
+  if (!me) { location.href = '../LogPage/auth.html'; return; }
+  var friends = friendIds(me, users);
+  var requests = getFriendRequests();
+  var incoming = requests.filter(function (item) { return item.receiverId === userId; });
+  var outgoing = requests.filter(function (item) { return item.senderId === userId; });
+
+  requestList.innerHTML = '';
+  if (!incoming.length) requestList.innerHTML = '<li>Chưa có lời mời kết bạn.</li>';
+  incoming.forEach(function (request) {
+    var sender = users.find(function (item) { return item.id === request.senderId; });
+    if (!sender) return;
+    requestList.appendChild(makeFriendRow(sender.name || sender.email, [
+      { label: 'Chấp nhận', action: function () { respondToFriendRequest(request.id, true); } },
+      { label: 'Từ chối', action: function () { respondToFriendRequest(request.id, false); } }
+    ]));
+  });
+
+  list.innerHTML = '';
+  var others = users.filter(function (item) {
+    return item.id !== userId && !incoming.some(function (request) { return request.senderId === item.id; });
+  });
+  if (!others.length) list.innerHTML = '<li>Chưa có tài khoản khác trong trình duyệt này.</li>';
+  others.forEach(function (person) {
+    var pending = outgoing.find(function (request) { return request.receiverId === person.id; });
+    var buttons = friends.includes(person.id)
+      ? [{ label: 'Hủy kết bạn', action: function () { removeFriend(person.id); } }]
+      : pending
+        ? [{ label: 'Hủy lời mời', action: function () { cancelFriendRequest(pending.id); } }]
+        : [{ label: 'Kết bạn', action: function () { sendFriendRequest(person.id); } }];
+    list.appendChild(makeFriendRow((person.name || person.email) + (pending ? ' · Đang chờ chấp nhận' : ''), buttons));
   });
 }
 
-function changeFriend(friendEmail) {
+function sendFriendRequest(friendId) {
+  if (friendId === userId) return;
   var users = getUsers();
-  var me = users.find(function (item) { return item.email === email; });
-  var friend = users.find(function (item) { return item.email === friendEmail; });
-  if (!me || !friend) return;
+  var me = users.find(function (item) { return item.id === userId; });
+  var friend = users.find(function (item) { return item.id === friendId; });
+  if (!me || !friend || friendIds(me, users).includes(friendId)) return;
+  var requests = getFriendRequests();
+  if (requests.some(function (item) {
+    return (item.senderId === userId && item.receiverId === friendId) ||
+      (item.senderId === friendId && item.receiverId === userId);
+  })) return;
+  requests.push({ id: dataId('friendRequest'), senderId: userId, receiverId: friendId,
+    createdAt: new Date().toISOString() });
+  saveFriendRequests(requests);
+  showFriends();
+}
 
-  me.friends = me.friends || [];
-  friend.friends = friend.friends || [];
-  var alreadyFriends = me.friends.includes(friendEmail);
-  me.friends = alreadyFriends ? me.friends.filter(function (id) { return id !== friendEmail; }) : me.friends.concat(friendEmail);
-  friend.friends = alreadyFriends ? friend.friends.filter(function (id) { return id !== email; }) : friend.friends.concat(email);
+function respondToFriendRequest(requestId, accepted) {
+  var requests = getFriendRequests();
+  var request = requests.find(function (item) {
+    return item.id === requestId && item.receiverId === userId;
+  });
+  if (!request) return;
+  if (accepted) {
+    var users = getUsers();
+    var me = users.find(function (item) { return item.id === userId; });
+    var sender = users.find(function (item) { return item.id === request.senderId; });
+    if (!me || !sender) return;
+    me.friends = friendIds(me, users);
+    sender.friends = friendIds(sender, users);
+    if (!me.friends.includes(sender.id)) me.friends.push(sender.id);
+    if (!sender.friends.includes(me.id)) sender.friends.push(me.id);
+    saveUsers(users);
+  }
+  saveFriendRequests(requests.filter(function (item) { return item.id !== requestId; }));
+  showFriends();
+}
+
+function cancelFriendRequest(requestId) {
+  saveFriendRequests(getFriendRequests().filter(function (item) {
+    return item.id !== requestId || item.senderId !== userId;
+  }));
+  showFriends();
+}
+
+function removeFriend(friendId) {
+  var users = getUsers();
+  var me = users.find(function (item) { return item.id === userId; });
+  var friend = users.find(function (item) { return item.id === friendId; });
+  if (!me || !friend) return;
+  me.friends = friendIds(me, users).filter(function (id) { return id !== friendId; });
+  friend.friends = friendIds(friend, users).filter(function (id) { return id !== userId; });
   saveUsers(users);
   showFriends();
 }
+
+// Tự cập nhật khi tài khoản khác thao tác ở tab khác trong cùng trình duyệt.
+window.addEventListener('storage', function (event) {
+  if (!['users', 'friendRequests', 'currentUser'].includes(event.key)) return;
+  userId = currentUserId();
+  if (!userId) { location.href = '../LogPage/auth.html'; return; }
+  showProfile();
+});

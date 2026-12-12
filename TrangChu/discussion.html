@@ -28,10 +28,22 @@
     </header>
     <section class="feed">
       <div class="form-box">
-        <h2>Tạo bài thảo luận</h2>
+        <div class="compose-heading">
+          <h2>Tạo bài thảo luận</h2>
+          <button class="section-toggle" type="button" data-toggle-section aria-controls="discussion-form-content" aria-expanded="false" data-open-label="Mở phần tạo bài" data-close-label="Đóng phần tạo bài">Mở phần tạo bài</button>
+        </div>
+        <div id="discussion-form-content" hidden>
         <form id="discussion-form">
           <label for="title">Chủ đề</label>
           <input id="title" name="title" type="text" placeholder="Ví dụ: Ôn thi Lập trình mạng">
+
+          <label for="topic">Lĩnh vực</label>
+          <select id="topic" name="topic">
+            <option value="Lập trình">Lập trình</option>
+            <option value="Web">Web</option>
+            <option value="Toán">Toán</option>
+            <option value="Khác">Khác</option>
+          </select>
 
           <label for="content">Nội dung</label>
           <textarea id="content" name="content" rows="4" placeholder="Viết câu hỏi hoặc chia sẻ của bạn..."></textarea>
@@ -42,15 +54,16 @@
             </label>
             <label class="scope-field" for="scope"><span>Hiển thị</span>
               <select id="scope" name="scope">
-                <option value="Public">Công khai</option>
-                <option value="Friends">Bạn bè</option>
-                <option value="Only Me">Chỉ mình tôi</option>
+                <option value="public">Công khai</option>
+                <option value="friends">Bạn bè</option>
+                <option value="private">Chỉ mình tôi</option>
               </select>
             </label>
             <button class="button" type="submit">Đăng bài</button>
           </div>
         </form>
         <p class="muted">Bài mới sẽ chờ kiểm duyệt; bạn vẫn có thể xem bài của mình.</p>
+        </div>
       </div>
 
       <h2 class="section-title">Bài thảo luận</h2>
@@ -61,6 +74,7 @@
   <script src="../scripts/utils.js"></script>
   <script src="../scripts/validation.js"></script>
   <script src="../scripts/disscussion.js"></script>
+  <script src="../scripts/toggle-sections.js"></script>
 </body>
 
 </html>
