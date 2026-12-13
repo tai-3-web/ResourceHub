@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem bài viết - StudySupporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-guest="true">
+  <!-- Thanh bên chỉ để trang trí, không có liên kết -->
+  <aside class="sidebar" aria-hidden="true">
+    <span class="logo">@</span>
+    <nav class="guest-nav">
+
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Dành cho bạn</h1>
+      <a class="button" href="../LogPage/auth.html" data-logout>Log out</a>
+    </header>
+
+    <section class="feed" id="guest-posts" aria-label="Bài viết công khai">
+      <p class="form-box">Chưa có bài viết nào.</p>
+    </section>
+  </main>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/disscussion.js"></script>
+</body>
+
+</html>

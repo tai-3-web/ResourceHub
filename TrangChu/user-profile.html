@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang cá nhân - StudySupporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="trangchu.html" title="Trang chủ">@</a>
+    <nav>
+      <a href="trangchu.html" title="Trang chủ" aria-label="Trang chủ">⌂</a>
+      <a href="discussion.html" title="Thảo luận" aria-label="Thảo luận">＋</a>
+      <a href="user-profile.html" title="Cá nhân" aria-label="Cá nhân">♙</a>
+      <a href="../LogPage/auth.html" data-logout title="Đăng xuất" aria-label="Đăng xuất">⇥</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header><h1>Trang cá nhân</h1></header>
+    <section class="feed">
+      <div class="profile-head">
+        <div class="avatar" id="profile-avatar">B</div>
+        <div>
+          <h2 id="profile-name">Người dùng</h2>
+          <p class="muted" id="profile-bio"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><strong id="post-count">0</strong><span>Bài thảo luận</span></div>
+        <div><strong id="resource-count">0</strong><span>Tài liệu chia sẻ</span></div>
+        <div><strong id="saved-count">0</strong><span>Nội dung đã lưu</span></div>
+      </div>
+
+      <div class="form-box">
+        <h2>Chỉnh sửa thông tin</h2>
+        <form id="profile-form">
+          <label for="displayName">Tên hiển thị</label>
+          <input id="displayName" name="displayName" type="text" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" readonly>
+
+          <label for="bio">Giới thiệu</label>
+          <textarea id="bio" name="bio" rows="3"></textarea>
+          <button class="button" type="submit">Lưu thay đổi</button>
+          <p id="profile-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="form-box">
+        <h2>Bạn bè</h2>
+        <ul class="friends" id="friends-list"></ul>
+        <a class="button" href="discussion.html">Xem thảo luận</a>
+      </div>
+    </section>
+  </main>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/user.js"></script>
+</body>
+</html>

@@ -7,7 +7,6 @@ const baiChoDuyetMau = [
     author: "Nguyễn Minh An",
     scope: "Công khai",
     createdAt: "2026-11-23T14:10:00+07:00",
-    priority: "Cao",
     content:
       "Bài viết tổng quan về container, item và các thuộc tính căn chỉnh thường dùng trong Flexbox.",
   },
@@ -17,7 +16,6 @@ const baiChoDuyetMau = [
     author: "Trần Thu Hà",
     scope: "Bạn bè",
     createdAt: "2026-11-22T09:30:00+07:00",
-    priority: "Trung bình",
     content:
       "Hướng dẫn lưu và đọc dữ liệu JSON bằng LocalStorage trong JavaScript.",
   },
@@ -27,7 +25,6 @@ const baiChoDuyetMau = [
     author: "Lê Văn Bình",
     scope: "Công khai",
     createdAt: "2026-11-21T16:45:00+07:00",
-    priority: "Thấp",
     content:
       "Các thao tác cơ bản để tìm, tạo, thay đổi và lắng nghe sự kiện trên phần tử DOM.",
   },
@@ -80,7 +77,7 @@ function hienThiDanhSachBaiChoDuyet() {
   if (danhSachBai.length === 0) {
     thanBangBaiViet.innerHTML = `
       <tr>
-        <td colspan="6" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
+        <td colspan="5" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
       </tr>
     `;
     phanTuChiTiet.innerHTML = "<p>Không có bài viết được chọn.</p>";
@@ -95,7 +92,6 @@ function hienThiDanhSachBaiChoDuyet() {
           <td>${baiViet.author}</td>
           <td>${baiViet.scope}</td>
           <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
-          <td><span class="priority priority-${String(baiViet.priority).toLowerCase()}">${baiViet.priority}</span></td>
           <td class="table-actions">
             <button type="button" class="detail-btn" data-action="detail" data-id="${baiViet.id}">Xem</button>
             <button type="button" class="approve-btn" data-action="approve" data-id="${baiViet.id}">Duyệt</button>
@@ -123,7 +119,6 @@ function hienThiChiTietBaiViet(maBaiViet) {
     <p><strong>Tác giả:</strong> ${baiViet.author}</p>
     <p><strong>Phạm vi:</strong> ${baiViet.scope}</p>
     <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString()}</p>
-    <p><strong>Ưu tiên:</strong> ${baiViet.priority}</p>
     <p>${baiViet.content}</p>
     ${baiViet.editRequest ? `<p><strong>Yêu cầu chỉnh sửa:</strong> ${baiViet.editRequest}</p>` : ""}
   `;

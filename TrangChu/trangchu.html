@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySupporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Thanh điều hướng bên trái -->
+  <aside class="sidebar">
+    <a class="logo" href="trangchu.html" title="Trang chủ">@</a>
+    <nav>
+      <a href="trangchu.html" title="Trang chủ" aria-label="Trang chủ">⌂</a>
+      <a href="discussion.html" title="Thảo luận" aria-label="Thảo luận">＋</a>
+      <a href="user-profile.html" title="Cá nhân" aria-label="Cá nhân">♙</a>
+      <a href="../LogPage/auth.html" data-logout title="Đăng xuất" aria-label="Đăng xuất">⇥</a>
+    </nav>
+  </aside>
+
+  <!-- Nội dung chính -->
+  <main id="home">
+    <header>
+      <h1>Dành cho bạn</h1>
+      <span>⊞ &nbsp; •••</span>
+    </header>
+
+    <section class="feed">
+      <!-- Ô viết bài -->
+      <div class="write" id="write">
+        <div class="avatar">B</div>
+        <input type="text" placeholder="Có gì mới?" aria-label="Nội dung bài viết mẫu">
+        <a class="button" href="discussion.html">Viết bài</a>
+      </div>
+
+      <!-- Bài viết mới sẽ xuất hiện ở đây -->
+      <div id="posts"><p class="form-box">Chưa có bài viết nào.</p></div>
+    </section>
+  </main>
+  <script src="../js/storage.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/disscussion.js"></script>
+</body>
+
+</html>
