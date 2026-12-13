@@ -1,195 +1,65 @@
-const KHOA_BAI_CHO_DUYET = "pendingPosts";
+// Kiểm duyệt các bài thật trong khóa posts.
+if (!isModerator()) location.replace('../TrangChu/index.html');
+var rows = document.getElementById('data-tbody');
+var timeFilter = document.getElementById('timeFilter');
+var count = document.getElementById('count-kiemDuyet');
+var detail = document.getElementById('hienThiChiTiet');
+var selectedPostId = null;
 
-const baiChoDuyetMau = [
-  {
-    id: "post_1",
-    title: "Hướng dẫn sử dụng Flexbox trong CSS",
-    author: "Nguyễn Minh An",
-    scope: "Công khai",
-    createdAt: "2026-11-23T14:10:00+07:00",
-    content:
-      "Bài viết tổng quan về container, item và các thuộc tính căn chỉnh thường dùng trong Flexbox.",
-  },
-  {
-    id: "post_2",
-    title: "Tổng hợp kiến thức về LocalStorage",
-    author: "Trần Thu Hà",
-    scope: "Bạn bè",
-    createdAt: "2026-11-22T09:30:00+07:00",
-    content:
-      "Hướng dẫn lưu và đọc dữ liệu JSON bằng LocalStorage trong JavaScript.",
-  },
-  {
-    id: "post_3",
-    title: "Giới thiệu JavaScript DOM",
-    author: "Lê Văn Bình",
-    scope: "Công khai",
-    createdAt: "2026-11-21T16:45:00+07:00",
-    content:
-      "Các thao tác cơ bản để tìm, tạo, thay đổi và lắng nghe sự kiện trên phần tử DOM.",
-  },
-];
-
-function khoiTaoDanhSachBaiChoDuyet() {
-  const duLieuBaiChoDuyet = localStorage.getItem(KHOA_BAI_CHO_DUYET);
-
-  if (duLieuBaiChoDuyet) {
-    try {
-      const danhSachBaiDaDoc = JSON.parse(duLieuBaiChoDuyet);
-      if (Array.isArray(danhSachBaiDaDoc)) {
-        return danhSachBaiDaDoc;
-      }
-    } catch (loi) {
-      console.error("Không thể đọc danh sách bài chờ duyệt:", loi);
-    }
-  }
-
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(baiChoDuyetMau));
-  return [...baiChoDuyetMau];
+function pendingPosts() {
+  return getPosts().filter(function (post) { return post.status === 'pending'; }).sort(function (a, b) {
+    return (new Date(a.createdAt) - new Date(b.createdAt)) * (timeFilter.value === 'oldTime' ? 1 : -1);
+  });
 }
-
-let danhSachBaiChoDuyet = khoiTaoDanhSachBaiChoDuyet();
-
-const thanBangBaiViet = document.getElementById("data-tbody");
-const locThoiGian = document.getElementById("timeFilter");
-const phanTuSoLuong = document.getElementById("count-kiemDuyet");
-const phanTuChiTiet = document.getElementById("hienThiChiTiet");
-
-function layDanhSachBaiDaSapXep() {
-  let chieuSapXep;
-
-  if (locThoiGian.value === "oldTime") {
-    chieuSapXep = 1;
-  } else {
-    chieuSapXep = -1;
-  }
-
-  return [...danhSachBaiChoDuyet].sort(
-    (baiA, baiB) =>
-      (new Date(baiA.createdAt) - new Date(baiB.createdAt)) * chieuSapXep,
-  );
+function priorityFor(post) {
+  var reports = getReports().filter(function (item) { return item.postId === post.id && item.status === 'open'; });
+  return reports.length > 1 ? 'Cao' : reports.length === 1 ? 'Trung bình' : 'Thấp';
 }
-
-function hienThiDanhSachBaiChoDuyet() {
-  const danhSachBai = layDanhSachBaiDaSapXep();
-  phanTuSoLuong.textContent = danhSachBai.length;
-
-  if (danhSachBai.length === 0) {
-    thanBangBaiViet.innerHTML = `
-      <tr>
-        <td colspan="5" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
-      </tr>
-    `;
-    phanTuChiTiet.innerHTML = "<p>Không có bài viết được chọn.</p>";
-    return;
+function renderQueue() {
+  var posts = pendingPosts();
+  count.textContent = posts.length;
+  rows.innerHTML = posts.length ? posts.map(function (post) {
+    var priority = priorityFor(post);
+    var priorityClass = priority === 'Cao' ? 'cao' : priority === 'Thấp' ? 'thap' : 'trung-binh';
+    return '<tr><td>' + safeText(post.title) + '</td><td>' + safeText(userName(post.userId)) +
+      '</td><td>' + safeText(post.scope) + '</td><td>' + new Date(post.createdAt).toLocaleString('vi-VN') +
+      '</td><td><span class="priority priority-' + priorityClass + '">' + priority + '</span></td>' +
+      '<td class="table-actions"><button type="button" class="detail-btn" data-action="detail" data-id="' + safeText(post.id) + '">Xem</button>' +
+      '<button type="button" class="approve-btn" data-action="approve" data-id="' + safeText(post.id) + '">Duyệt</button>' +
+      '<button type="button" class="reject-btn" data-action="reject" data-id="' + safeText(post.id) + '">Từ chối</button>' +
+      '<button type="button" class="detail-btn" data-action="edit" data-id="' + safeText(post.id) + '">Yêu cầu sửa</button></td></tr>';
+  }).join('') : '<tr><td colspan="6" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td></tr>';
+  if (selectedPostId && !posts.some(function (post) { return post.id === selectedPostId; })) {
+    selectedPostId = null;
+    detail.innerHTML = '<p>Chọn “Xem” ở một bài viết để đọc nội dung chi tiết.</p>';
   }
-
-  thanBangBaiViet.innerHTML = danhSachBai
-    .map(
-      (baiViet) => `
-        <tr>
-          <td>${baiViet.title}</td>
-          <td>${baiViet.author}</td>
-          <td>${baiViet.scope}</td>
-          <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
-          <td class="table-actions">
-            <button type="button" class="detail-btn" data-action="detail" data-id="${baiViet.id}">Xem</button>
-            <button type="button" class="approve-btn" data-action="approve" data-id="${baiViet.id}">Duyệt</button>
-            <button type="button" class="reject-btn" data-action="reject" data-id="${baiViet.id}">Từ chối</button>
-            <button type="button" class="detail-btn" data-action="edit" data-id="${baiViet.id}">Yêu cầu sửa</button>
-          </td>
-        </tr>
-      `,
-    )
-    .join("");
 }
-
-function hienThiChiTietBaiViet(maBaiViet) {
-  const baiViet = danhSachBaiChoDuyet.find(
-    (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
-  );
-
-  if (!baiViet) {
-    phanTuChiTiet.innerHTML = "<p>Không tìm thấy bài viết.</p>";
-    return;
-  }
-
-  phanTuChiTiet.innerHTML = `
-    <h3>${baiViet.title}</h3>
-    <p><strong>Tác giả:</strong> ${baiViet.author}</p>
-    <p><strong>Phạm vi:</strong> ${baiViet.scope}</p>
-    <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString()}</p>
-    <p>${baiViet.content}</p>
-    ${baiViet.editRequest ? `<p><strong>Yêu cầu chỉnh sửa:</strong> ${baiViet.editRequest}</p>` : ""}
-  `;
+function showDetail(post) {
+  selectedPostId = post.id;
+  detail.innerHTML = '<h3>' + safeText(post.title) + '</h3><p><strong>Tác giả:</strong> ' + safeText(userName(post.userId)) +
+    '</p><p><strong>Chủ đề:</strong> ' + safeText(post.topic || 'Khác') +
+    '</p><p><strong>Phạm vi:</strong> ' + safeText(post.scope) +
+    '</p><p><strong>Đăng lúc:</strong> ' + new Date(post.createdAt).toLocaleString('vi-VN') +
+    '</p><p>' + safeText(post.content) + '</p>' +
+    (post.mediaUrl ? '<p><a href="' + safeText(post.mediaUrl) + '" target="_blank" rel="noopener noreferrer">Media đính kèm</a></p>' : '') +
+    (post.moderatorNote ? '<p><strong>Ghi chú:</strong> ' + safeText(post.moderatorNote) + '</p>' : '');
 }
-
-function yeuCauChinhSuaBaiViet(maBaiViet) {
-  const baiViet = danhSachBaiChoDuyet.find(
-    (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
-  );
-  if (baiViet === undefined) {
-    return;
+rows.addEventListener('click', function (event) {
+  var button = event.target.closest('button[data-action]');
+  if (!button || !isModerator()) return;
+  var posts = getPosts();
+  var post = posts.find(function (item) { return item.id === button.dataset.id && item.status === 'pending'; });
+  if (!post) return;
+  if (button.dataset.action === 'detail') { showDetail(post); return; }
+  if (button.dataset.action === 'edit' || button.dataset.action === 'reject') {
+    var note = prompt(button.dataset.action === 'edit' ? 'Tác giả cần sửa gì?' : 'Lý do từ chối?');
+    if (!note || !note.trim()) return;
+    post.moderatorNote = note.trim();
   }
-
-  const noiDungYeuCau = prompt("Bạn muốn tác giả chỉnh sửa nội dung nào?");
-  if (noiDungYeuCau === null || noiDungYeuCau.trim() === "") {
-    return;
-  }
-
-  baiViet.editRequest = noiDungYeuCau.trim();
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(danhSachBaiChoDuyet));
-  alert("Đã ghi nhận yêu cầu chỉnh sửa: " + baiViet.editRequest);
-  hienThiChiTietBaiViet(maBaiViet);
-}
-
-function xuLyBaiChoDuyet(maBaiViet, thaoTac) {
-  const baiViet = danhSachBaiChoDuyet.find(
-    (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
-  );
-  if (baiViet === undefined) {
-    return;
-  }
-
-  const danhSachBaiDaXuLy = JSON.parse(
-    localStorage.getItem("reviewedPosts") || "[]",
-  );
-  if (thaoTac === "approve") {
-    baiViet.status = "approved";
-  } else {
-    baiViet.status = "rejected";
-  }
-  baiViet.reviewedAt = new Date().toISOString();
-
-  danhSachBaiDaXuLy.push(baiViet);
-  danhSachBaiChoDuyet = danhSachBaiChoDuyet.filter(
-    (baiTrongDanhSach) => baiTrongDanhSach.id !== maBaiViet,
-  );
-
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(danhSachBaiChoDuyet));
-  localStorage.setItem("reviewedPosts", JSON.stringify(danhSachBaiDaXuLy));
-hienThiDanhSachBaiChoDuyet();
-}
-
-thanBangBaiViet.addEventListener("click", (suKien) => {
-  const nut = suKien.target.closest("button[data-action]");
-  if (!nut) return;
-
-  const thaoTac = nut.dataset.action;
-  const maBaiViet = nut.dataset.id;
-
-  if (thaoTac === "detail") {
-    hienThiChiTietBaiViet(maBaiViet);
-  } else if (thaoTac === "approve") {
-    xuLyBaiChoDuyet(maBaiViet, "approve");
-  } else if (thaoTac === "reject") {
-    xuLyBaiChoDuyet(maBaiViet, "reject");
-  } else if (thaoTac === "edit") {
-    yeuCauChinhSuaBaiViet(maBaiViet);
-  }
+  post.status = button.dataset.action === 'approve' ? 'approved' : button.dataset.action === 'edit' ? 'needs_edit' : 'rejected';
+  post.updatedAt = new Date().toISOString();
+  savePosts(posts);
+  renderQueue();
 });
-
-locThoiGian.addEventListener("change", hienThiDanhSachBaiChoDuyet);
-
- hienThiDanhSachBaiChoDuyet();
-
+timeFilter.addEventListener('change', renderQueue);
+renderQueue();

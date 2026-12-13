@@ -32,6 +32,8 @@ a {
     gap: 20px;
 }
 
+#link-kiemDuyet { align-items: center; gap: 20px; }
+
 .header .menu a {
     text-decoration: none;
     color: #1f2933;

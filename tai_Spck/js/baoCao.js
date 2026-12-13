@@ -1,115 +1,47 @@
-const khoaLuuBaoCaoChoXuLy = "baoCaoChoXuLy";
-const khoaLuuBaoCaoDaXuLy = "baoCaoDaXuLy";
+// Xử lý báo cáo thật trong khóa reports.
+if (!isModerator()) location.replace('../TrangChu/index.html');
+var openTable = document.getElementById('baoCao');
+var historyTable = document.getElementById('daBaoCao');
 
-const baoCaoMau = [
-  {
-    title: "Bài viết có nội dung không phù hợp",
-    author: "Nguyễn Văn A",
-    postStatus: "Đã đăng",
-    reportCount: 3,
-    reason: "Nội dung không phù hợp",
-    reporter: "Người dùng 01, Người dùng 02",
-    reportedAt: "23/11/2026 09:00",
-  },
-  {
-    title: "Bài viết chứa thông tin sai",
-    author: "Trần Thị B",
-    postStatus: "Đã đăng",
-    reportCount: 1,
-    reason: "Thông tin chưa chính xác",
-    reporter: "Người dùng 03",
-    reportedAt: "23/11/2026 10:30",
-  },
-];
-
-let danhSachBaoCao = JSON.parse(localStorage.getItem(khoaLuuBaoCaoChoXuLy));
-if (danhSachBaoCao === null) {
-  danhSachBaoCao = baoCaoMau;
-  localStorage.setItem(khoaLuuBaoCaoChoXuLy, JSON.stringify(danhSachBaoCao));
+function renderReports() {
+  var reports = getReports();
+  var posts = getPosts();
+  var groups = {};
+  reports.filter(function (report) { return report.status === 'open'; }).forEach(function (report) {
+    if (!groups[report.postId]) groups[report.postId] = [];
+    groups[report.postId].push(report);
+  });
+  var postIds = Object.keys(groups);
+  openTable.innerHTML = postIds.length ? postIds.map(function (id) {
+    var post = posts.find(function (item) { return item.id === id; });
+    var related = groups[id];
+    return '<tr><td>' + safeText(post ? post.title : 'Bài đã xóa') + '</td><td>' + safeText(post ? userName(post.userId) : '-') +
+      '</td><td>' + safeText(post ? post.status : 'deleted') + '</td><td>' + related.length +
+      '</td><td>' + safeText(related.map(function (item) { return item.reason; }).join('; ')) + '</td><td>' +
+      '<button data-action="dismiss" data-id="' + safeText(id) + '">Bỏ qua</button> ' +
+      '<button data-action="delete" data-id="' + safeText(id) + '">Xóa bài</button></td></tr>';
+  }).join('') : '<tr><td colspan="6">Không có bài viết nào đang bị báo cáo.</td></tr>';
+  var handled = reports.filter(function (report) { return report.status !== 'open'; });
+  historyTable.innerHTML = handled.length ? handled.map(function (report) {
+    var post = posts.find(function (item) { return item.id === report.postId; });
+    return '<tr><td>' + safeText(post ? post.title : 'Bài đã xóa') + '</td><td>' + safeText(report.reason) +
+      '</td><td>' + safeText(userName(report.reporterId)) + '</td><td>' + new Date(report.createdAt).toLocaleString('vi-VN') +
+      '</td><td>' + (report.status === 'dismissed' ? 'Đã bỏ qua' : 'Đã xử lý') + '</td></tr>';
+  }).join('') : '<tr><td colspan="5">Chưa có báo cáo đã xử lý.</td></tr>';
 }
-
-let danhSachBaoCaoDaXuLy =
-  JSON.parse(localStorage.getItem(khoaLuuBaoCaoDaXuLy)) || [];
-
-const bangBaoCao = document.getElementById("baoCao");
-const bangBaoCaoDaXuLy = document.getElementById("daBaoCao");
-
-function hienThiDanhSachBaoCao() {
-  if (danhSachBaoCao.length === 0) {
-    bangBaoCao.innerHTML =
-      '<tr><td colspan="6">Không có bài viết nào đang bị báo cáo.</td></tr>';
-  } else {
-    bangBaoCao.innerHTML = danhSachBaoCao
-      .map(
-        (baoCao, viTri) => `
-          <tr>
-            <td>${baoCao.title}</td>
-            <td>${baoCao.author}</td>
-            <td>${baoCao.postStatus}</td>
-            <td>${baoCao.reportCount}</td>
-            <td>${baoCao.reason}</td>
-            <td>
-              <button data-action="ignore" data-index="${viTri}">Bỏ qua</button>
-              <button data-action="delete" data-index="${viTri}">Xóa bài</button>
-            </td>
-          </tr>
-        `,
-      )
-      .join("");
+openTable.addEventListener('click', function (event) {
+  var button = event.target.closest('button[data-action]');
+  if (!button || !isModerator()) return;
+  if (!confirm(button.dataset.action === 'delete' ? 'Xóa bài viết bị báo cáo?' : 'Bỏ qua báo cáo này?')) return;
+  var reports = getReports();
+  reports.forEach(function (report) {
+    if (report.postId === button.dataset.id && report.status === 'open') report.status = button.dataset.action === 'delete' ? 'resolved' : 'dismissed';
+  });
+  saveReports(reports);
+  if (button.dataset.action === 'delete') {
+    savePosts(getPosts().filter(function (post) { return post.id !== button.dataset.id; }));
+    saveComments(getComments().filter(function (comment) { return comment.postId !== button.dataset.id; }));
   }
-
-  if (danhSachBaoCaoDaXuLy.length === 0) {
-    bangBaoCaoDaXuLy.innerHTML =
-      '<tr><td colspan="5">Chưa có báo cáo nào được xử lý.</td></tr>';
-  } else {
-    bangBaoCaoDaXuLy.innerHTML = danhSachBaoCaoDaXuLy
-      .map(
-        (baoCao) => `
-          <tr>
-            <td>${baoCao.title}</td>
-            <td>${baoCao.reason}</td>
-            <td>${baoCao.reporter}</td>
-            <td>${baoCao.reportedAt}</td>
-            <td>${baoCao.result}</td>
-          </tr>
-        `,
-      )
-      .join("");
-  }
-}
-
-bangBaoCao.addEventListener("click", function (suKien) {
-  const nut = suKien.target.closest("button");
-  if (nut === null) {
-    return;
-  }
-
-  const viTri = Number(nut.dataset.index);
-  const baoCao = danhSachBaoCao[viTri];
-  if (baoCao === undefined) {
-    return;
-  }
-
-  let ketQua;
-  if (nut.dataset.action === "ignore") {
-    if (!confirm("Bạn có chắc muốn bỏ qua báo cáo này không?")) {
-      return;
-    }
-    ketQua = "Đã bỏ qua";
-  } else {
-    if (!confirm("Bạn có chắc muốn xóa bài viết này không?")) {
-      return;
-    }
-    ketQua = "Đã xóa bài";
-  }
-
-  baoCao.result = ketQua;
-  danhSachBaoCaoDaXuLy.push(baoCao);
-  danhSachBaoCao.splice(viTri, 1);
-
-  localStorage.setItem(khoaLuuBaoCaoChoXuLy, JSON.stringify(danhSachBaoCao));
-  localStorage.setItem(khoaLuuBaoCaoDaXuLy, JSON.stringify(danhSachBaoCaoDaXuLy));
-  hienThiDanhSachBaoCao();
+  renderReports();
 });
-
-hienThiDanhSachBaoCao();
+renderReports();

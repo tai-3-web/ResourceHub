@@ -188,6 +188,11 @@ main > h2 {
   color: #6c757d;
 }
 
+.priority { display: inline-block; border-radius: 4px; padding: 2px 7px; background: #eef4f6; }
+.priority-cao { color: #a33434; background: #fff0f0; }
+.priority-trung-binh { color: #8a5b00; background: #fff5dd; }
+.priority-thap { color: #27624a; background: #eaf7ef; }
+
 #hienThiChiTiet {
   min-width: 260px;
   padding: 16px;

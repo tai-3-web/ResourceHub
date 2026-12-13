@@ -25,6 +25,9 @@ function isModerator() { return !!currentUser() && currentUser().role === 'moder
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
   if (!isModerator()) link.hidden = true;
 });
+document.querySelectorAll('#link-kiemDuyet').forEach(function (group) {
+  group.style.display = isModerator() ? 'inline-flex' : 'none';
+});
 document.querySelectorAll('[data-logout]').forEach(function (link) {
   link.addEventListener('click', function () { localStorage.removeItem('currentUser'); });
 });

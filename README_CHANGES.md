@@ -2,7 +2,7 @@
 
 Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắt đầu chỉnh sửa đến ngày 13/12/2026. `README.md` mô tả phân công nhóm và cách chạy dự án; `Test_admin/README.md` hướng dẫn trang thử chức năng kiểm duyệt.
 
-**Trạng thái hiện tại:** Toàn bộ thư mục `tai_Spck` được lấy từ nhánh `TAI` (commit `7f0d7f1`); sau đó chỉ sửa đường dẫn HTML đến các trang, CSS và script đúng trong dự án. JavaScript và cách lưu dữ liệu của `TAI` được giữ nguyên. Những mục dưới đây ghi lại cả các thay đổi từng thực hiện trước đó; các mô tả về `tai_Spck` đã tích hợp dữ liệu thật không còn đúng với bản hiện tại.
+**Trạng thái hiện tại:** Sau khi lấy thư mục `tai_Spck` từ nhánh `TAI`, các trang đã được nối lại với dữ liệu dùng chung của dự án. Phần giao diện từ `TAI` được giữ; dữ liệu kiểm duyệt, báo cáo, thống kê và tài liệu dùng các khóa chung trong `storage.js`.
 
 ## Liên kết, điều hướng và giao diện
 
@@ -49,8 +49,11 @@ Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắ
 
 - Đã ghi nhận nhánh `TAI` trong lịch sử `DIN` ngày 13/12/2026. Chức năng lưu/lọc tài liệu từ `TAI` đã có bản dùng ID tài khoản thật trong `DIN`, nên giữ mã hiện tại; không lấy lại đoạn dùng cố định `user_demo` và khóa `DS_TaiLieu` khác với khóa đọc `documents`. Cấu hình `.gitignore` của hai nhánh đã giống nhau.
 - Sau đó từng lấy giao diện/CSS từ `TAI` và sửa mã để dùng dữ liệu chung. Theo yêu cầu mới nhất, đã thay toàn bộ `tai_Spck` bằng đúng nội dung của nhánh `TAI`, hủy phần sửa tích hợp này.
-- Bản gốc `TAI` dùng `user_demo`, `pendingPosts`, báo cáo/thống kê mẫu và một số liên kết trang cũ. `taiLieu.js` đọc `documents` nhưng ghi tài liệu mới vào `DS_TaiLieu`; vì vậy các trang `tai_Spck` hiện có thể không hoạt động đồng bộ với `DIN` cho đến khi được tích hợp lại.
+- Bản gốc `TAI` dùng `user_demo`, `pendingPosts`, báo cáo/thống kê mẫu và một số liên kết trang cũ. `taiLieu.js` từng đọc `documents` nhưng ghi tài liệu mới vào `DS_TaiLieu`; các khác biệt này đã được xử lý khi tích hợp.
 - Đã sửa riêng các đường dẫn trong HTML của `tai_Spck`: Trang chủ, Thảo luận, Đăng nhập, CSS dùng chung; bỏ script Tài liệu bị tải nhầm ở trang Kiểm duyệt.
+- Nối lại các trang `tai_Spck` với `storage.js` và `utils.js`: bài `pending` từ Thảo luận vào hàng chờ, báo cáo từ bài viết vào trang Báo cáo, tài liệu lưu theo ID người dùng, thống kê đọc dữ liệu thật. Mục admin trên nav chỉ hiện với `moderator`; thêm Cá nhân và Đăng xuất cho trang `tai_Spck`.
+- Chỉnh CSS phần Thái (`TrangChu` và `LogPage`) theo `tai_Spck`: nền xám nhạt, vùng nội dung trắng viền mảnh, màu nhấn xanh `#0f5c6e`, nav và khoảng cách đồng bộ; giữ bố cục biểu mẫu đăng nhập hai cột.
+- Bỏ hai biểu tượng trang trí không có chức năng ở góc phải tiêu đề Trang chủ.
 
 - `scripts/storage.js` cung cấp hàm đọc/ghi chung cho `users`, `posts`, `comments`, `documents`, `reports`, `friendRequests`; các quan hệ dùng ID người dùng hoặc `postId`.
 - Có bước chuyển dữ liệu cũ khi tải trang lần đầu: giữ tài khoản, bài viết, bình luận, tài liệu đã lưu và đổi tham chiếu email cũ sang ID. Đã bỏ đoạn tự xóa bài viết cũ.
