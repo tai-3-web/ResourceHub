@@ -2,6 +2,8 @@
 
 Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắt đầu chỉnh sửa đến ngày 13/12/2026. `README.md` mô tả phân công nhóm và cách chạy dự án; `Test_admin/README.md` hướng dẫn trang thử chức năng kiểm duyệt.
 
+**Trạng thái hiện tại:** Toàn bộ thư mục `tai_Spck` được lấy từ nhánh `TAI` (commit `7f0d7f1`); sau đó chỉ sửa đường dẫn HTML đến các trang, CSS và script đúng trong dự án. JavaScript và cách lưu dữ liệu của `TAI` được giữ nguyên. Những mục dưới đây ghi lại cả các thay đổi từng thực hiện trước đó; các mô tả về `tai_Spck` đã tích hợp dữ liệu thật không còn đúng với bản hiện tại.
+
 ## Liên kết, điều hướng và giao diện
 
 - Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.
@@ -46,6 +48,9 @@ Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắ
 ## Dữ liệu dùng chung và giới hạn
 
 - Đã ghi nhận nhánh `TAI` trong lịch sử `DIN` ngày 13/12/2026. Chức năng lưu/lọc tài liệu từ `TAI` đã có bản dùng ID tài khoản thật trong `DIN`, nên giữ mã hiện tại; không lấy lại đoạn dùng cố định `user_demo` và khóa `DS_TaiLieu` khác với khóa đọc `documents`. Cấu hình `.gitignore` của hai nhánh đã giống nhau.
+- Sau đó từng lấy giao diện/CSS từ `TAI` và sửa mã để dùng dữ liệu chung. Theo yêu cầu mới nhất, đã thay toàn bộ `tai_Spck` bằng đúng nội dung của nhánh `TAI`, hủy phần sửa tích hợp này.
+- Bản gốc `TAI` dùng `user_demo`, `pendingPosts`, báo cáo/thống kê mẫu và một số liên kết trang cũ. `taiLieu.js` đọc `documents` nhưng ghi tài liệu mới vào `DS_TaiLieu`; vì vậy các trang `tai_Spck` hiện có thể không hoạt động đồng bộ với `DIN` cho đến khi được tích hợp lại.
+- Đã sửa riêng các đường dẫn trong HTML của `tai_Spck`: Trang chủ, Thảo luận, Đăng nhập, CSS dùng chung; bỏ script Tài liệu bị tải nhầm ở trang Kiểm duyệt.
 
 - `scripts/storage.js` cung cấp hàm đọc/ghi chung cho `users`, `posts`, `comments`, `documents`, `reports`, `friendRequests`; các quan hệ dùng ID người dùng hoặc `postId`.
 - Có bước chuyển dữ liệu cũ khi tải trang lần đầu: giữ tài khoản, bài viết, bình luận, tài liệu đã lưu và đổi tham chiếu email cũ sang ID. Đã bỏ đoạn tự xóa bài viết cũ.

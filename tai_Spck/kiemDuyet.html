@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,66 +7,53 @@
     <link rel="stylesheet" href="css/tai_style.css">
     <link rel="stylesheet" href="css/kiemDuyet.css">
 </head>
-<body class="moderation-page">
+<body>
     <header class="header">
-      <nav class="menu" aria-label="Điều hướng chính">
+      <nav class="menu">
         <a href="../TrangChu/index.html">Trang chủ</a>
         <a href="../TrangChu/discussion.html">Thảo luận</a>
         <a href="taiLieu.html">Tài liệu</a>
-        <a href="kiemDuyet.html" aria-current="page">Kiểm duyệt</a>
-        <a href="baoCao.html">Báo cáo</a>
-        <a href="thongKe.html">Thống kê</a>
-        <a href="../TrangChu/user-profile.html">Cá nhân</a>
-        <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
+        <span id="link-kiemDuyet" style="display: none">
+          <a href="kiemDuyet.html">Kiểm duyệt</a>
+          <a href="baoCao.html">Báo cáo</a>
+          <a href="thongKe.html">Thống kê</a>
+        </span>
+        <span id="user-info"></span>
       </nav>
     </header>
-    <main class="moderation-main">
-        <div class="moderation-heading">
-            <div>
-                <h1>Hàng chờ kiểm duyệt</h1>
-                <p>Xem nội dung và chọn cách xử lý từng bài viết.</p>
-            </div>
-            <p class="result-kiemDuyet">Đang chờ duyệt <strong id="count-kiemDuyet">0</strong> bài</p>
-        </div>
+    <main>
+        <h2>Hàng chờ kiểm duyệt</h2>
 
-        <div class="moderation-layout">
-            <section class="moderation-card kiemDuyet-table" aria-label="Danh sách bài chờ duyệt">
-                <div class="table-heading">
-                    <h2>Bài chờ duyệt</h2>
-                    <label for="timeFilter">Sắp xếp
-                        <select id="timeFilter">
-                            <option value="newTime">Mới nhất</option>
-                            <option value="oldTime">Cũ nhất</option>
-                        </select>
-                    </label>
-                </div>
-                <div class="table-scroll">
+        <div class="panel table-wrap">
+            <label for="timeFilter">Lọc theo thời gian</label>
+            <select id="timeFilter">
+                <option value="newTime">Mới nhất</option>
+                <option value="oldTime">Cũ nhất</option>
+            </select>
+            <p class="result-kiemDuyet">Đang chờ duyệt: <strong id="count-kiemDuyet">0</strong> bài</p>
+        </div>
+        <div class="kiemDuyet">
+            <section class="kiemDuyet kiemDuyet-table">
                 <table>
+                    <caption>Bài chờ duyệt</caption>
                     <thead>
                         <tr>
                             <th>Tiêu đề</th>
                             <th>Tác giả</th>
                             <th>Phạm vi</th>
                             <th>Đăng lúc</th>
-                            <th>Ưu tiên</th>
                             <th>Thao tác</th>
                         </tr>
                     </thead>
                     <tbody id="data-tbody"></tbody>
                 </table>
-                </div>
             </section>
 
-            <section class="moderation-card detail-card" aria-labelledby="detail-heading">
-                <h2 id="detail-heading">Chi tiết bài viết</h2>
-                <div id="hienThiChiTiet" aria-live="polite">
-                    <p>Chọn “Xem” ở một bài viết để đọc nội dung chi tiết.</p>
-                </div>
+            <section class="kiemDuyet" id="hienThiChiTiet">
+                <p>Xem chi tiết</p>
             </section>
         </div>
     </main>
-    <script src="../scripts/storage.js"></script>
-    <script src="../scripts/utils.js"></script>
     <script src="js/kiemDuyet.js"></script>
 </body>
 </html>

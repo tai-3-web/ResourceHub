@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,26 +9,22 @@
   </head>
   <body>
     <header class="header">
-      <nav class="menu" aria-label="Điều hướng chính">
+      <nav class="menu">
         <a href="../TrangChu/index.html">Trang chủ</a>
         <a href="../TrangChu/discussion.html">Thảo luận</a>
-        <a href="taiLieu.html" aria-current="page">Tài liệu</a>
-        <a href="kiemDuyet.html">Kiểm duyệt</a>
-        <a href="baoCao.html">Báo cáo</a>
-        <a href="thongKe.html">Thống kê</a>
-        <a href="../TrangChu/user-profile.html">Cá nhân</a>
-        <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
+        <a href="taiLieu.html">Tài liệu</a>
+        <span id="link-kiemDuyet" style="display: none">
+          <a href="kiemDuyet.html">Kiểm duyệt</a>
+          <a href="baoCao.html">Báo cáo</a>
+          <a href="thongKe.html">Thống kê</a>
+        </span>
+        <span id="user-info"></span>
       </nav>
     </header>
     <main class="container-b">
         <h1>Tài liệu học tập</h1>
-        <p id="login-hint" class="khung-noi-dung" style="display: none;">Bạn đang xem tài liệu công khai. <a href="../LogPage/auth.html">Đăng nhập</a> để chia sẻ và lưu tài liệu.</p>
+        <p id="login-hint" class="khung-noi-dung" style="display: none;">Bạn chưa đăng nhập. <a href="../LogPage/auth.html">Đăng nhập</a> để chia sẻ và lưu tài liệu.</p>
         <section id="share-section" class="khung-noi-dung">
-            <div class="share-heading">
-                <h2>Chia sẻ tài liệu</h2>
-                <button class="section-toggle" type="button" data-toggle-section aria-controls="document-form-content" aria-expanded="false" data-open-label="Mở phần chia sẻ" data-close-label="Đóng phần chia sẻ">Mở phần chia sẻ</button>
-            </div>
-            <div id="document-form-content" hidden>
             <form id="form-taiLieu">
                 <fieldset>
                     <legend>Chia sẻ tài liệu</legend>
@@ -41,7 +37,7 @@
 
                     <label for="linkTaiLieu">Link tài liệu:</label>
                     <input type="url" id="linkTaiLieu" name="linkTaiLieu" required />
-
+                    
                     <div class="form-row">
                         <div>
                             <label for="loaiTaiLieu">Loại tài liệu:</label>
@@ -63,10 +59,9 @@
                     </div>
 
                     <button class="btn btn-primary" type="submit">Chia sẻ</button>
-
+                    
                 </fieldset>
                 </form>
-                </div>
                 </section>
 
                 <section class="khung-noi-dung">
@@ -101,7 +96,7 @@
                                 <option value="oldest">Cũ nhất</option>
                                 <option value="name">Tên(A → Z)</option>
                             </select>
-                        </div>
+                        </div>              
                     </div>
 
                     <div class="check-row">
@@ -114,13 +109,10 @@
 
                 <div class="resultCount" id="resultCount"></div>
                 <ul id="list"></ul>
+                
 
-
-
+        
     </main>
-    <script src="../scripts/storage.js"></script>
-    <script src="../scripts/utils.js"></script>
     <script src="js/taiLieu.js"></script>
-    <script src="../scripts/toggle-sections.js"></script>
   </body>
 </html>
