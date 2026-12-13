@@ -45,6 +45,8 @@ Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắ
 
 ## Dữ liệu dùng chung và giới hạn
 
+- Đã ghi nhận nhánh `TAI` trong lịch sử `DIN` ngày 13/12/2026. Chức năng lưu/lọc tài liệu từ `TAI` đã có bản dùng ID tài khoản thật trong `DIN`, nên giữ mã hiện tại; không lấy lại đoạn dùng cố định `user_demo` và khóa `DS_TaiLieu` khác với khóa đọc `documents`. Cấu hình `.gitignore` của hai nhánh đã giống nhau.
+
 - `scripts/storage.js` cung cấp hàm đọc/ghi chung cho `users`, `posts`, `comments`, `documents`, `reports`, `friendRequests`; các quan hệ dùng ID người dùng hoặc `postId`.
 - Có bước chuyển dữ liệu cũ khi tải trang lần đầu: giữ tài khoản, bài viết, bình luận, tài liệu đã lưu và đổi tham chiếu email cũ sang ID. Đã bỏ đoạn tự xóa bài viết cũ.
 - Dữ liệu lưu trong `localStorage` của từng origin/trình duyệt. Hai máy hoặc hai trình duyệt khác nhau không tự chia sẻ tài khoản, lời mời kết bạn, bài viết hay tài liệu.
