@@ -1,8 +1,10 @@
 # Ghi chú thay đổi dự án
 
-Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắt đầu chỉnh sửa đến ngày 13/12/2026. `README.md` mô tả phân công nhóm và cách chạy dự án; `Test_admin/README.md` hướng dẫn trang thử chức năng kiểm duyệt.
+Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắt đầu chỉnh sửa đến ngày 13/12/2026. `README.md` mô tả phân công nhóm và cách chạy dự án; `Admin/README.md` hướng dẫn trang thử chức năng kiểm duyệt.
 
 **Trạng thái hiện tại:** Sau khi lấy thư mục `tai_Spck` từ nhánh `TAI`, các trang đã được nối lại với dữ liệu dùng chung của dự án. Phần giao diện từ `TAI` được giữ; dữ liệu kiểm duyệt, báo cáo, thống kê và tài liệu dùng các khóa chung trong `storage.js`.
+
+Ngày 15/12/2026: cập nhật toàn bộ `tai_Spck` theo nhánh `TAI` tại commit `ac16897`, gồm CSS Tài liệu mới và các trang kiểm duyệt, báo cáo, thống kê. Trang Tài liệu được bổ sung lại kiểm tra phạm vi xem để khách chỉ thấy tài liệu công khai.
 
 ## Liên kết, điều hướng và giao diện
 
@@ -16,7 +18,7 @@ Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắ
 ## Tài khoản, hồ sơ và kết bạn
 
 - Tài khoản dùng ID `user_xxx`, có vai trò `user` hoặc `moderator` và thời điểm tạo. Phiên đăng nhập lưu ID trong `currentUser`.
-- Giai đoạn đầu biểu mẫu đăng ký cho tự chọn vai trò để demo; sau đó đổi trang đăng ký công khai thành chỉ tạo tài khoản `user`. Tài khoản kiểm duyệt hiện có được giữ nguyên; tài khoản `moderator` đang đăng nhập có thể tạo thêm tài khoản kiểm duyệt trong `Test_admin`.
+- Giai đoạn đầu biểu mẫu đăng ký cho tự chọn vai trò để demo; sau đó đổi trang đăng ký công khai thành chỉ tạo tài khoản `user`. Tài khoản kiểm duyệt hiện có được giữ nguyên; tài khoản `moderator` đang đăng nhập có thể tạo thêm tài khoản kiểm duyệt trong `Admin`.
 - Hồ sơ cho phép sửa tên hiển thị và giới thiệu; thống kê số bài thảo luận, tài liệu đã chia sẻ và tài liệu đã lưu từ dữ liệu hiện có.
 - Kết bạn theo luồng gửi lời mời, chấp nhận/từ chối, hủy lời mời và hủy kết bạn. Danh sách bạn bè cũ lưu bằng email được chuyển sang ID; trang hồ sơ cập nhật khi dữ liệu đổi ở tab khác cùng trình duyệt.
 
@@ -43,7 +45,8 @@ Tài liệu này tổng hợp các thay đổi đã thực hiện từ lúc bắ
 - Người dùng có thể báo cáo bài viết. Trang Báo cáo nhóm báo cáo mở theo bài, cho bỏ qua hoặc xóa bài cùng bình luận; có lịch sử báo cáo đã xử lý.
 - Trang Thống kê đọc dữ liệu thật từ bài viết, bình luận, tài liệu và báo cáo để hiển thị tổng quan và các bảng nội dung được quan tâm.
 - Các trang kiểm duyệt, báo cáo và thống kê kiểm tra vai trò `moderator`; mục tương ứng trên nav được ẩn với tài khoản thường.
-- Tạo `Test_admin` làm trang thử: tài khoản kiểm duyệt xem số liệu, tạo tài khoản kiểm duyệt mới và tạo bài `pending` mẫu. Các mục Kiểm duyệt, Báo cáo, Thống kê trong trang thử nhúng trực tiếp trang thuộc `tai_Spck`, dùng chính mã xử lý của dự án thay vì viết lại chức năng.
+- Tạo trang `Admin/admin.html`: tài khoản kiểm duyệt xem số liệu, tạo tài khoản kiểm duyệt mới và mở trực tiếp các trang Kiểm duyệt, Báo cáo, Thống kê thuộc `tai_Spck`.
+- Rút gọn `Admin/admin.js` thành các bước kiểm tra quyền, tạo tài khoản, cập nhật số liệu và chọn trang; sửa liên kết CSS, nút Đăng xuất và hướng dẫn trong `Admin/README.md`.
 
 ## Dữ liệu dùng chung và giới hạn
 

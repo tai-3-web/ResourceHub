@@ -1,39 +1,59 @@
-// Thống kê từ dữ liệu thật, dùng các khóa chung trong storage.js.
-if (!isModerator()) location.replace('../TrangChu/index.html');
-var posts = getPosts();
-var comments = getComments();
-var documents = getDocuments();
-var reports = getReports();
-var openReports = reports.filter(function (item) { return item.status === 'open'; });
-document.getElementById('thongKe').innerHTML =
-  '<p>Số bài viết: <strong>' + posts.length + '</strong></p>' +
-  '<p>Số tài liệu: <strong>' + documents.length + '</strong></p>' +
-  '<p>Bài đang bị báo cáo: <strong>' + new Set(openReports.map(function (item) { return item.postId; })).size + '</strong></p>' +
-  '<p>Báo cáo đã xử lý: <strong>' + (reports.length - openReports.length) + '</strong></p>';
+// Lấy dữ liệu bài viết, tài liệu và bình luận đã lưu.
+const baiViets = getPosts();
+const taiLieus = getDocuments();
+const binhLuans = getComments();
 
-document.getElementById('top-posts-body').innerHTML = [...posts]
-  .sort(function (a, b) { return (b.likes || 0) - (a.likes || 0); }).slice(0, 5)
-  .map(function (post, index) {
-    return '<tr><td>' + (index + 1) + '</td><td>' + safeText(post.title) + '</td><td>' + safeText(userName(post.userId)) +
-      '</td><td>' + (post.likes || 0) + '</td><td>' + comments.filter(function (item) { return item.postId === post.id; }).length + '</td></tr>';
-  }).join('') || '<tr><td colspan="5">Chưa có bài viết.</td></tr>';
+const phanTuThongKe = document.getElementById("thongKe");
+const thanBaiVietNoiBat = document.getElementById("top-posts-body");
+const thanTaiLieuNoiBat = document.getElementById("top-resources-body");
 
-document.getElementById('top-resources-body').innerHTML = [...documents]
-  .sort(function (a, b) { return (b.savedBy || []).length - (a.savedBy || []).length; }).slice(0, 5)
-  .map(function (item, index) {
-    return '<tr><td>' + (index + 1) + '</td><td>' + safeText(item.tenTaiLieu) + '</td><td>' + safeText(userName(item.nguoiChiaSe)) +
-      '</td><td>' + safeText(item.phamViChiaSe) + '</td><td>' + (item.savedBy || []).length + '</td></tr>';
-  }).join('') || '<tr><td colspan="5">Chưa có tài liệu.</td></tr>';
+// 1. Hiển thị số liệu tổng quan.
+phanTuThongKe.innerHTML = `
+  <p>Số bài viết: <strong>${baiViets.length}</strong></p>
+  <p>Số tài liệu: <strong>${taiLieus.length}</strong></p>
+`;
 
-var reportGroups = {};
-reports.forEach(function (report) {
-  if (!reportGroups[report.postId]) reportGroups[report.postId] = [];
-  reportGroups[report.postId].push(report);
+// 2. Hiển thị Top 5 bài viết nổi bật (sắp xếp theo lượt thích giảm dần).
+const baiVietNoiBat = [...baiViets]
+  .sort((a, b) => (b.likes || 0) - (a.likes || 0))
+  .slice(0, 5);
+
+let htmlBaiViet = "";
+baiVietNoiBat.forEach((baiViet, viTri) => {
+  // Đếm số bình luận thuộc bài viết này.
+  const soBinhLuan = binhLuans.filter(
+    (bl) => bl.postId === baiViet.id,
+  ).length;
+
+  htmlBaiViet += `
+    <tr>
+      <td>${viTri + 1}</td>
+      <td>${baiViet.title}</td>
+      <td>${userName(baiViet.userId)}</td>
+      <td>${baiViet.likes || 0}</td>
+      <td>${soBinhLuan}</td>
+    </tr>
+  `;
 });
-document.getElementById('reported-body').innerHTML = Object.keys(reportGroups)
-  .sort(function (a, b) { return reportGroups[b].length - reportGroups[a].length; }).slice(0, 5)
-  .map(function (id) {
-    var post = posts.find(function (item) { return item.id === id; });
-    return '<tr><td>' + safeText(post ? post.title : 'Bài đã xóa') + '</td><td>' + safeText(post ? post.status : 'deleted') +
-      '</td><td>' + reportGroups[id].length + '</td><td>' + reportGroups[id].filter(function (item) { return item.status === 'open'; }).length + '</td></tr>';
-  }).join('') || '<tr><td colspan="4">Chưa có bài viết bị báo cáo.</td></tr>';
+thanBaiVietNoiBat.innerHTML = htmlBaiViet;
+
+// 3. Hiển thị Top 5 tài liệu nổi bật (sắp xếp theo lượt lưu giảm dần).
+const taiLieuNoiBat = [...taiLieus]
+  .sort((a, b) => (b.savedBy || []).length - (a.savedBy || []).length)
+  .slice(0, 5);
+
+let htmlTaiLieu = "";
+taiLieuNoiBat.forEach((taiLieu, viTri) => {
+  const nguoiChiaSe = taiLieu.tenNguoiChiaSe || userName(taiLieu.nguoiChiaSe);
+  const soLuotLuu = (taiLieu.savedBy || []).length;
+
+  htmlTaiLieu += `
+    <tr>
+      <td>${viTri + 1}</td>
+      <td>${taiLieu.tenTaiLieu}</td>
+      <td>${nguoiChiaSe}</td>
+      <td>${soLuotLuu}</td>
+    </tr>
+  `;
+});
+thanTaiLieuNoiBat.innerHTML = htmlTaiLieu;

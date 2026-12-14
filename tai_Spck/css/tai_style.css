@@ -32,8 +32,6 @@ a {
     gap: 20px;
 }
 
-#link-kiemDuyet { align-items: center; gap: 20px; }
-
 .header .menu a {
     text-decoration: none;
     color: #1f2933;
@@ -43,41 +41,4 @@ a {
 .header .menu a:hover {
     color: #0f5c6e;
     text-decoration: underline;
-}
-
-
-.item {
-  position: relative;
-  list-style: none;
-  border: 1px solid black;
-  border-radius: 5px;
-  margin-bottom: 10px;
-  padding: 10px;
-  background-color: antiquewhite;
-}
-
-.btn-luuTaiLieu {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-}
-
-.btn-moTaiLieu {
-  display: inline-block;
-  margin: 10px 8px 0 0;
-  padding: 5px 12px;
-  border-radius: 4px;
-  background-color: #007bff;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.btn-moTaiLieu:hover {
-  background-color: #e6f2f4;
-  color: blue;
-}
-
-.btn-luuTaiLieu:hover {
-  background-color: #ffffff;
-  color: #0f5c6e;
 }

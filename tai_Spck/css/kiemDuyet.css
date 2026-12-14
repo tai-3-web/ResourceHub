@@ -2,149 +2,60 @@ body {
     background-color: #f5f5f5;
 }
 
-.container-b {
-    max-width: 1200px;
-    margin: 24px auto;
-    padding: 0 16px 32px;
-}
-
-.container-b h1 {
-    font-size: 28px;
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.login-hint {
-    color: #5f6c7b;
-    font-size: 14px;
-    margin-bottom: 24px;
-}
-
-
-.khung-noi-dung {
-    background: #ffffff;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-}
-
-.khung-noi-dung fieldset {
-    border: 1px solid #d8dee4;
-  border-radius: 6px;
-    padding: 12px 16px 16px;
-}
-
-.khung-noi-dung legend {
- font-weight: bold;
-  padding: 0 6px;
-}
-
-.container-b label {
-  display: block;
-  margin: 9px 0 3px;
-font-size: 15px;
-
-}
-
-.container-b input[type="text"],
-.continer-b input[type="url"],
-.container-b textarea,
-.container-b select {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #d8dee4;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-.container-b textarea {
-  resize: vertical;
-  min-height: 80px;
-}
-
-.form-row {
-    display: flex;
-    gap: 20px;
-}
-
-button {
-    background-color: #007bff;
-    color: #ffffff;
-    border: none;
-    padding: 5px 20px;
-    margin-top: 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-}
-.btn:hover {
-  background: #e6f2f4;
-  color: blue;
-}
-
-
-/* Thanh lọc */
-.thanh-bo-loc {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.check-row {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-/* Thẻ tài liệu */
-.card-all{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-
-}
-
-.card {
-      background: #ffffff;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  padding: 16px;
-
-}
-
-.card h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-.kiemDuyet {
-  margin: 16px 24px;
-}
-
-main > .kiemDuyet:last-of-type {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 16px;
-  align-items: start;
-}
-
 main > h2 {
   margin: 24px 24px 0;
+}
+label {
+  margin-left: 40px;
+  margin-top: 10px;
+}
+
+#timeFilter {
+  background: #dcde71;
+  border: 1px solid #d8dee4;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+#timeFilter:hover {
+  background: #d8dee4;
+}
+
+div > .result-kiemDuyet {
+  margin-left: 40px;
 }
 
 .result-kiemDuyet {
   margin-top: 8px;
 }
 
+
+.kiemDuyet {
+  margin: 16px 24px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+
+
+
+
 .kiemDuyet-table {
   width: 100%;
-  overflow-x: auto;
+  flex: 2;
+
 }
 
 .kiemDuyet-table table {
-  width: 100%;
+  width: 100%;;
   border-collapse: collapse;
   background: #ffffff;
+}
+
+caption {
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
 .kiemDuyet-table th,
@@ -159,27 +70,29 @@ main > h2 {
   background: #eef4f6;
 }
 
-.table-actions {
+.nhom-nut-thao-tac {
   white-space: nowrap;
 }
 
-.table-actions button,
-.approve-btn,
-.reject-btn,
-.detail-btn {
+.nhom-nut-thao-tac button,
+.nut-duyet,
+.nut-tu-choi,
+.nut-xem,
+.nut-yeu-cau-sua {
   margin: 2px;
   padding: 5px 10px;
 }
 
-.approve-btn {
+.nut-duyet {
   background: #198754;
 }
 
-.reject-btn {
+.nut-tu-choi {
   background: #dc3545;
 }
 
-.detail-btn {
+.nut-xem,
+.nut-yeu-cau-sua {
   background: #0f5c6e;
 }
 
@@ -188,13 +101,8 @@ main > h2 {
   color: #6c757d;
 }
 
-.priority { display: inline-block; border-radius: 4px; padding: 2px 7px; background: #eef4f6; }
-.priority-cao { color: #a33434; background: #fff0f0; }
-.priority-trung-binh { color: #8a5b00; background: #fff5dd; }
-.priority-thap { color: #27624a; background: #eaf7ef; }
-
 #hienThiChiTiet {
-  min-width: 260px;
+  flex: 1;
   padding: 16px;
   border: 1px solid #d8dee4;
   border-radius: 8px;
@@ -207,4 +115,26 @@ main > h2 {
 
 #hienThiChiTiet p {
   margin-bottom: 6px;
+}
+
+
+
+.nhom-nut-thao-tac button {
+  margin: 2px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.nut-xem,
+.nut-yeu-cau-sua { background: #0f5c6e; }
+
+.nut-duyet { background: #198754; }
+.nut-tu-choi { background: #dc3545; }
+
+.nhom-nut-thao-tac button:hover {
+  background: #e6f2f4;
+  color: blue;
 }

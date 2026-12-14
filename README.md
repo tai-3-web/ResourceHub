@@ -1,6 +1,6 @@
 # ResourceHub
 
-Xem [README_CHANGES.md](README_CHANGES.md) để biết đầy đủ các thay đổi của dự án đến ngày 13/12/2026. Hướng dẫn trang thử kiểm duyệt nằm trong [Test_admin/README.md](Test_admin/README.md).
+Xem [README_CHANGES.md](README_CHANGES.md) để biết đầy đủ các thay đổi của dự án đến ngày 13/12/2026. Hướng dẫn trang quản trị nằm trong [Admin/README.md](Admin/README.md).
 
 1. Phân công công việc:
 

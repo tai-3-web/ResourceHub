@@ -19,14 +19,12 @@
           <a href="thongKe.html">Thống kê</a>
         </span>
         <span id="user-info"></span>
-        <a href="../TrangChu/user-profile.html">Cá nhân</a>
-        <a href="../LogPage/auth.html" data-logout>Đăng xuất</a>
       </nav>
     </header>
     <main>
         <h2>Hàng chờ kiểm duyệt</h2>
 
-        <div class="panel table-wrap">
+        <div class="panel">
             <label for="timeFilter">Lọc theo thời gian</label>
             <select id="timeFilter">
                 <option value="newTime">Mới nhất</option>
@@ -35,16 +33,14 @@
             <p class="result-kiemDuyet">Đang chờ duyệt: <strong id="count-kiemDuyet">0</strong> bài</p>
         </div>
         <div class="kiemDuyet">
-            <section class="kiemDuyet kiemDuyet-table">
+            <section class="kiemDuyet-table">
                 <table>
                     <caption>Bài chờ duyệt</caption>
                     <thead>
                         <tr>
                             <th>Tiêu đề</th>
                             <th>Tác giả</th>
-                            <th>Phạm vi</th>
                             <th>Đăng lúc</th>
-                            <th>Ưu tiên</th>
                             <th>Thao tác</th>
                         </tr>
                     </thead>
@@ -52,7 +48,7 @@
                 </table>
             </section>
 
-            <section class="kiemDuyet" id="hienThiChiTiet">
+            <section id="hienThiChiTiet">
                 <p>Xem chi tiết</p>
             </section>
         </div>
