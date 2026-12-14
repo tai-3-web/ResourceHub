@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tài liệu</title>
     <link rel="stylesheet" href="css/tai_style.css" />
+    <link rel="stylesheet" href="css/taiLieu.css" />
     <link rel="stylesheet" href="css/kiemDuyet.css" />
   </head>
   <body>
@@ -21,7 +22,7 @@
         <span id="user-info"></span>
       </nav>
     </header>
-    <main class="container-b">
+    <main class="container">
       <h1>Tài liệu học tập</h1>
       <p id="login-hint" class="khung-noi-dung" style="display: none">
         Bạn chưa đăng nhập. <a href="../LogPage/auth.html">Đăng nhập</a> để chia
@@ -33,13 +34,13 @@
             <legend>Chia sẻ tài liệu</legend>
 
             <label for="tenTaiLieu">Tên tài liệu:</label>
-            <input type="text" id="tenTaiLieu" name="tenTaiLieu" required />
+            <input type="text" id="tenTaiLieu" name="tenTaiLieu" placeholder="Nhập tên tài liệu..." required />
 
             <label for="moTaTaiLieu">Mô tả tài liệu:</label>
-            <textarea id="moTaTaiLieu" name="moTaTaiLieu" required></textarea>
+            <textarea id="moTaTaiLieu" name="moTaTaiLieu" placeholder="Nhập mô tả tài liệu..." required></textarea>
 
             <label for="linkTaiLieu">Link tài liệu:</label>
-            <input type="url" id="linkTaiLieu" name="linkTaiLieu" required />
+            <input type="url" id="linkTaiLieu" name="linkTaiLieu" placeholder="Nhập link tài liệu..." required />
 
             <div class="form-row">
               <div>

@@ -51,10 +51,10 @@ function hienThiDanhSachBaiChoDuyet() {
         <td>${userName(baiViet.userId)}</td>
         <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
         <td class="nhom-nut-thao-tac">
-          <button type="button" onclick="hienThiChiTietBaiViet('${baiViet.id}')">Xem</button>
-          <button type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'duyet')">Duyệt</button>
-          <button type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'tu-choi')">Từ chối</button>
-          <button type="button" onclick="yeuCauChinhSuaBaiViet('${baiViet.id}')">Yêu cầu sửa</button>
+          <button class="nut-xem" type="button" onclick="hienThiChiTietBaiViet('${baiViet.id}')">Xem</button>
+          <button class="nut-duyet" type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'duyet')">Duyệt</button>
+          <button class="nut-tu-choi" type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'tu-choi')">Từ chối</button>
+          <button class="nut-yeu-cau-sua" type="button" onclick="yeuCauChinhSuaBaiViet('${baiViet.id}')">Yêu cầu sửa</button>
         </td>
       </tr>
     `;

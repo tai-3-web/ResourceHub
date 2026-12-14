@@ -41,7 +41,7 @@ main h2 {
 }
 
 .panel th {
-  background: #eef4f6;
+  background: #88cae0;
 }
 
 .panel caption {
@@ -61,6 +61,4 @@ main h2 {
   font-size: 14px;
 }
 
-.panel button:hover {
-  opacity: 0.85;
-}
+

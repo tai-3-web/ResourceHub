@@ -15,8 +15,7 @@ main h1 {
 }
 
 .thongKe {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  display: flex;
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -26,6 +25,7 @@ main h1 {
   background: #ffffff;
   border: 1px solid #d8dee4;
   border-radius: 8px;
+  flex: 1;
 }
 
 .thongKe strong {
