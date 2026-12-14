@@ -1,195 +1,145 @@
-const KHOA_BAI_CHO_DUYET = "pendingPosts";
+// Lấy các bài viết đang có trạng thái chờ kiểm duyệt.
+let danhSachBaiChoDuyet = getPosts().filter(
+  (baiViet) => baiViet.status === "pending",
+);
 
-const baiChoDuyetMau = [
-  {
-    id: "post_1",
-    title: "Hướng dẫn sử dụng Flexbox trong CSS",
-    author: "Nguyễn Minh An",
-    scope: "Công khai",
-    createdAt: "2026-11-23T14:10:00+07:00",
-    content:
-      "Bài viết tổng quan về container, item và các thuộc tính căn chỉnh thường dùng trong Flexbox.",
-  },
-  {
-    id: "post_2",
-    title: "Tổng hợp kiến thức về LocalStorage",
-    author: "Trần Thu Hà",
-    scope: "Bạn bè",
-    createdAt: "2026-11-22T09:30:00+07:00",
-    content:
-      "Hướng dẫn lưu và đọc dữ liệu JSON bằng LocalStorage trong JavaScript.",
-  },
-  {
-    id: "post_3",
-    title: "Giới thiệu JavaScript DOM",
-    author: "Lê Văn Bình",
-    scope: "Công khai",
-    createdAt: "2026-11-21T16:45:00+07:00",
-    content:
-      "Các thao tác cơ bản để tìm, tạo, thay đổi và lắng nghe sự kiện trên phần tử DOM.",
-  },
-];
-
-function khoiTaoDanhSachBaiChoDuyet() {
-  const duLieuBaiChoDuyet = localStorage.getItem(KHOA_BAI_CHO_DUYET);
-
-  if (duLieuBaiChoDuyet) {
-    try {
-      const danhSachBaiDaDoc = JSON.parse(duLieuBaiChoDuyet);
-      if (Array.isArray(danhSachBaiDaDoc)) {
-        return danhSachBaiDaDoc;
-      }
-    } catch (loi) {
-      console.error("Không thể đọc danh sách bài chờ duyệt:", loi);
-    }
-  }
-
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(baiChoDuyetMau));
-  return [...baiChoDuyetMau];
-}
-
-let danhSachBaiChoDuyet = khoiTaoDanhSachBaiChoDuyet();
-
+// Lấy các phần tử HTML dùng để hiển thị và lọc danh sách.
 const thanBangBaiViet = document.getElementById("data-tbody");
 const locThoiGian = document.getElementById("timeFilter");
 const phanTuSoLuong = document.getElementById("count-kiemDuyet");
 const phanTuChiTiet = document.getElementById("hienThiChiTiet");
 
+// Trả về bản sao danh sách đã sắp xếp theo thời gian đăng.
 function layDanhSachBaiDaSapXep() {
-  let chieuSapXep;
+  const danhSachBai = [...danhSachBaiChoDuyet];
 
   if (locThoiGian.value === "oldTime") {
-    chieuSapXep = 1;
+    danhSachBai.sort(
+      (baiA, baiB) => new Date(baiA.createdAt) - new Date(baiB.createdAt),
+    );
   } else {
-    chieuSapXep = -1;
+    danhSachBai.sort(
+      (baiA, baiB) => new Date(baiB.createdAt) - new Date(baiA.createdAt),
+    );
   }
 
-  return [...danhSachBaiChoDuyet].sort(
-    (baiA, baiB) =>
-      (new Date(baiA.createdAt) - new Date(baiB.createdAt)) * chieuSapXep,
-  );
+  return danhSachBai;
 }
 
+// Hiển thị danh sách bài viết đang chờ kiểm duyệt.
 function hienThiDanhSachBaiChoDuyet() {
   const danhSachBai = layDanhSachBaiDaSapXep();
   phanTuSoLuong.textContent = danhSachBai.length;
 
   if (danhSachBai.length === 0) {
+    // Hiện thông báo nếu hàng chờ đang trống.
     thanBangBaiViet.innerHTML = `
       <tr>
-        <td colspan="5" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
+        <td colspan="4" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
       </tr>
     `;
     phanTuChiTiet.innerHTML = "<p>Không có bài viết được chọn.</p>";
     return;
   }
 
-  thanBangBaiViet.innerHTML = danhSachBai
-    .map(
-      (baiViet) => `
-        <tr>
-          <td>${baiViet.title}</td>
-          <td>${baiViet.author}</td>
-          <td>${baiViet.scope}</td>
-          <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
-          <td class="table-actions">
-            <button type="button" class="detail-btn" data-action="detail" data-id="${baiViet.id}">Xem</button>
-            <button type="button" class="approve-btn" data-action="approve" data-id="${baiViet.id}">Duyệt</button>
-            <button type="button" class="reject-btn" data-action="reject" data-id="${baiViet.id}">Từ chối</button>
-            <button type="button" class="detail-btn" data-action="edit" data-id="${baiViet.id}">Yêu cầu sửa</button>
-          </td>
-        </tr>
-      `,
-    )
-    .join("");
+  // Tạo một dòng cho mỗi bài viết cùng các nút thao tác.
+  let html = "";
+  danhSachBai.forEach((baiViet) => {
+    html += `
+      <tr>
+        <td>${baiViet.title}</td>
+        <td>${userName(baiViet.userId)}</td>
+        <td>${new Date(baiViet.createdAt).toLocaleString()}</td>
+        <td class="nhom-nut-thao-tac">
+          <button type="button" onclick="hienThiChiTietBaiViet('${baiViet.id}')">Xem</button>
+          <button type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'duyet')">Duyệt</button>
+          <button type="button" onclick="xuLyBaiChoDuyet('${baiViet.id}', 'tu-choi')">Từ chối</button>
+          <button type="button" onclick="yeuCauChinhSuaBaiViet('${baiViet.id}')">Yêu cầu sửa</button>
+        </td>
+      </tr>
+    `;
+  });
+  thanBangBaiViet.innerHTML = html;
 }
 
+// Tìm bài viết theo mã và hiển thị nội dung chi tiết.
 function hienThiChiTietBaiViet(maBaiViet) {
-  const baiViet = danhSachBaiChoDuyet.find(
+  const baiViet = getPosts().find(
     (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
   );
+  if (!baiViet) return;
 
-  if (!baiViet) {
-    phanTuChiTiet.innerHTML = "<p>Không tìm thấy bài viết.</p>";
-    return;
+  // Hiển thị thông tin bài viết và ghi chú kiểm duyệt nếu có.
+  let ghiChu = "";
+  if (baiViet.moderatorNote) {
+    ghiChu = `<p><strong>Ghi chú kiểm duyệt:</strong> ${baiViet.moderatorNote}</p>`;
   }
 
   phanTuChiTiet.innerHTML = `
     <h3>${baiViet.title}</h3>
-    <p><strong>Tác giả:</strong> ${baiViet.author}</p>
-    <p><strong>Phạm vi:</strong> ${baiViet.scope}</p>
+    <p><strong>Tác giả:</strong> ${userName(baiViet.userId)}</p>
     <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString()}</p>
     <p>${baiViet.content}</p>
-    ${baiViet.editRequest ? `<p><strong>Yêu cầu chỉnh sửa:</strong> ${baiViet.editRequest}</p>` : ""}
+    ${ghiChu}
   `;
 }
 
+// Lưu yêu cầu chỉnh sửa và chuyển bài viết sang trạng thái cần sửa.
 function yeuCauChinhSuaBaiViet(maBaiViet) {
-  const baiViet = danhSachBaiChoDuyet.find(
+  const danhSachBaiViet = getPosts();
+  const baiViet = danhSachBaiViet.find(
     (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
   );
-  if (baiViet === undefined) {
-    return;
-  }
+  if (!baiViet) return;
 
+  // Yêu cầu người kiểm duyệt nhập nội dung cần tác giả chỉnh sửa.
   const noiDungYeuCau = prompt("Bạn muốn tác giả chỉnh sửa nội dung nào?");
   if (noiDungYeuCau === null || noiDungYeuCau.trim() === "") {
     return;
   }
 
-  baiViet.editRequest = noiDungYeuCau.trim();
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(danhSachBaiChoDuyet));
-  alert("Đã ghi nhận yêu cầu chỉnh sửa: " + baiViet.editRequest);
+  baiViet.moderatorNote = noiDungYeuCau.trim();
+  baiViet.status = "needs_edit";
+  savePosts(danhSachBaiViet);
+
+  // Cập nhật hàng chờ vì bài viết này không còn ở trạng thái pending.
+  danhSachBaiChoDuyet = danhSachBaiViet.filter(
+    (baiTrongDanhSach) => baiTrongDanhSach.status === "pending",
+  );
+  hienThiDanhSachBaiChoDuyet();
+  alert("Đã ghi nhận yêu cầu chỉnh sửa: " + baiViet.moderatorNote);
   hienThiChiTietBaiViet(maBaiViet);
 }
 
+// Duyệt hoặc từ chối bài viết, sau đó lưu trạng thái mới.
 function xuLyBaiChoDuyet(maBaiViet, thaoTac) {
-  const baiViet = danhSachBaiChoDuyet.find(
+  const danhSachBaiViet = getPosts();
+  const baiViet = danhSachBaiViet.find(
     (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
   );
   if (baiViet === undefined) {
     return;
   }
 
-  const danhSachBaiDaXuLy = JSON.parse(
-    localStorage.getItem("reviewedPosts") || "[]",
-  );
-  if (thaoTac === "approve") {
+  // Chọn trạng thái dựa trên thao tác của người kiểm duyệt.
+  if (thaoTac === "duyet") {
     baiViet.status = "approved";
   } else {
     baiViet.status = "rejected";
   }
   baiViet.reviewedAt = new Date().toISOString();
 
-  danhSachBaiDaXuLy.push(baiViet);
-  danhSachBaiChoDuyet = danhSachBaiChoDuyet.filter(
-    (baiTrongDanhSach) => baiTrongDanhSach.id !== maBaiViet,
-  );
+  savePosts(danhSachBaiViet);
 
-  localStorage.setItem(KHOA_BAI_CHO_DUYET, JSON.stringify(danhSachBaiChoDuyet));
-  localStorage.setItem("reviewedPosts", JSON.stringify(danhSachBaiDaXuLy));
-hienThiDanhSachBaiChoDuyet();
+  // Cập nhật hàng chờ để bỏ bài viết vừa xử lý.
+  danhSachBaiChoDuyet = danhSachBaiViet.filter(
+    (baiTrongDanhSach) => baiTrongDanhSach.status === "pending",
+  );
+  hienThiDanhSachBaiChoDuyet();
 }
 
-thanBangBaiViet.addEventListener("click", (suKien) => {
-  const nut = suKien.target.closest("button[data-action]");
-  if (!nut) return;
-
-  const thaoTac = nut.dataset.action;
-  const maBaiViet = nut.dataset.id;
-
-  if (thaoTac === "detail") {
-    hienThiChiTietBaiViet(maBaiViet);
-  } else if (thaoTac === "approve") {
-    xuLyBaiChoDuyet(maBaiViet, "approve");
-  } else if (thaoTac === "reject") {
-    xuLyBaiChoDuyet(maBaiViet, "reject");
-  } else if (thaoTac === "edit") {
-    yeuCauChinhSuaBaiViet(maBaiViet);
-  }
-});
-
+// Vẽ lại danh sách khi người dùng đổi thứ tự thời gian.
 locThoiGian.addEventListener("change", hienThiDanhSachBaiChoDuyet);
 
- hienThiDanhSachBaiChoDuyet();
-
+// Hiển thị hàng chờ ngay khi trang được mở.
+hienThiDanhSachBaiChoDuyet();

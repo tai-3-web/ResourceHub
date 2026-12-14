@@ -1,171 +1,123 @@
-const danhSachTaiLieuMau = [
-  {
-    id: "doc_1",
-    tenTaiLieu: "Giáo trình Lập trình Web HTML5 & CSS3",
-    moTaTaiLieu:
-      "Tổng hợp kiến thức nền tảng về cấu trúc HTML ngữ nghĩa và Flexbox/Grid.",
-    linkTaiLieu: "https://developer.mozilla.org/vi/docs/Learn",
-    loaiTaiLieu: "document",
-    phamViChiaSe: "public",
-    nguoiChiaSe: "user_demo",
-    tenNguoiChiaSe: "Sinh viên Demo",
-    savedBy: ["user_demo"],
-    ngayTao: "2026-11-18T08:30:00.000Z",
-  },
-  {
-    id: "doc_2",
-    tenTaiLieu: "Video hướng dẫn JavaScript DOM & Event Loop",
-    moTaTaiLieu:
-      "Giải thích chi tiết cách xử lý sự kiện, bất đồng bộ và thao tác DOM thuần.",
-    linkTaiLieu: "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
-    loaiTaiLieu: "video",
-    phamViChiaSe: "public",
-    nguoiChiaSe: "user_other_1",
-    tenNguoiChiaSe: "Trần Minh Khoa",
-    savedBy: ["user_demo"],
-    ngayTao: "2026-11-20T14:15:00.000Z",
-  },
-  {
-    id: "doc_3",
-    tenTaiLieu: "Sơ đồ kiến trúc Client - Server & LocalStorage",
-    moTaTaiLieu: "Hình ảnh minh họa luồng dữ liệu cho báo cáo bài tập lớn.",
-    linkTaiLieu: "https://web.dev/learn/",
-    loaiTaiLieu: "image",
-    phamViChiaSe: "friends",
-    nguoiChiaSe: "user_other_2",
-    tenNguoiChiaSe: "Lê Thu Hà",
-    savedBy: [],
-    ngayTao: "2026-11-15T09:00:00.000Z",
-  },
-  {
-    id: "doc_4",
-    tenTaiLieu: "Tài liệu tham khảo API LocalStorage MDN",
-    moTaTaiLieu: "Ghi chú riêng về giới hạn dung lượng và cách lưu trữ JSON.",
-    linkTaiLieu:
-      "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
-    loaiTaiLieu: "link",
-    phamViChiaSe: "private",
-    nguoiChiaSe: "user_demo",
-    tenNguoiChiaSe: "Sinh viên Demo",
-    savedBy: [],
-    ngayTao: "2026-11-21T07:45:00.000Z",
-  },
-];
+// =========================================================================
+// 1. KHAI BÁO CÁC PHẦN TỬ DOM (Lấy các thẻ HTML để JavaScript điều khiển)
+// =========================================================================
+const danhSachHienThi = document.getElementById("list");             // Thẻ chứa danh sách tài liệu
+const phanTuSoKetQua = document.getElementById("resultCount");       // Thẻ hiển thị "Tìm thấy X kết quả"
+const formChiaSe = document.getElementById("form-taiLieu");          // Biểu mẫu thêm tài liệu mới
+const oNhapTimKiem = document.getElementById("timKiemTaiLieu");      // Ô nhập từ khóa tìm kiếm
+const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu");  // Dropdown lọc theo loại tài liệu
+const locPhamVi = document.getElementById("boLocPhamViChiaSe");      // Dropdown lọc theo phạm vi chia sẻ
+const luaChonSapXep = document.getElementById("sapXep");             // Dropdown chọn kiểu sắp xếp
+const chiHienThiDaLuu = document.getElementById("only-saved");       // Checkbox "Chỉ hiện tài liệu đã lưu"
+const chiHienThiDaChiaSe = document.getElementById("only-shared");   // Checkbox "Chỉ hiện tài liệu tôi chia sẻ"
 
-let danhSachTaiLieu = JSON.parse(localStorage.getItem("documents") || "null");
-if (danhSachTaiLieu === null) {
-  danhSachTaiLieu = [...danhSachTaiLieuMau];
+// =========================================================================
+// 2. KHỞI TẠO DỮ LIỆU & KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
+// =========================================================================
+// Lấy danh sách tài liệu đã lưu từ hàm dùng chung
+let danhSachTaiLieu = getDocuments();
+
+// Lấy thông tin người dùng đang đăng nhập (nếu chưa đăng nhập sẽ trả về null/undefined)
+const nguoiDung = currentUser();
+const userId = currentUserId();
+
+// Phân quyền giao diện theo trạng thái đăng nhập:
+// - Chưa đăng nhập (!userId) -> ẩn form chia sẻ tài liệu
+document.getElementById("share-section").hidden = !userId;
+// - Đã đăng nhập -> ẩn dòng nhắc nhở đăng nhập ("none"), ngược lại hiện ra ("block")
+const logHint = document.getElementById("login-hint");
+if (userId) {
+  logHint.style.display = "none";
+} else {
+  logHint.style.display = "block";
 }
 
-const danhSachHienThi = document.getElementById("list");
-const oNhapTimKiem = document.getElementById("timKiemTaiLieu");
-const phanTuSoKetQua = document.getElementById("resultCount");
-const formChiaSe = document.getElementById("form-taiLieu");
+// =========================================================================
+// 3. CÁC HÀM XỬ LÝ CHÍNH (FUNCTIONS)
+// =========================================================================
 
-// hiển thị toàn bộ danh sách
+// Hàm vẽ danh sách tài liệu ra giao diện HTML
 function hienThiDanhSach(danhSach) {
-  danhSachHienThi.innerHTML = danhSach
-    .map(
-      (taiLieu) => `
-            <li class="item">
-                <strong>${taiLieu.tenTaiLieu}</strong>
-                <div>${taiLieu.moTaTaiLieu}</div>
-                <a class="btn-moTaiLieu" href="${taiLieu.linkTaiLieu}" target="_blank" rel="noopener noreferrer">Mở tài liệu</a>
-                <button class="btn-luuTaiLieu" data-id="${taiLieu.id}">
-                      ${taiLieu.savedBy.includes("user_demo") ? "Đã lưu" : "Lưu"}
-                </button>
-            </li>
-            `,
-    )
-    .join("");
+  let html = "";
 
+  danhSach.forEach((taiLieu) => {
+    // Chỉ tạo nút "Lưu / Đã lưu" nếu người dùng đã đăng nhập
+    let nutLuu = "";
+    if (userId) {
+      const daLuu = (taiLieu.savedBy || []).includes(userId);
+      let nhanNutLuu = "Lưu";
+      if (daLuu) nhanNutLuu = "Đã lưu";
+      nutLuu = `<button type="button" class="btn-luuTaiLieu" onclick="luuHoacBoLuuTaiLieu('${taiLieu.id}')">${nhanNutLuu}</button>`;
+    }
+
+    // Cộng dồn mã HTML của từng tài liệu vào biến html
+    html += `<li class="item">
+      <strong>${taiLieu.tenTaiLieu}</strong>
+      <div>${taiLieu.moTaTaiLieu}</div>
+      <a class="btn-moTaiLieu" href="${taiLieu.linkTaiLieu}" target="_blank" rel="noopener noreferrer">Mở tài liệu</a>
+      ${nutLuu}
+    </li>`;
+  });
+
+  // Đổ toàn bộ chuỗi HTML vào danh sách và cập nhật số lượng kết quả
+  danhSachHienThi.innerHTML = html;
   phanTuSoKetQua.textContent = `Tìm thấy ${danhSach.length} kết quả `;
 }
 
-hienThiDanhSach(danhSachTaiLieu);
+// Hàm xử lý khi người dùng bấm nút "Lưu" hoặc "Đã lưu"
+function luuHoacBoLuuTaiLieu(idTaiLieu) {
+  if (!userId) return;
 
-danhSachHienThi.addEventListener("click", function (suKien) {
-  if (suKien.target.classList.contains("btn-luuTaiLieu")) {
-    const id = suKien.target.dataset.id;
+  const taiLieu = danhSachTaiLieu.find((item) => item.id === idTaiLieu);
+  if (!taiLieu) return;
 
-    const taiLieu = danhSachTaiLieu.find((item) => item.id === id);
+  if (!taiLieu.savedBy) taiLieu.savedBy = [];
 
-    if (!taiLieu.savedBy) {
-      taiLieu.savedBy = [];
-    }
-
-    if (taiLieu.savedBy.includes("user_demo")) {
-      taiLieu.savedBy = taiLieu.savedBy.filter((id) => id !== "user_demo");
-    } else {
-      taiLieu.savedBy.push("user_demo");
-    }
-
-    localStorage.setItem("documents", JSON.stringify(danhSachTaiLieu));
-
-    locTaiLieu();
+  if (taiLieu.savedBy.includes(userId)) {
+    taiLieu.savedBy = taiLieu.savedBy.filter((id) => id !== userId);
+  } else {
+    taiLieu.savedBy.push(userId);
   }
-});
 
-// Tìm kiếm bằng từ khóa riêng
-// oNhapTimKiem.addEventListener("input", function (suKien) {
-//     const tuKhoa = suKien.target.value.toLowerCase();
+  saveDocuments(danhSachTaiLieu);
+  locTaiLieu();
+}
 
-//     const ketQua = danhSachTaiLieu.filter((taiLieu) =>
-//         taiLieu.tenTaiLieu.toLowerCase().includes(tuKhoa) ||
-//         taiLieu.moTaTaiLieu.toLowerCase().includes(tuKhoa)
-//     );
-
-//     hienThiDanhSach(ketQua);
-// });
-
-// kết hợp lọc loại tài liệu với tìm kiếm bằng từ khóa
-const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu");
-const locPhamVi = document.getElementById("boLocPhamViChiaSe");
-const luaChonSapXep = document.getElementById("sapXep");
-
-const chiHienThiDaLuu = document.getElementById("only-saved");
-const chiHienThiDaChiaSe = document.getElementById("only-shared");
-
+// Hàm lọc và sắp xếp tài liệu theo các điều kiện người dùng chọn
 function locTaiLieu() {
   const tuKhoa = oNhapTimKiem.value.toLowerCase();
-  const loaiTaiLieu = locLoaiTaiLieu.value;
-  const phamViChiaSe = locPhamVi.value;
-  const kieuSapXep = luaChonSapXep.value;
 
-  const chiLuu = chiHienThiDaLuu.checked;
-  const chiChiaSe = chiHienThiDaChiaSe.checked;
-
-  const ketQua = danhSachTaiLieu.filter(
-    (taiLieu) =>
-      (loaiTaiLieu === "all" || taiLieu.loaiTaiLieu === loaiTaiLieu) &&
-      (phamViChiaSe === "all" || taiLieu.phamViChiaSe === phamViChiaSe) &&
-      (taiLieu.tenTaiLieu.toLowerCase().includes(tuKhoa) ||
-        taiLieu.moTaTaiLieu.toLowerCase().includes(tuKhoa)) &&
-      (!chiLuu || taiLieu.savedBy.includes("user_demo")) &&
-      (!chiChiaSe || taiLieu.nguoiChiaSe === "user_demo"),
+  // Lọc các tài liệu thỏa mãn đồng thời tất cả điều kiện
+  const ketQua = danhSachTaiLieu.filter((taiLieu) =>
+    (locLoaiTaiLieu.value === "all" ||
+      taiLieu.loaiTaiLieu === locLoaiTaiLieu.value) &&
+    (locPhamVi.value === "all" ||
+      taiLieu.phamViChiaSe === locPhamVi.value) &&
+    (taiLieu.tenTaiLieu.toLowerCase().includes(tuKhoa) ||
+      taiLieu.moTaTaiLieu.toLowerCase().includes(tuKhoa)) &&
+    (!chiHienThiDaLuu.checked ||
+      (userId && (taiLieu.savedBy || []).includes(userId))) &&
+    (!chiHienThiDaChiaSe.checked ||
+      taiLieu.nguoiChiaSe === userId)
   );
 
-  if (kieuSapXep === "newest") {
-    ketQua.sort(
-      (taiLieuA, taiLieuB) =>
-        new Date(taiLieuB.ngayTao) - new Date(taiLieuA.ngayTao),
-    );
-  } else if (kieuSapXep === "oldest") {
-    ketQua.sort(
-      (taiLieuA, taiLieuB) =>
-        new Date(taiLieuA.ngayTao) - new Date(taiLieuB.ngayTao),
-    );
-  } else if (kieuSapXep === "name") {
-    ketQua.sort((taiLieuA, taiLieuB) =>
-      taiLieuA.tenTaiLieu.localeCompare(taiLieuB.tenTaiLieu, "vi"),
-    );
+  // Sắp xếp danh sách đã lọc theo lựa chọn
+  if (luaChonSapXep.value === "newest") {
+    ketQua.sort((a, b) => new Date(b.ngayTao) - new Date(a.ngayTao));
+  } else if (luaChonSapXep.value === "oldest") {
+    ketQua.sort((a, b) => new Date(a.ngayTao) - new Date(b.ngayTao));
+  } else if (luaChonSapXep.value === "name") {
+    ketQua.sort((a, b) => a.tenTaiLieu.localeCompare(b.tenTaiLieu, "vi"));
   }
 
   hienThiDanhSach(ketQua);
 }
 
-// sắp xếp
+// =========================================================================
+// 4. LẮNG NGHE SỰ KIỆN TƯƠNG TÁC CỦA NGƯỜI DÙNG
+// =========================================================================
 
+// Gọi hàm lọc mỗi khi người dùng nhập từ khóa hoặc thay đổi bộ lọc/sắp xếp
 oNhapTimKiem.addEventListener("input", locTaiLieu);
 locLoaiTaiLieu.addEventListener("change", locTaiLieu);
 locPhamVi.addEventListener("change", locTaiLieu);
@@ -173,30 +125,44 @@ luaChonSapXep.addEventListener("change", locTaiLieu);
 chiHienThiDaLuu.addEventListener("change", locTaiLieu);
 chiHienThiDaChiaSe.addEventListener("change", locTaiLieu);
 
+// Xử lý sự kiện gửi form chia sẻ tài liệu mới
 formChiaSe.addEventListener("submit", function (suKien) {
-  suKien.preventDefault();
+  suKien.preventDefault(); // Ngăn trang web bị tải lại khi bấm nút Submit
 
+  if (!userId || !nguoiDung) {
+    alert("Vui lòng đăng nhập để chia sẻ tài liệu.");
+    return;
+  }
+
+  // Tạo đối tượng tài liệu mới từ dữ liệu người dùng nhập trên form
   const taiLieuMoi = {
-    id: "taiLieu_" + Date.now(),
+    id: makeId("taiLieu"),
     tenTaiLieu: document.getElementById("tenTaiLieu").value.trim(),
     moTaTaiLieu: document.getElementById("moTaTaiLieu").value.trim(),
     linkTaiLieu: document.getElementById("linkTaiLieu").value.trim(),
     loaiTaiLieu: document.getElementById("loaiTaiLieu").value,
     phamViChiaSe: document.getElementById("phamViChiaSe").value,
-    nguoiChiaSe: "user_demo",
-    tenNguoiChiaSe: "Sinh viên Demo",
+    nguoiChiaSe: userId,
+    tenNguoiChiaSe: nguoiDung.name || nguoiDung.email,
     savedBy: [],
     ngayTao: new Date().toISOString(),
   };
 
+  // Kiểm tra bắt buộc nhập tên và mô tả
   if (taiLieuMoi.tenTaiLieu === "" || taiLieuMoi.moTaTaiLieu === "") {
     alert("Vui lòng nhập tên và mô tả tài liệu.");
     return;
   }
 
+  // Thêm vào mảng, lưu lại dữ liệu, xóa trắng form và vẽ lại danh sách
   danhSachTaiLieu.push(taiLieuMoi);
-  localStorage.setItem("DS_TaiLieu", JSON.stringify(danhSachTaiLieu));
+  saveDocuments(danhSachTaiLieu);
   formChiaSe.reset();
   locTaiLieu();
   alert("Chia sẻ tài liệu thành công!");
 });
+
+// =========================================================================
+// 5. KHỞI CHẠY BAN ĐẦU
+// =========================================================================
+hienThiDanhSach(danhSachTaiLieu);

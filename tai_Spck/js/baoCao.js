@@ -1,115 +1,118 @@
-const khoaLuuBaoCaoChoXuLy = "baoCaoChoXuLy";
-const khoaLuuBaoCaoDaXuLy = "baoCaoDaXuLy";
-
-const baoCaoMau = [
-  {
-    title: "Bài viết có nội dung không phù hợp",
-    author: "Nguyễn Văn A",
-    postStatus: "Đã đăng",
-    reportCount: 3,
-    reason: "Nội dung không phù hợp",
-    reporter: "Người dùng 01, Người dùng 02",
-    reportedAt: "23/11/2026 09:00",
-  },
-  {
-    title: "Bài viết chứa thông tin sai",
-    author: "Trần Thị B",
-    postStatus: "Đã đăng",
-    reportCount: 1,
-    reason: "Thông tin chưa chính xác",
-    reporter: "Người dùng 03",
-    reportedAt: "23/11/2026 10:30",
-  },
-];
-
-let danhSachBaoCao = JSON.parse(localStorage.getItem(khoaLuuBaoCaoChoXuLy));
-if (danhSachBaoCao === null) {
-  danhSachBaoCao = baoCaoMau;
-  localStorage.setItem(khoaLuuBaoCaoChoXuLy, JSON.stringify(danhSachBaoCao));
-}
-
-let danhSachBaoCaoDaXuLy =
-  JSON.parse(localStorage.getItem(khoaLuuBaoCaoDaXuLy)) || [];
-
+// Lấy hai bảng: báo cáo đang mở và báo cáo đã xử lý.
 const bangBaoCao = document.getElementById("baoCao");
 const bangBaoCaoDaXuLy = document.getElementById("daBaoCao");
 
+// Vẽ dữ liệu lên cả hai bảng báo cáo.
 function hienThiDanhSachBaoCao() {
-  if (danhSachBaoCao.length === 0) {
+  const posts = getPosts();
+  const reports = getReports();
+
+  const danhSachMo = reports.filter((bc) => bc.status === "open");
+  const danhSachDaXuLy = reports.filter((bc) => bc.status !== "open");
+
+  // 1. Vẽ bảng báo cáo đang mở (mỗi báo cáo là 1 dòng).
+  if (danhSachMo.length === 0) {
     bangBaoCao.innerHTML =
-      '<tr><td colspan="6">Không có bài viết nào đang bị báo cáo.</td></tr>';
+      '<tr><td colspan="5">Không có bài viết nào đang bị báo cáo.</td></tr>';
   } else {
-    bangBaoCao.innerHTML = danhSachBaoCao
-      .map(
-        (baoCao, viTri) => `
-          <tr>
-            <td>${baoCao.title}</td>
-            <td>${baoCao.author}</td>
-            <td>${baoCao.postStatus}</td>
-            <td>${baoCao.reportCount}</td>
-            <td>${baoCao.reason}</td>
-            <td>
-              <button data-action="ignore" data-index="${viTri}">Bỏ qua</button>
-              <button data-action="delete" data-index="${viTri}">Xóa bài</button>
-            </td>
-          </tr>
-        `,
-      )
-      .join("");
+    let htmlMo = "";
+    danhSachMo.forEach((baoCao) => {
+      const baiViet = posts.find((post) => post.id === baoCao.postId);
+
+      let tieuDe = "Bài viết không tồn tại";
+      let tacGia = "";
+      let trangThai = "";
+
+      if (baiViet) {
+        tieuDe = baiViet.title;
+        tacGia = userName(baiViet.userId);
+        trangThai = baiViet.status;
+      }
+
+      htmlMo += `
+        <tr>
+          <td>${tieuDe}</td>
+          <td>${tacGia}</td>
+          <td>${trangThai}</td>
+          <td>${baoCao.reason}</td>
+          <td>
+            <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'ignore')">Bỏ qua</button>
+            <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'delete')">Xóa bài</button>
+          </td>
+        </tr>
+      `;
+    });
+    bangBaoCao.innerHTML = htmlMo;
   }
 
-  if (danhSachBaoCaoDaXuLy.length === 0) {
+  // 2. Vẽ bảng báo cáo đã xử lý.
+  if (danhSachDaXuLy.length === 0) {
     bangBaoCaoDaXuLy.innerHTML =
       '<tr><td colspan="5">Chưa có báo cáo nào được xử lý.</td></tr>';
   } else {
-    bangBaoCaoDaXuLy.innerHTML = danhSachBaoCaoDaXuLy
-      .map(
-        (baoCao) => `
-          <tr>
-            <td>${baoCao.title}</td>
-            <td>${baoCao.reason}</td>
-            <td>${baoCao.reporter}</td>
-            <td>${baoCao.reportedAt}</td>
-            <td>${baoCao.result}</td>
-          </tr>
-        `,
-      )
-      .join("");
+    let htmlDaXuLy = "";
+    danhSachDaXuLy.forEach((baoCao) => {
+      const baiViet = posts.find((post) => post.id === baoCao.postId);
+
+      let tieuDe = "Bài viết đã xóa";
+      if (baoCao.postTitle) {
+        tieuDe = baoCao.postTitle;
+      } else if (baiViet) {
+        tieuDe = baiViet.title;
+      }
+
+      htmlDaXuLy += `
+        <tr>
+          <td>${tieuDe}</td>
+          <td>${baoCao.reason}</td>
+          <td>${userName(baoCao.reporterId)}</td>
+          <td>${new Date(baoCao.createdAt).toLocaleString()}</td>
+          <td>${baoCao.result}</td>
+        </tr>
+      `;
+    });
+    bangBaoCaoDaXuLy.innerHTML = htmlDaXuLy;
   }
 }
 
-bangBaoCao.addEventListener("click", function (suKien) {
-  const nut = suKien.target.closest("button");
-  if (nut === null) {
-    return;
-  }
+// Xử lý khi bấm nút "Bỏ qua" hoặc "Xóa bài".
+function xuLyBaoCao(postId, hanhDong) {
+  let cauHoi = "Bạn có chắc muốn xóa bài viết này không?";
+  let ketQua = "Đã xóa bài";
 
-  const viTri = Number(nut.dataset.index);
-  const baoCao = danhSachBaoCao[viTri];
-  if (baoCao === undefined) {
-    return;
-  }
-
-  let ketQua;
-  if (nut.dataset.action === "ignore") {
-    if (!confirm("Bạn có chắc muốn bỏ qua báo cáo này không?")) {
-      return;
-    }
+  if (hanhDong === "ignore") {
+    cauHoi = "Bạn có chắc muốn bỏ qua báo cáo này không?";
     ketQua = "Đã bỏ qua";
-  } else {
-    if (!confirm("Bạn có chắc muốn xóa bài viết này không?")) {
-      return;
-    }
-    ketQua = "Đã xóa bài";
   }
 
-  baoCao.result = ketQua;
-  danhSachBaoCaoDaXuLy.push(baoCao);
-  danhSachBaoCao.splice(viTri, 1);
+  if (!confirm(cauHoi)) return;
 
-  localStorage.setItem(khoaLuuBaoCaoChoXuLy, JSON.stringify(danhSachBaoCao));
-  localStorage.setItem(khoaLuuBaoCaoDaXuLy, JSON.stringify(danhSachBaoCaoDaXuLy));
+  const reports = getReports();
+  const baiViet = getPosts().find((post) => post.id === postId);
+
+  let tieuDeBaiViet = "";
+  if (baiViet) {
+    tieuDeBaiViet = baiViet.title;
+  }
+
+  // Đóng các báo cáo đang mở của bài viết này.
+  reports.forEach((baoCao) => {
+    if (baoCao.postId === postId && baoCao.status === "open") {
+      baoCao.status = "closed";
+      baoCao.result = ketQua;
+      baoCao.postTitle = tieuDeBaiViet;
+    }
+  });
+  saveReports(reports);
+
+  // Nếu chọn xóa bài thì lọc bỏ bài viết và bình luận liên quan.
+  if (hanhDong === "delete") {
+    savePosts(getPosts().filter((post) => post.id !== postId));
+    saveComments(getComments().filter((comment) => comment.postId !== postId));
+  }
+
   hienThiDanhSachBaoCao();
-});
+}
 
+// Chạy lần đầu khi mở trang.
 hienThiDanhSachBaoCao();

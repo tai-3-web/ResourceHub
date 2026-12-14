@@ -159,27 +159,29 @@ main > h2 {
   background: #eef4f6;
 }
 
-.table-actions {
+.nhom-nut-thao-tac {
   white-space: nowrap;
 }
 
-.table-actions button,
-.approve-btn,
-.reject-btn,
-.detail-btn {
+.nhom-nut-thao-tac button,
+.nut-duyet,
+.nut-tu-choi,
+.nut-xem,
+.nut-yeu-cau-sua {
   margin: 2px;
   padding: 5px 10px;
 }
 
-.approve-btn {
+.nut-duyet {
   background: #198754;
 }
 
-.reject-btn {
+.nut-tu-choi {
   background: #dc3545;
 }
 
-.detail-btn {
+.nut-xem,
+.nut-yeu-cau-sua {
   background: #0f5c6e;
 }
 

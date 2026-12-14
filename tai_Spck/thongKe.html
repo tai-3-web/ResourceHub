@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,12 +13,11 @@
         <a href="../TrangChu/index.html">Trang chủ</a>
         <a href="../TrangChu/discussion.html">Thảo luận</a>
         <a href="taiLieu.html">Tài liệu</a>
-        <span id="link-kiemDuyet" style="display: none">
+        <span>
           <a href="kiemDuyet.html">Kiểm duyệt</a>
           <a href="baoCao.html">Báo cáo</a>
           <a href="thongKe.html">Thống kê</a>
         </span>
-        <span id="user-info"></span>
       </nav>
     </header>
 
@@ -27,7 +26,7 @@
 
     <div id="thongKe" class="thongKe"></div>
 
-    <section class="panel table-wrap">
+    <section class="panel">
         <table>
             <caption>5 bài hữu ích nhất (nhiều lượt thích nhất)</caption>
             <thead>
@@ -43,7 +42,7 @@
         </table>
     </section>
 
-    <section class="panel table-wrap">
+    <section class="panel">
       <table>
         <caption>5 tài liệu được lưu nhiều nhất</caption>
         <thead>
@@ -51,7 +50,6 @@
             <th>Hạng</th>
             <th>Tiêu đề</th>
             <th>Người chia sẻ</th>
-            <th>Phạm vi</th>
             <th>Lượt lưu</th>
           </tr>
         </thead>
@@ -59,22 +57,10 @@
       </table>
     </section>
 
-    <section class="panel table-wrap">
-      <table>
-        <caption>Bài bị báo cáo nhiều nhất</caption>
-        <thead>
-          <tr>
-            <th>Bài viết</th>
-            <th>Trạng thái bài</th>
-            <th>Tổng báo cáo</th>
-            <th>Đang mở</th>
-          </tr>
-        </thead>
-        <tbody id="reported-body"></tbody>
-      </table>
-    </section>
   </main>
 
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/utils.js"></script>
   <script src="js/thongKe.js"></script>
 </body>
 </html>
