@@ -14,6 +14,8 @@ Ngày 16/12/2026: thêm lựa chọn Người dùng thường hoặc Admin vào 
 
 Ngày 16/12/2026: cải thiện báo cáo bài thảo luận. Người dùng đăng nhập có thể nhập lý do ngay dưới bài của người khác, hủy hoặc gửi báo cáo; báo cáo lưu trong `reports` để trang Báo cáo của `tai_Spck` xử lý. Bài đã có báo cáo đang mở của chính người dùng hiển thị “Đã báo cáo” để tránh gửi trùng.
 
+Ngày 16/12/2026: bỏ lựa chọn vai trò khỏi trang đăng ký. Tài khoản đăng ký mới luôn có vai trò `user`; tài khoản `moderator` đã có vẫn đăng nhập và dùng các trang quản trị như trước.
+
 ## Liên kết, điều hướng và giao diện
 
 - Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.
@@ -26,7 +28,7 @@ Ngày 16/12/2026: cải thiện báo cáo bài thảo luận. Người dùng đ�
 ## Tài khoản, hồ sơ và kết bạn
 
 - Tài khoản dùng ID `user_xxx`, có vai trò `user` hoặc `moderator` và thời điểm tạo. Phiên đăng nhập lưu ID trong `currentUser`.
-- Biểu mẫu đăng ký hiện cho chọn vai trò `user` hoặc `moderator` để demo. Trước khi xóa thư mục `Admin`, tài khoản `moderator` có thể tạo thêm tài khoản kiểm duyệt tại đó.
+- Biểu mẫu đăng ký hiện chỉ tạo vai trò `user`. Trước khi xóa thư mục `Admin`, tài khoản `moderator` có thể tạo thêm tài khoản kiểm duyệt tại đó.
 - Hồ sơ cho phép sửa tên hiển thị và giới thiệu; thống kê số bài thảo luận, tài liệu đã chia sẻ và tài liệu đã lưu từ dữ liệu hiện có.
 - Kết bạn theo luồng gửi lời mời, chấp nhận/từ chối, hủy lời mời và hủy kết bạn. Danh sách bạn bè cũ lưu bằng email được chuyển sang ID; trang hồ sơ cập nhật khi dữ liệu đổi ở tab khác cùng trình duyệt.
 

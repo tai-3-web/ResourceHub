@@ -35,12 +35,8 @@ form.addEventListener('submit', function (event) {
 
   if (isRegisterPage) {
     var confirmInput = document.querySelector('#confirm-password');
-    var roleInput = document.querySelector('#account-role');
     if (password !== confirmInput.value) {
       return showError(confirmInput, 'Mật khẩu nhập lại không khớp');
-    }
-    if (!['user', 'moderator'].includes(roleInput.value)) {
-      return showError(roleInput, 'Vui lòng chọn loại tài khoản hợp lệ');
     }
     if (findUser(email)) return showError(emailInput, 'Email này đã được đăng ký');
 
@@ -50,7 +46,7 @@ form.addEventListener('submit', function (event) {
       password: encodePassword(password),
       passwordEncoded: true,
       name: email.split('@')[0],
-      role: roleInput.value,
+      role: 'user',
       bio: '',
       friends: [],
       createdAt: new Date().toISOString()
