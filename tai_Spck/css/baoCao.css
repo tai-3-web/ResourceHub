@@ -50,13 +50,29 @@ main h2 {
   text-align: left;
 }
 
-.panel button {
-  margin: 2px;
-  padding: 6px 10px;
-  color: #ffffff;
-  background: #0f5c6e;
-  border: 0;
-  border-radius: 4px;
+.btn-ignore {
+  background-color: #f0ad4e;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin-right: 8px;
   cursor: pointer;
-  font-size: 14px;
+  border-radius: 4px;
+}
+
+.btn-ignore:hover {
+  background-color: #ec971f;
+}
+
+.btn-delete {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn-delete:hover {
+  background-color: #c9302c;
 }
