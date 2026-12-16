@@ -28,16 +28,17 @@ function isModerator() {
 }
 var moderator = isModerator();
 if (location.pathname.endsWith('/TrangChu/Html/trangchu.html') && !currentUser()) {
-  location.replace('index.html');
+  location.replace('../../index.html');
 }
 if (location.pathname.includes('/tai_Spck/')) {
+  var homeLink = currentUser() ? '../TrangChu/Html/trangchu.html' : '../index.html';
   document.querySelectorAll('a[href^="../TrangChu/"]').forEach(function (link) {
     var target = link.getAttribute('href');
     if (target.indexOf('../TrangChu/Html/') !== 0) {
       target = target.replace('../TrangChu/', '../TrangChu/Html/');
     }
-    if (target.endsWith('/index.html') && currentUser()) target = '../TrangChu/Html/trangchu.html';
-    link.href = target;
+    link.href = target.endsWith('/index.html') || target.endsWith('/trangchu.html')
+      ? homeLink : target;
   });
   document.querySelectorAll('a[href="../LogPage/auth.html"]').forEach(function (link) {
     link.href = '../LogPage/Html/auth.html';
@@ -46,7 +47,7 @@ if (location.pathname.includes('/tai_Spck/')) {
 var loginLink = document.getElementById('link-login');
 if (loginLink && !currentUser()) {
   var nav = loginLink.parentElement;
-  nav.querySelector('a[href$="index.html"]').href = '../TrangChu/Html/index.html';
+  nav.querySelector('a[href$="index.html"]').href = '../index.html';
   nav.querySelector('a[href$="discussion.html"]').href = '../TrangChu/Html/guest-discussion.html';
   nav.querySelector('a[href$="user-profile.html"]').hidden = true;
   nav.querySelector('[data-logout]').hidden = true;
@@ -55,7 +56,7 @@ if (loginLink && !currentUser()) {
 var moderatorPages = ['kiemDuyet.html', 'baoCao.html', 'thongKe.html'];
 if (moderatorPages.includes(location.pathname.split('/').pop()) && !moderator) {
   document.querySelector('main').hidden = true;
-  location.replace(currentUser() ? '../TrangChu/Html/trangchu.html' : '../TrangChu/Html/index.html');
+  location.replace(currentUser() ? '../TrangChu/Html/trangchu.html' : '../index.html');
 }
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
   if (!moderator) link.hidden = true;
