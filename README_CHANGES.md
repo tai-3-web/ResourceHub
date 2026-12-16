@@ -16,6 +16,8 @@ Ngày 16/12/2026: cải thiện báo cáo bài thảo luận. Người dùng đ�
 
 Ngày 16/12/2026: bỏ lựa chọn vai trò khỏi trang đăng ký. Tài khoản đăng ký mới luôn có vai trò `user`; tài khoản `moderator` đã có vẫn đăng nhập và dùng các trang quản trị như trước.
 
+Ngày 16/12/2026: lấy commit `8925ebd` mới từ nhánh `TAI`, bổ sung liên kết Cá nhân và Đăng xuất cho nav của bốn trang trong `tai_Spck`. Khi xem Tài liệu với tư cách khách, nav hiện Đăng nhập, ẩn các mục cần tài khoản và đưa Trang chủ về trang dành cho khách.
+
 ## Liên kết, điều hướng và giao diện
 
 - Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.

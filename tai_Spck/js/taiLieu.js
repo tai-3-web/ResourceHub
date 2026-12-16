@@ -19,7 +19,16 @@ let danhSachTaiLieu = getDocuments();
 
 // Lấy thông tin người dùng đang đăng nhập (nếu chưa đăng nhập sẽ trả về null/undefined)
 const nguoiDung = currentUser();
-const userId = currentUserId();
+const userId = nguoiDung ? nguoiDung.id : null;
+
+if (!nguoiDung) {
+  const nav = document.querySelector(".header .menu");
+  nav.querySelector('a[href$="index.html"]').href = "../TrangChu/nolog.html";
+  nav.querySelector('a[href$="discussion.html"]').hidden = true;
+  nav.querySelector('a[href$="user-profile.html"]').hidden = true;
+  nav.querySelector("[data-logout]").hidden = true;
+  document.getElementById("link-login").hidden = false;
+}
 
 function coTheXemTaiLieu(taiLieu) {
   if (taiLieu.nguoiChiaSe === userId) return true;
