@@ -140,108 +140,151 @@ function renderComments(post, parentId) {
   }).join('');
 }
 
-if (postForm) {
-  postForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var title = document.querySelector('#title').value.trim();
-    var content = document.querySelector('#content').value.trim();
-    var scope = document.querySelector('#scope').value;
-    var mediaUrl = document.querySelector('#mediaUrl').value.trim();
+function submitPost(event) {
+  event.preventDefault();
+  var title = document.querySelector('#title').value.trim();
+  var content = document.querySelector('#content').value.trim();
+  var scope = document.querySelector('#scope').value;
+  var mediaUrl = document.querySelector('#mediaUrl').value.trim();
 
-    if (!hasText(title) || !hasText(content) || !validScope(scope) || !validUrl(mediaUrl)) {
-      alert('Vui lòng kiểm tra chủ đề, nội dung, phạm vi và liên kết.');
-      return;
-    }
+  if (!hasText(title) || !hasText(content) || !validScope(scope) || !validUrl(mediaUrl)) {
+    alert('Vui lòng kiểm tra chủ đề, nội dung, phạm vi và liên kết.');
+    return;
+  }
 
-    var posts = getPosts();
-    posts.push({
-      id: makeId('post'), userId: currentUserId(), title: title, content: content,
-      topic: document.querySelector('#topic').value, mediaUrl: mediaUrl, scope: scope,
-      status: 'pending', moderatorNote: '', createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(), likes: 0, dislikes: 0, likedBy: [], dislikedBy: []
-    });
-    savePosts(posts);
-    postForm.reset();
-    showPosts();
-    alert('Đăng bài thành công! Bài viết đang chờ kiểm duyệt.');
+  var posts = getPosts();
+  posts.push({
+    id: makeId('post'), userId: currentUserId(), title: title, content: content,
+    topic: document.querySelector('#topic').value, mediaUrl: mediaUrl, scope: scope,
+    status: 'pending', moderatorNote: '', createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(), likes: 0, dislikes: 0, likedBy: [], dislikedBy: []
   });
+  savePosts(posts);
+  postForm.reset();
+  showPosts();
+  alert('Đăng bài thành công! Bài viết đang chờ kiểm duyệt.');
+}
+
+if (postForm) postForm.addEventListener('submit', submitPost);
+
+function submitReport(form) {
+  var reason = form.elements.reason.value.trim();
+  var reporterId = currentUserId();
+  var post = getPosts().find(function (item) { return item.id === form.dataset.post; });
+  if (!reporterId || !post || !canView(post, reporterId) ||
+      post.userId === reporterId || !reason) return;
+  var reports = getReports();
+  if (reports.some(function (item) {
+    return item.postId === post.id && item.reporterId === reporterId && item.status === 'open';
+  })) {
+    activeReportPostId = null;
+    showPosts();
+    return;
+  }
+  reports.push({ id: makeId('report'), postId: post.id, reporterId: reporterId,
+    reason: reason, status: 'open', createdAt: new Date().toISOString() });
+  saveReports(reports);
+  activeReportPostId = null;
+  showPosts();
+  alert('Đã gửi báo cáo.');
+}
+
+function submitComment(form) {
+  var content = form.elements.content.value.trim();
+  var mediaUrl = form.elements.mediaUrl.value.trim();
+  if (!hasText(content) || !validUrl(mediaUrl)) {
+    alert('Vui lòng nhập bình luận và kiểm tra liên kết.');
+    return;
+  }
+  var post = getPosts().find(function (item) { return item.id === form.dataset.post; });
+  if (!post) return;
+  var comments = getComments();
+  comments.push({
+    postId: post.id,
+    id: makeId('comment'), userId: currentUserId(), content: content,
+    mediaUrl: mediaUrl, parentId: form.dataset.parent || null,
+    createdAt: new Date().toISOString()
+  });
+  openComments.add(post.id);
+  activeReplyId = null;
+  saveComments(comments);
+  showPosts();
+}
+
+function changePostScope(event) {
+  var id = event.target.dataset.scope;
+  if (!id || !validScope(event.target.value)) return;
+  var posts = getPosts();
+  var post = posts.find(function (item) { return item.id === id; });
+  if (!post || post.userId !== currentUserId()) return;
+  post.scope = event.target.value;
+  post.updatedAt = new Date().toISOString();
+  savePosts(posts);
+  showPosts();
+}
+
+function handlePostAction(button, action) {
+  var posts = getPosts();
+  var post = posts.find(function (item) { return item.id === button.dataset.id; });
+  if (!post) return;
+
+  if (action === 'edit') {
+    if (post.userId !== currentUserId()) return;
+    var content = prompt('Sửa nội dung:', post.content);
+    if (content === null || !hasText(content)) return;
+    post.content = content.trim();
+    post.updatedAt = new Date().toISOString();
+    if (post.status === 'needs_edit' || post.status === 'rejected') {
+      post.status = 'pending';
+      post.moderatorNote = '';
+    }
+  } else if (action === 'delete') {
+    if (post.userId !== currentUserId() || !confirm('Xóa bài viết này?')) return;
+    posts = posts.filter(function (item) { return item.id !== post.id; });
+    saveComments(getComments().filter(function (item) { return item.postId !== post.id; }));
+  } else if ((action === 'like' || action === 'dislike') && currentUserId()) {
+    var userId = currentUserId();
+    post.likedBy = post.likedBy || [];
+    post.dislikedBy = post.dislikedBy || [];
+    var wasLiked = post.likedBy.includes(userId);
+    var wasDisliked = post.dislikedBy.includes(userId);
+    post.likedBy = post.likedBy.filter(function (id) { return id !== userId; });
+    post.dislikedBy = post.dislikedBy.filter(function (id) { return id !== userId; });
+    if (action === 'like' && !wasLiked) post.likedBy.push(userId);
+    if (action === 'dislike' && !wasDisliked) post.dislikedBy.push(userId);
+    post.likes = post.likedBy.length;
+    post.dislikes = post.dislikedBy.length;
+  } else return;
+
+  savePosts(posts);
+  showPosts();
 }
 
 if (postList) {
   postList.addEventListener('submit', function (event) {
     if (event.target.classList.contains('report-form')) {
       event.preventDefault();
-      var reportForm = event.target;
-      var reason = reportForm.elements.reason.value.trim();
-      var reporterId = currentUserId();
-      var reportedPost = getPosts().find(function (item) { return item.id === reportForm.dataset.post; });
-      if (!reporterId || !reportedPost || !canView(reportedPost, reporterId) ||
-          reportedPost.userId === reporterId || !reason) return;
-      var reports = getReports();
-      if (reports.some(function (item) {
-        return item.postId === reportedPost.id && item.reporterId === reporterId && item.status === 'open';
-      })) {
-        activeReportPostId = null;
-        showPosts();
-        return;
-      }
-      reports.push({ id: makeId('report'), postId: reportedPost.id, reporterId: reporterId,
-        reason: reason, status: 'open', createdAt: new Date().toISOString() });
-      saveReports(reports);
-      activeReportPostId = null;
-      showPosts();
-      alert('Đã gửi báo cáo.');
-      return;
+      submitReport(event.target);
+    } else if (event.target.classList.contains('comment-form')) {
+      event.preventDefault();
+      submitComment(event.target);
     }
-    if (!event.target.classList.contains('comment-form')) return;
-    event.preventDefault();
-    var form = event.target;
-    var content = form.elements.content.value.trim();
-    var mediaUrl = form.elements.mediaUrl.value.trim();
-    if (!hasText(content) || !validUrl(mediaUrl)) {
-      alert('Vui lòng nhập bình luận và kiểm tra liên kết.');
-      return;
-    }
-    var posts = getPosts();
-    var post = posts.find(function (item) { return item.id === form.dataset.post; });
-    if (!post) return;
-    var comments = getComments();
-    comments.push({
-      postId: post.id,
-      id: makeId('comment'), userId: currentUserId(), content: content,
-      mediaUrl: mediaUrl, parentId: form.dataset.parent || null,
-      createdAt: new Date().toISOString()
-    });
-    openComments.add(post.id);
-    activeReplyId = null;
-    saveComments(comments);
-    showPosts();
   });
 
-  postList.addEventListener('change', function (event) {
-    var id = event.target.dataset.scope;
-    if (!id || !validScope(event.target.value)) return;
-    var posts = getPosts();
-    var post = posts.find(function (item) { return item.id === id; });
-    if (post && post.userId === currentUserId()) {
-      post.scope = event.target.value;
-      post.updatedAt = new Date().toISOString();
-      savePosts(posts);
-      showPosts();
-    }
-  });
+  postList.addEventListener('change', changePostScope);
 
   postList.addEventListener('click', function (event) {
     var button = event.target.closest('[data-action]');
     if (!button) return;
-    if (button.dataset.action === 'toggle-comments') {
+    var action = button.dataset.action;
+    if (action === 'toggle-comments') {
       var id = button.dataset.id;
       if (openComments.has(id)) openComments.delete(id);
       else openComments.add(id);
       showPosts();
       return;
     }
-    if (button.dataset.action === 'reply-comment') {
+    if (action === 'reply-comment') {
       activeReplyId = activeReplyId === button.dataset.comment ? null : button.dataset.comment;
       openComments.add(button.dataset.id);
       showPosts();
@@ -253,12 +296,12 @@ if (postList) {
       }
       return;
     }
-    if (button.dataset.action === 'cancel-report') {
+    if (action === 'cancel-report') {
       activeReportPostId = null;
       showPosts();
       return;
     }
-    if (button.dataset.action === 'report') {
+    if (action === 'report') {
       activeReportPostId = activeReportPostId === button.dataset.id ? null : button.dataset.id;
       showPosts();
       if (activeReportPostId) {
@@ -267,39 +310,6 @@ if (postList) {
       }
       return;
     }
-    var posts = getPosts();
-    var post = posts.find(function (item) { return item.id === button.dataset.id; });
-    if (!post) return;
-    var action = button.dataset.action;
-
-    if (action === 'edit') {
-      if (post.userId !== currentUserId()) return;
-      var content = prompt('Sửa nội dung:', post.content);
-      if (content === null || !hasText(content)) return;
-      post.content = content.trim();
-      post.updatedAt = new Date().toISOString();
-      if (post.status === 'needs_edit' || post.status === 'rejected') {
-        post.status = 'pending';
-        post.moderatorNote = '';
-      }
-    } else if (action === 'delete') {
-      if (post.userId !== currentUserId()) return;
-      if (!confirm('Xóa bài viết này?')) return;
-      posts = posts.filter(function (item) { return item.id !== post.id; });
-      saveComments(getComments().filter(function (item) { return item.postId !== post.id; }));
-    } else if ((action === 'like' || action === 'dislike') && currentUserId()) {
-      post.likedBy = post.likedBy || [];
-      post.dislikedBy = post.dislikedBy || [];
-      var wasLiked = post.likedBy.includes(currentUserId());
-      var wasDisliked = post.dislikedBy.includes(currentUserId());
-      post.likedBy = post.likedBy.filter(function (id) { return id !== currentUserId(); });
-      post.dislikedBy = post.dislikedBy.filter(function (id) { return id !== currentUserId(); });
-      if (action === 'like' && !wasLiked) post.likedBy.push(currentUserId());
-      if (action === 'dislike' && !wasDisliked) post.dislikedBy.push(currentUserId());
-      post.likes = post.likedBy.length;
-      post.dislikes = post.dislikedBy.length;
-    } else return;
-    savePosts(posts);
-    showPosts();
+    handlePostAction(button, action);
   });
 }

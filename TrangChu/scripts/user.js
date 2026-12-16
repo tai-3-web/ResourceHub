@@ -25,10 +25,11 @@ function showProfile() {
   document.querySelector('#post-count').textContent = getPosts().filter(function (post) {
     return post.userId === userId;
   }).length;
-  document.querySelector('#resource-count').textContent = getDocuments().filter(function (item) {
+  var documents = getDocuments();
+  document.querySelector('#resource-count').textContent = documents.filter(function (item) {
     return item.nguoiChiaSe === userId;
   }).length;
-  document.querySelector('#saved-count').textContent = getDocuments().filter(function (item) {
+  document.querySelector('#saved-count').textContent = documents.filter(function (item) {
     return (item.savedBy || []).includes(userId);
   }).length;
 
@@ -56,12 +57,14 @@ profileForm && profileForm.addEventListener('submit', function (event) {
 });
 
 function friendIds(user, users) {
-  return Array.from(new Set((user.friends || []).map(function (reference) {
+  var ids = [];
+  (user.friends || []).forEach(function (reference) {
     var person = users.find(function (item) {
       return item.id === reference || item.email === reference;
     });
-    return person ? person.id : null;
-  }).filter(Boolean)));
+    if (person && person.id && !ids.includes(person.id)) ids.push(person.id);
+  });
+  return ids;
 }
 
 function makeFriendRow(labelText, buttons) {

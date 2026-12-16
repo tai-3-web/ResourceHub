@@ -1,6 +1,6 @@
 // Tệp này dùng cho cả trang đăng ký và đăng nhập.
 var form = document.querySelector('form');
-var isRegisterPage = document.querySelector('#confirm-password') !== null;
+var confirmInput = document.querySelector('#confirm-password');
 
 function showError(input, message) {
   var box = input.parentElement;
@@ -19,6 +19,32 @@ function clearErrors() {
   });
 }
 
+function registerUser(email, password, emailInput) {
+  if (password !== confirmInput.value) {
+    return showError(confirmInput, 'Mật khẩu nhập lại không khớp');
+  }
+  if (findUser(email)) return showError(emailInput, 'Email này đã được đăng ký');
+
+  var users = getUsers();
+  users.push({
+    id: dataId('user'), email: email, password: encodePassword(password),
+    passwordEncoded: true, name: email.split('@')[0], role: 'user',
+    bio: '', friends: [], createdAt: new Date().toISOString()
+  });
+  saveUsers(users);
+  alert('Đăng ký thành công!');
+  location.href = 'auth.html';
+}
+
+function loginUser(email, password, passwordInput) {
+  var user = findUser(email);
+  if (!user || user.password !== encodePassword(password)) {
+    return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
+  }
+  localStorage.setItem('currentUser', user.id);
+  location.href = '../../TrangChu/Html/trangchu.html';
+}
+
 form.addEventListener('submit', function (event) {
   event.preventDefault();
   clearErrors();
@@ -30,36 +56,6 @@ form.addEventListener('submit', function (event) {
 
   if (!validEmail(email)) return showError(emailInput, 'Email không hợp lệ');
   if (!validPassword(password)) return showError(passwordInput, 'Mật khẩu cần ít nhất 6 ký tự');
-
-  if (isRegisterPage) {
-    var users = getUsers();
-    var confirmInput = document.querySelector('#confirm-password');
-    if (password !== confirmInput.value) {
-      return showError(confirmInput, 'Mật khẩu nhập lại không khớp');
-    }
-    if (findUser(email)) return showError(emailInput, 'Email này đã được đăng ký');
-
-    users.push({
-      id: dataId('user'),
-      email: email,
-      password: encodePassword(password),
-      passwordEncoded: true,
-      name: email.split('@')[0],
-      role: 'user',
-      bio: '',
-      friends: [],
-      createdAt: new Date().toISOString()
-    });
-    saveUsers(users);
-    alert('Đăng ký thành công!');
-    location.href = 'auth.html';
-    return;
-  }
-
-  var user = findUser(email);
-  if (!user || user.password !== encodePassword(password)) {
-    return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
-  }
-  localStorage.setItem('currentUser', user.id);
-  location.href = '../../TrangChu/Html/trangchu.html';
+  if (confirmInput) registerUser(email, password, emailInput);
+  else loginUser(email, password, passwordInput);
 });
