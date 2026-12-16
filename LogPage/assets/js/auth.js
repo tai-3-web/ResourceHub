@@ -62,5 +62,5 @@ form.addEventListener('submit', function (event) {
     return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
   }
   localStorage.setItem('currentUser', user.id);
-  location.href = '../TrangChu/index.html';
+  location.href = user.role === 'moderator' ? '../tai_Spck/kiemDuyet.html' : '../TrangChu/index.html';
 });

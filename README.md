@@ -1,6 +1,6 @@
 # ResourceHub
 
-Xem [README_CHANGES.md](README_CHANGES.md) để biết đầy đủ các thay đổi của dự án đến ngày 13/12/2026. Hướng dẫn trang thử kiểm duyệt nằm trong [Test_admin/README.md](Test_admin/README.md).
+Xem [README_CHANGES.md](README_CHANGES.md) để biết lịch sử thay đổi. Trang đăng ký chỉ tạo tài khoản người dùng thường. Tài khoản Admin đã có sẽ vào trang Kiểm duyệt sau khi đăng nhập; chức năng Kiểm duyệt, Báo cáo và Thống kê nằm trong `tai_Spck` và chỉ hiện với tài khoản có vai trò `moderator`.
 
 1. Phân công công việc:
 

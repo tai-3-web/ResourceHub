@@ -89,6 +89,7 @@ function locTaiLieu() {
 
   // Lọc các tài liệu thỏa mãn đồng thời tất cả điều kiện
   const ketQua = danhSachTaiLieu.filter((taiLieu) =>
+    coTheXemTaiLieu(taiLieu) &&
     (locLoaiTaiLieu.value === "all" ||
       taiLieu.loaiTaiLieu === locLoaiTaiLieu.value) &&
     (locPhamVi.value === "all" ||

@@ -72,28 +72,22 @@ function migrateLocalData() {
 }
 migrateLocalData();
 
-function ensureModeratorAccount() {
-  var email = 'admin@gmail.com';
+// Tài khoản kiểm duyệt mẫu chỉ được tạo khi chưa có người dùng nào.
+// Không đổi mật khẩu hoặc quyền của tài khoản đã tồn tại mỗi lần mở trang.
+function ensureInitialModerator() {
   var users = getUsers();
-  var moderator = users.find(function (user) { return user.email === email; });
-  if (moderator) {
-    
-    moderator.role = 'moderator';
-    moderator.password = encodePassword('123456');
-    moderator.passwordEncoded = true;
-  } else {
-    users.push({
-      id: dataId('user'),
-      email: email,
-      password: encodePassword('123456'),
-      passwordEncoded: true,
-      name: 'Admin',
-      role: 'moderator',
-      bio: '',
-      friends: [],
-      createdAt: new Date().toISOString()
-    });
-  }
+  if (users.length) return;
+  users.push({
+    id: dataId('user'),
+    email: 'admin@gmail.com',
+    password: encodePassword('123456'),
+    passwordEncoded: true,
+    name: 'Admin',
+    role: 'moderator',
+    bio: '',
+    friends: [],
+    createdAt: new Date().toISOString()
+  });
   saveUsers(users);
 }
-ensureModeratorAccount();
+ensureInitialModerator();
