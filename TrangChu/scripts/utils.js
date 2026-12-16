@@ -32,7 +32,10 @@ if (location.pathname.endsWith('/TrangChu/Html/trangchu.html') && !currentUser()
 }
 if (location.pathname.includes('/tai_Spck/')) {
   document.querySelectorAll('a[href^="../TrangChu/"]').forEach(function (link) {
-    var target = link.getAttribute('href').replace('../TrangChu/', '../TrangChu/Html/');
+    var target = link.getAttribute('href');
+    if (target.indexOf('../TrangChu/Html/') !== 0) {
+      target = target.replace('../TrangChu/', '../TrangChu/Html/');
+    }
     if (target.endsWith('/index.html') && currentUser()) target = '../TrangChu/Html/trangchu.html';
     link.href = target;
   });

@@ -72,11 +72,19 @@ function migrateLocalData() {
 }
 migrateLocalData();
 
-// Tài khoản kiểm duyệt mẫu chỉ được tạo khi chưa có người dùng nào.
-// Không đổi mật khẩu hoặc quyền của tài khoản đã tồn tại mỗi lần mở trang.
+// Luôn đảm bảo tài khoản quản trị mẫu tồn tại, kể cả khi đã có người dùng khác.
 function ensureInitialModerator() {
   var users = getUsers();
-  if (users.length) return;
+  var moderator = users.find(function (user) {
+    return user.email && user.email.toLowerCase() === 'admin@gmail.com';
+  });
+  if (moderator) {
+    if (moderator.role !== 'moderator') {
+      moderator.role = 'moderator';
+      saveUsers(users);
+    }
+    return;
+  }
   users.push({
     id: dataId('user'),
     email: 'admin@gmail.com',
