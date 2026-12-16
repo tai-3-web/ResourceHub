@@ -61,5 +61,5 @@ form.addEventListener('submit', function (event) {
     return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
   }
   localStorage.setItem('currentUser', user.id);
-  location.href = '../TrangChu/index.html';
+  location.href = '../../TrangChu/Html/index.html';
 });

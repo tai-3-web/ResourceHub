@@ -27,14 +27,22 @@ function isModerator() {
   return !!user && user.role === 'moderator';
 }
 var moderator = isModerator();
-if ((location.pathname.endsWith('/TrangChu/index.html') || location.pathname.endsWith('/TrangChu/')) && !currentUser()) {
+if ((location.pathname.endsWith('/TrangChu/Html/index.html') || location.pathname.endsWith('/TrangChu/Html/')) && !currentUser()) {
   location.replace('nolog.html');
+}
+if (location.pathname.includes('/tai_Spck/')) {
+  document.querySelectorAll('a[href^="../TrangChu/"]').forEach(function (link) {
+    link.href = link.getAttribute('href').replace('../TrangChu/', '../TrangChu/Html/');
+  });
+  document.querySelectorAll('a[href="../LogPage/auth.html"]').forEach(function (link) {
+    link.href = '../LogPage/Html/auth.html';
+  });
 }
 var loginLink = document.getElementById('link-login');
 if (loginLink && !currentUser()) {
   var nav = loginLink.parentElement;
-  nav.querySelector('a[href$="index.html"]').href = '../TrangChu/nolog.html';
-  nav.querySelector('a[href$="discussion.html"]').hidden = true;
+  nav.querySelector('a[href$="index.html"]').href = '../TrangChu/Html/nolog.html';
+  nav.querySelector('a[href$="discussion.html"]').href = '../TrangChu/Html/guest-discussion.html';
   nav.querySelector('a[href$="user-profile.html"]').hidden = true;
   nav.querySelector('[data-logout]').hidden = true;
   loginLink.hidden = false;
@@ -42,7 +50,7 @@ if (loginLink && !currentUser()) {
 var moderatorPages = ['kiemDuyet.html', 'baoCao.html', 'thongKe.html'];
 if (moderatorPages.includes(location.pathname.split('/').pop()) && !moderator) {
   document.querySelector('main').hidden = true;
-  location.replace('../TrangChu/index.html');
+  location.replace('../TrangChu/Html/index.html');
 }
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
   if (!moderator) link.hidden = true;

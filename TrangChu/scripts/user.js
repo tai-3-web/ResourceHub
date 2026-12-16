@@ -3,7 +3,7 @@ var profileForm = document.querySelector('#profile-form');
 var userId = currentUserId();
 
 if (!userId) {
-  location.href = '../LogPage/auth.html';
+  location.href = '../../LogPage/Html/auth.html';
 } else if (profileForm) {
   showProfile();
 }
@@ -11,7 +11,7 @@ if (!userId) {
 function showProfile() {
   var user = findUser(userId);
   if (!user) {
-    location.href = '../LogPage/auth.html';
+    location.href = '../../LogPage/Html/auth.html';
     return;
   }
 
@@ -87,7 +87,7 @@ function showFriends() {
   var requestList = document.querySelector('#friend-requests');
   var users = getUsers();
   var me = users.find(function (item) { return item.id === userId; });
-  if (!me) { location.href = '../LogPage/auth.html'; return; }
+  if (!me) { location.href = '../../LogPage/Html/auth.html'; return; }
   var friends = friendIds(me, users);
   var requests = getFriendRequests();
   var incoming = requests.filter(function (item) { return item.receiverId === userId; });
@@ -183,6 +183,6 @@ function removeFriend(friendId) {
 window.addEventListener('storage', function (event) {
   if (!['users', 'friendRequests', 'currentUser'].includes(event.key)) return;
   userId = currentUserId();
-  if (!userId) { location.href = '../LogPage/auth.html'; return; }
+  if (!userId) { location.href = '../../LogPage/Html/auth.html'; return; }
   showProfile();
 });

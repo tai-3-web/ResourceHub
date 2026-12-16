@@ -6,7 +6,7 @@ var activeReplyId = null;
 var activeReportPostId = null;
 
 if (postForm && !currentUser()) {
-  location.href = '../LogPage/auth.html';
+  location.href = '../../LogPage/Html/auth.html';
 } else if (postList) {
   showPosts();
 }

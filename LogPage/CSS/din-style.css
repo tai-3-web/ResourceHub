@@ -1,4 +1,4 @@
-@import url('../../../theme.css');
+@import url('../../theme.css');
 
 * { box-sizing: border-box; }
 
@@ -44,7 +44,7 @@ body > form {
     display: flex;
     flex-direction: column;
 
-    background-image: url('../images/background-auth.jpg');
+    background-image: url('../Images/background-auth.jpg');
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
