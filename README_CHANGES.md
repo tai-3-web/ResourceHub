@@ -18,6 +18,8 @@ Ngày 16/12/2026: bỏ lựa chọn vai trò khỏi trang đăng ký. Tài kho�
 
 Ngày 16/12/2026: lấy commit `8925ebd` mới từ nhánh `TAI`, bổ sung liên kết Cá nhân và Đăng xuất cho nav của bốn trang trong `tai_Spck`. Khi xem Tài liệu với tư cách khách, nav hiện Đăng nhập, ẩn các mục cần tài khoản và đưa Trang chủ về trang dành cho khách.
 
+Ngày 16/12/2026: đồng bộ cấu trúc nav của `TrangChu` với `tai_Spck`, kiểm tra tài khoản thật trước khi dùng Trang chủ/Thảo luận. Làm gọn mã phần Thái: dùng mẫu HTML dễ đọc cho bài và bình luận, gom đoạn media trùng nhau, làm rõ các nhánh xử lý bài và kết bạn, bỏ CSS không còn sử dụng. Giữ nguyên tên file, hàm, biến và dữ liệu hiện có; không sửa thư mục `tai_Spck`.
+
 ## Liên kết, điều hướng và giao diện
 
 - Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.

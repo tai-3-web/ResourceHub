@@ -31,9 +31,8 @@ form.addEventListener('submit', function (event) {
   if (!validEmail(email)) return showError(emailInput, 'Email không hợp lệ');
   if (!validPassword(password)) return showError(passwordInput, 'Mật khẩu cần ít nhất 6 ký tự');
 
-  var users = getUsers();
-
   if (isRegisterPage) {
+    var users = getUsers();
     var confirmInput = document.querySelector('#confirm-password');
     if (password !== confirmInput.value) {
       return showError(confirmInput, 'Mật khẩu nhập lại không khớp');

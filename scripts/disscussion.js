@@ -5,26 +5,30 @@ var openComments = new Set();
 var activeReplyId = null;
 var activeReportPostId = null;
 
-if (postForm && !currentUserId()) {
+if (postForm && !currentUser()) {
   location.href = '../LogPage/auth.html';
 } else if (postList) {
   showPosts();
 }
 
 function showPosts() {
-  var viewer = guestPage ? null : currentUserId();
+  var user = currentUser();
+  var viewer = guestPage || !user ? null : user.id;
   var posts = getPosts().filter(function (post) {
     return canView(post, viewer);
   }).reverse();
 
-  postList.innerHTML = '';
-  if (posts.length === 0) {
-    postList.innerHTML = '<p class="form-box">Chưa có bài viết nào.</p>';
-    return;
-  }
-  posts.forEach(function (post) {
-    postList.innerHTML += postHtml(post, viewer);
-  });
+  postList.innerHTML = posts.length
+    ? posts.map(function (post) { return postHtml(post, viewer); }).join('')
+    : '<p class="form-box">Chưa có bài viết nào.</p>';
+}
+
+function mediaHtml(mediaUrl, imageClass, imageAlt, linkText) {
+  if (!mediaUrl || !validUrl(mediaUrl)) return '';
+  var mediaLink = safeText(mediaUrl);
+  return /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(mediaUrl)
+    ? '<a class="' + imageClass + '" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer"><img src="' + mediaLink + '" alt="' + imageAlt + '" loading="lazy"></a>'
+    : '<a class="media-link" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer">' + linkText + '</a>';
 }
 
 function postHtml(post, viewer) {
@@ -36,97 +40,103 @@ function postHtml(post, viewer) {
   var dislikes = post.dislikedBy || [];
   var comments = getComments().filter(function (item) { return item.postId === post.id; });
   var commentsVisible = openComments.has(post.id);
-  var media = '';
-  if (validUrl(post.mediaUrl) && post.mediaUrl) {
-    var mediaLink = safeText(post.mediaUrl);
-    media = /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(post.mediaUrl)
-      ? '<a class="post-image" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer"><img src="' + mediaLink + '" alt="Ảnh đính kèm" loading="lazy"></a>'
-      : '<a class="media-link" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer">Xem ảnh/video đính kèm</a>';
-  }
+  var media = mediaHtml(post.mediaUrl, 'post-image', 'Ảnh đính kèm', 'Xem ảnh/video đính kèm');
+  var authorName = userName(post.userId);
   var actions = '';
 
   if (!guestPage && viewer) {
-    actions = '<div class="post-toolbar">' +
-      '<button class="reaction" type="button" data-action="like" data-id="' + post.id + '" aria-pressed="' + likes.includes(viewer) + '">' +
-      '👍 <strong>' + (post.likes || 0) + '</strong></button>' +
-      '<button class="reaction" type="button" data-action="dislike" data-id="' + post.id + '" aria-pressed="' + dislikes.includes(viewer) + '">' +
-      '👎 <strong>' + (post.dislikes || 0) + '</strong></button>';
+    actions = `
+      <button class="reaction" type="button" data-action="like" data-id="${post.id}" aria-pressed="${likes.includes(viewer)}">👍 <strong>${post.likes || 0}</strong></button>
+      <button class="reaction" type="button" data-action="dislike" data-id="${post.id}" aria-pressed="${dislikes.includes(viewer)}">👎 <strong>${post.dislikes || 0}</strong></button>`;
   } else {
-    actions = '<div class="post-toolbar"><span class="reaction">👍 <strong>' + (post.likes || 0) + '</strong></span>' +
-      '<span class="reaction">👎 <strong>' + (post.dislikes || 0) + '</strong></span>';
+    actions = `<span class="reaction">👍 <strong>${post.likes || 0}</strong></span>
+      <span class="reaction">👎 <strong>${post.dislikes || 0}</strong></span>`;
   }
 
   var controls = '';
   if (mine && postForm) {
-    controls = '<div class="post-controls">' +
-      '<button class="button" data-action="edit" data-id="' + post.id + '">Sửa</button>' +
-      '<button class="button" data-action="delete" data-id="' + post.id + '">Xóa</button>' +
-      '<label>Hiển thị <select data-scope="' + post.id + '">' +
-      ['public', 'friends', 'private'].map(function (scope) {
-        return '<option value="' + scope + '"' + (scope === post.scope ? ' selected' : '') + '>' + scope + '</option>';
-      }).join('') + '</select></label></div>';
+    controls = `
+      <div class="post-controls">
+        <button class="button" data-action="edit" data-id="${post.id}">Sửa</button>
+        <button class="button" data-action="delete" data-id="${post.id}">Xóa</button>
+        <label>Hiển thị <select data-scope="${post.id}">${['public', 'friends', 'private'].map(function (scope) {
+          return `<option value="${scope}"${scope === post.scope ? ' selected' : ''}>${scope}</option>`;
+        }).join('')}</select></label>
+      </div>`;
   }
 
   var reportControl = '';
   if (!guestPage && viewer && !mine) {
     reportControl = alreadyReported
       ? '<span class="report-done">Đã báo cáo</span>'
-      : '<button class="comment-toggle" type="button" data-action="report" data-id="' + post.id + '">Báo cáo</button>';
+      : `<button class="comment-toggle" type="button" data-action="report" data-id="${post.id}">Báo cáo</button>`;
   }
   var reportForm = activeReportPostId === post.id && !alreadyReported
-    ? '<form class="report-form" data-post="' + post.id + '">' +
-      '<label for="report-reason-' + post.id + '">Lý do báo cáo</label>' +
-      '<div class="report-form-row"><input id="report-reason-' + post.id + '" name="reason" maxlength="300" placeholder="Nhập lý do báo cáo..." required>' +
-      '<button class="button" type="submit">Gửi báo cáo</button>' +
-      '<button class="report-cancel" type="button" data-action="cancel-report">Hủy</button></div></form>'
+    ? `<form class="report-form" data-post="${post.id}">
+        <label for="report-reason-${post.id}">Lý do báo cáo</label>
+        <div class="report-form-row">
+          <input id="report-reason-${post.id}" name="reason" maxlength="300" placeholder="Nhập lý do báo cáo..." required>
+          <button class="button" type="submit">Gửi báo cáo</button>
+          <button class="report-cancel" type="button" data-action="cancel-report">Hủy</button>
+        </div>
+      </form>`
     : '';
 
-  return '<article class="post"><div class="avatar">' + safeText(userName(post.userId).charAt(0).toUpperCase()) + '</div>' +
-    '<div class="text"><div class="name"><strong>' + safeText(userName(post.userId)) + '</strong>' +
-    '<span>' + new Date(post.createdAt).toLocaleDateString('vi-VN') + '</span></div>' +
-    '<p class="muted">#' + safeText(post.title) + ' · ' + safeText(post.topic || 'Khác') + ' · ' + post.scope + ' · ' + post.status + '</p>' +
-    (mine && post.moderatorNote ? '<p class="muted">Ghi chú kiểm duyệt: ' + safeText(post.moderatorNote) + '</p>' : '') +
-    '<p class="post-content">' + safeText(post.content) + '</p>' + media + controls + actions +
-    '<button class="comment-toggle" type="button" data-action="toggle-comments" data-id="' + post.id +
-    '" aria-expanded="' + commentsVisible + '" aria-controls="comments-' + post.id + '">' +
-    '💬 ' + comments.length + ' bình luận' + (commentsVisible ? ' · Ẩn' : '') + '</button>' +
-    reportControl + '</div>' + reportForm +
-    '<div id="comments-' + post.id + '" class="comments-panel"' + (commentsVisible ? '' : ' hidden') + '>' +
-    (commentsVisible ? (!guestPage && viewer ? commentForm(post.id, '') : '') + renderComments(post, '') : '') +
-    '</div></div></article>';
+  return `<article class="post">
+    <div class="avatar">${safeText(authorName.charAt(0).toUpperCase())}</div>
+    <div class="text">
+      <div class="name"><strong>${safeText(authorName)}</strong><span>${new Date(post.createdAt).toLocaleDateString('vi-VN')}</span></div>
+      <p class="muted">#${safeText(post.title)} · ${safeText(post.topic || 'Khác')} · ${post.scope} · ${post.status}</p>
+      ${mine && post.moderatorNote ? `<p class="muted">Ghi chú kiểm duyệt: ${safeText(post.moderatorNote)}</p>` : ''}
+      <p class="post-content">${safeText(post.content)}</p>
+      ${media}${controls}
+      <div class="post-toolbar">
+        ${actions}
+        <button class="comment-toggle" type="button" data-action="toggle-comments" data-id="${post.id}" aria-expanded="${commentsVisible}" aria-controls="comments-${post.id}">💬 ${comments.length} bình luận${commentsVisible ? ' · Ẩn' : ''}</button>
+        ${reportControl}
+      </div>
+      ${reportForm}
+      <div id="comments-${post.id}" class="comments-panel"${commentsVisible ? '' : ' hidden'}>
+        ${commentsVisible ? (!guestPage && viewer ? commentForm(post.id, '') : '') + renderComments(post, '') : ''}
+      </div>
+    </div>
+  </article>`;
 }
 
 function commentForm(postId, parentId) {
-  return '<form class="comment-form" data-post="' + postId + '" data-parent="' + parentId + '">' +
-    '<span class="comment-avatar" aria-hidden="true">' + safeText(userName(currentUserId()).charAt(0).toUpperCase()) + '</span>' +
-    '<div class="comment-compose"><input name="content" placeholder="' + (parentId ? 'Viết câu trả lời...' : 'Viết bình luận...') + '" aria-label="' + (parentId ? 'Viết câu trả lời' : 'Viết bình luận') + '" required>' +
-    '<details class="comment-attachment"><summary title="Thêm liên kết ảnh hoặc video" aria-label="Thêm liên kết ảnh hoặc video">📷</summary>' +
-    '<input name="mediaUrl" type="url" placeholder="Dán liên kết ảnh/video" aria-label="Liên kết ảnh hoặc video"></details>' +
-    '<button class="comment-send" type="submit">Gửi</button></div></form>';
+  return `<form class="comment-form" data-post="${postId}" data-parent="${parentId}">
+    <span class="comment-avatar" aria-hidden="true">${safeText(userName(currentUserId()).charAt(0).toUpperCase())}</span>
+    <div class="comment-compose">
+      <input name="content" placeholder="${parentId ? 'Viết câu trả lời...' : 'Viết bình luận...'}" aria-label="${parentId ? 'Viết câu trả lời' : 'Viết bình luận'}" required>
+      <details class="comment-attachment">
+        <summary title="Thêm liên kết ảnh hoặc video" aria-label="Thêm liên kết ảnh hoặc video">📷</summary>
+        <input name="mediaUrl" type="url" placeholder="Dán liên kết ảnh/video" aria-label="Liên kết ảnh hoặc video">
+      </details>
+      <button class="comment-send" type="submit">Gửi</button>
+    </div>
+  </form>`;
 }
 
 function renderComments(post, parentId) {
   return getComments().filter(function (comment) {
-    return comment.postId === post.id;
-  }).filter(function (comment) {
-    return (comment.parentId || '') === parentId;
+    return comment.postId === post.id && (comment.parentId || '') === parentId;
   }).map(function (comment) {
-    var link = '';
-    if (validUrl(comment.mediaUrl) && comment.mediaUrl) {
-      var mediaLink = safeText(comment.mediaUrl);
-      link = /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(comment.mediaUrl)
-        ? '<a class="comment-image" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer"><img src="' + mediaLink + '" alt="Ảnh trong bình luận" loading="lazy"></a>'
-        : '<a class="media-link" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer">Xem ảnh/video</a>';
-    }
+    var link = mediaHtml(comment.mediaUrl, 'comment-image', 'Ảnh trong bình luận', 'Xem ảnh/video');
     var replyOpen = activeReplyId === comment.id;
-    return '<div class="comment-thread"><div class="comment-row"><span class="comment-avatar" aria-hidden="true">' +
-      safeText(userName(comment.userId).charAt(0).toUpperCase()) + '</span><div class="comment-body">' +
-      '<div class="comment-bubble"><strong>' + safeText(userName(comment.userId)) + '</strong><p>' + safeText(comment.content) + '</p>' + link + '</div>' +
-      '<div class="comment-meta"><time>' + new Date(comment.createdAt || post.createdAt).toLocaleDateString('vi-VN') + '</time>' +
-      (!guestPage && currentUserId() ? '<button type="button" data-action="reply-comment" data-id="' + post.id + '" data-comment="' + comment.id + '" aria-expanded="' + replyOpen + '">Trả lời</button>' : '') +
-      '</div></div></div>' +
-      (replyOpen && !guestPage && currentUserId() ? commentForm(post.id, comment.id) : '') +
-      '<div class="comment-replies">' + renderComments(post, comment.id) + '</div></div>';
+    return `<div class="comment-thread">
+      <div class="comment-row">
+        <span class="comment-avatar" aria-hidden="true">${safeText(userName(comment.userId).charAt(0).toUpperCase())}</span>
+        <div class="comment-body">
+          <div class="comment-bubble"><strong>${safeText(userName(comment.userId))}</strong><p>${safeText(comment.content)}</p>${link}</div>
+          <div class="comment-meta">
+            <time>${new Date(comment.createdAt || post.createdAt).toLocaleDateString('vi-VN')}</time>
+            ${!guestPage && currentUserId() ? `<button type="button" data-action="reply-comment" data-id="${post.id}" data-comment="${comment.id}" aria-expanded="${replyOpen}">Trả lời</button>` : ''}
+          </div>
+        </div>
+      </div>
+      ${replyOpen && !guestPage && currentUserId() ? commentForm(post.id, comment.id) : ''}
+      <div class="comment-replies">${renderComments(post, comment.id)}</div>
+    </div>`;
   }).join('');
 }
 
@@ -262,7 +272,8 @@ if (postList) {
     if (!post) return;
     var action = button.dataset.action;
 
-    if (action === 'edit' && post.userId === currentUserId()) {
+    if (action === 'edit') {
+      if (post.userId !== currentUserId()) return;
       var content = prompt('Sửa nội dung:', post.content);
       if (content === null || !hasText(content)) return;
       post.content = content.trim();
@@ -271,13 +282,12 @@ if (postList) {
         post.status = 'pending';
         post.moderatorNote = '';
       }
-    }
-    if (action === 'delete' && post.userId === currentUserId()) {
+    } else if (action === 'delete') {
+      if (post.userId !== currentUserId()) return;
       if (!confirm('Xóa bài viết này?')) return;
       posts = posts.filter(function (item) { return item.id !== post.id; });
       saveComments(getComments().filter(function (item) { return item.postId !== post.id; }));
-    }
-    if ((action === 'like' || action === 'dislike') && currentUserId()) {
+    } else if ((action === 'like' || action === 'dislike') && currentUserId()) {
       post.likedBy = post.likedBy || [];
       post.dislikedBy = post.dislikedBy || [];
       var wasLiked = post.likedBy.includes(currentUserId());
@@ -288,7 +298,7 @@ if (postList) {
       if (action === 'dislike' && !wasDisliked) post.dislikedBy.push(currentUserId());
       post.likes = post.likedBy.length;
       post.dislikes = post.dislikedBy.length;
-    }
+    } else return;
     savePosts(posts);
     showPosts();
   });

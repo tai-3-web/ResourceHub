@@ -111,11 +111,14 @@ function showFriends() {
   if (!others.length) list.innerHTML = '<li>Chưa có tài khoản khác trong trình duyệt này.</li>';
   others.forEach(function (person) {
     var pending = outgoing.find(function (request) { return request.receiverId === person.id; });
-    var buttons = friends.includes(person.id)
-      ? [{ label: 'Hủy kết bạn', action: function () { removeFriend(person.id); } }]
-      : pending
-        ? [{ label: 'Hủy lời mời', action: function () { cancelFriendRequest(pending.id); } }]
-        : [{ label: 'Kết bạn', action: function () { sendFriendRequest(person.id); } }];
+    var buttons;
+    if (friends.includes(person.id)) {
+      buttons = [{ label: 'Hủy kết bạn', action: function () { removeFriend(person.id); } }];
+    } else if (pending) {
+      buttons = [{ label: 'Hủy lời mời', action: function () { cancelFriendRequest(pending.id); } }];
+    } else {
+      buttons = [{ label: 'Kết bạn', action: function () { sendFriendRequest(person.id); } }];
+    }
     list.appendChild(makeFriendRow((person.name || person.email) + (pending ? ' · Đang chờ chấp nhận' : ''), buttons));
   });
 }
@@ -160,7 +163,7 @@ function respondToFriendRequest(requestId, accepted) {
 
 function cancelFriendRequest(requestId) {
   saveFriendRequests(getFriendRequests().filter(function (item) {
-    return item.id !== requestId || item.senderId !== userId;
+    return !(item.id === requestId && item.senderId === userId);
   }));
   showFriends();
 }

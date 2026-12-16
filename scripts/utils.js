@@ -21,17 +21,24 @@ function canView(post, viewerId) {
   var author = findUser(post.userId);
   return !!author && (author.friends || []).includes(viewerId);
 }
-function isModerator() { return !!currentUser() && currentUser().role === 'moderator'; }
+function isModerator() {
+  var user = currentUser();
+  return !!user && user.role === 'moderator';
+}
+var moderator = isModerator();
+if ((location.pathname.endsWith('/TrangChu/index.html') || location.pathname.endsWith('/TrangChu/')) && !currentUser()) {
+  location.replace('nolog.html');
+}
 var moderatorPages = ['kiemDuyet.html', 'baoCao.html', 'thongKe.html'];
-if (moderatorPages.includes(location.pathname.split('/').pop()) && !isModerator()) {
+if (moderatorPages.includes(location.pathname.split('/').pop()) && !moderator) {
   document.querySelector('main').hidden = true;
   location.replace('../TrangChu/index.html');
 }
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
-  if (!isModerator()) link.hidden = true;
+  if (!moderator) link.hidden = true;
 });
 document.querySelectorAll('#link-kiemDuyet').forEach(function (group) {
-  group.style.display = isModerator() ? 'inline-flex' : 'none';
+  group.style.display = moderator ? 'inline-flex' : 'none';
 });
 document.querySelectorAll('[data-logout]').forEach(function (link) {
   link.addEventListener('click', function () { localStorage.removeItem('currentUser'); });

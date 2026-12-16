@@ -15,6 +15,7 @@ body {
   border-bottom: 1px solid #d8dee4;
   padding: 13px 24px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 24px;
@@ -25,6 +26,11 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 20px;
+}
+
+.site-header .menu #link-kiemDuyet {
+  align-items: center;
+  gap: 30px;
 }
 
 .site-header .menu a {
@@ -107,9 +113,6 @@ h1 {
   border-bottom: 1px solid #d8dee4;
 }
 
-.yellow { background-color: #dba631; }
-.blue { background-color: #6787bf; }
-
 .text {
   flex: 1;
   min-width: 0;
@@ -118,10 +121,6 @@ h1 {
 .name span {
   margin-left: 8px;
   color: #64748b;
-}
-
-.name .more {
-  float: right;
 }
 
 .post p {
@@ -149,28 +148,6 @@ h1 {
 }
 
 .media-link { display: inline-block; margin: 8px 0; }
-
-.image {
-  padding: 35px 20px;
-  border: 1px solid #d8dee4;
-  border-radius: 10px;
-  background-color: #f8fafc;
-  font-size: 20px;
-}
-
-.quote {
-  padding: 15px;
-  border: 1px solid #d8dee4;
-  border-radius: 10px;
-}
-
-.quote span, .quote small, .actions {
-  color: #64748b;
-}
-
-.actions {
-  margin-top: 15px;
-}
 
 /* Nút Like và Dislike */
 .post-toolbar {

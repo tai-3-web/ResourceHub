@@ -8,7 +8,6 @@ body {
 }
 
 a { color: #0f5c6e; }
-.brand { color: #fff; }
 
 /* ============================================================
    TRANG ĐĂNG KÝ (dangky.html)
@@ -44,7 +43,6 @@ body > form {
 
     background-image: linear-gradient(rgba(11, 71, 85, 0.72), rgba(15, 92, 110, 0.76)), url('../images/background-auth.jpg');
     background-repeat: no-repeat;
-    /* background-position: center; */
     background-size: cover;
     background-attachment: fixed;
 }
@@ -139,8 +137,7 @@ legend {
     font-weight: bold;
 }
 
-.input-form input,
-.input-form select {
+.input-form input {
     width: 100%;
     padding: 10px 12px;
     font-size: 15px;
@@ -151,8 +148,7 @@ legend {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.input-form input:focus,
-.input-form select:focus {
+.input-form input:focus {
     border-color: #0f5c6e;
     box-shadow: 0 0 0 3px rgba(15, 92, 110, 0.15);
 }
