@@ -71,3 +71,23 @@ function migrateLocalData() {
   localStorage.setItem('schemaVersion', '2');
 }
 migrateLocalData();
+
+// Tài khoản kiểm duyệt mẫu chỉ được tạo khi chưa có người dùng nào.
+// Không đổi mật khẩu hoặc quyền của tài khoản đã tồn tại mỗi lần mở trang.
+function ensureInitialModerator() {
+  var users = getUsers();
+  if (users.length) return;
+  users.push({
+    id: dataId('user'),
+    email: 'admin@gmail.com',
+    password: encodePassword('123456'),
+    passwordEncoded: true,
+    name: 'Admin',
+    role: 'moderator',
+    bio: '',
+    friends: [],
+    createdAt: new Date().toISOString()
+  });
+  saveUsers(users);
+}
+ensureInitialModerator();

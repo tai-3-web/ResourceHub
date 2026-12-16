@@ -35,8 +35,12 @@ form.addEventListener('submit', function (event) {
 
   if (isRegisterPage) {
     var confirmInput = document.querySelector('#confirm-password');
+    var roleInput = document.querySelector('#account-role');
     if (password !== confirmInput.value) {
       return showError(confirmInput, 'Mật khẩu nhập lại không khớp');
+    }
+    if (!['user', 'moderator'].includes(roleInput.value)) {
+      return showError(roleInput, 'Vui lòng chọn loại tài khoản hợp lệ');
     }
     if (findUser(email)) return showError(emailInput, 'Email này đã được đăng ký');
 
@@ -46,7 +50,7 @@ form.addEventListener('submit', function (event) {
       password: encodePassword(password),
       passwordEncoded: true,
       name: email.split('@')[0],
-      role: 'user',
+      role: roleInput.value,
       bio: '',
       friends: [],
       createdAt: new Date().toISOString()
@@ -62,5 +66,5 @@ form.addEventListener('submit', function (event) {
     return showError(passwordInput, 'Email hoặc mật khẩu không đúng');
   }
   localStorage.setItem('currentUser', user.id);
-  location.href = '../TrangChu/index.html';
+  location.href = user.role === 'moderator' ? '../tai_Spck/kiemDuyet.html' : '../TrangChu/index.html';
 });

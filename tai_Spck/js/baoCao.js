@@ -31,10 +31,10 @@ function hienThiDanhSachBaoCao() {
 
       htmlMo += `
         <tr>
-          <td>${tieuDe}</td>
-          <td>${tacGia}</td>
-          <td>${trangThai}</td>
-          <td>${baoCao.reason}</td>
+          <td>${safeText(tieuDe)}</td>
+          <td>${safeText(tacGia)}</td>
+          <td>${safeText(trangThai)}</td>
+          <td>${safeText(baoCao.reason)}</td>
           <td>
             <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'ignore')">Bỏ qua</button>
             <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'delete')">Xóa bài</button>
@@ -63,11 +63,11 @@ function hienThiDanhSachBaoCao() {
 
       htmlDaXuLy += `
         <tr>
-          <td>${tieuDe}</td>
-          <td>${baoCao.reason}</td>
-          <td>${userName(baoCao.reporterId)}</td>
+          <td>${safeText(tieuDe)}</td>
+          <td>${safeText(baoCao.reason)}</td>
+          <td>${safeText(userName(baoCao.reporterId))}</td>
           <td>${new Date(baoCao.createdAt).toLocaleString()}</td>
-          <td>${baoCao.result}</td>
+          <td>${safeText(baoCao.result)}</td>
         </tr>
       `;
     });

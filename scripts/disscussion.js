@@ -3,6 +3,7 @@ var postList = document.querySelector('#discussion-list') || document.querySelec
 var guestPage = document.body.dataset.guest === 'true';
 var openComments = new Set();
 var activeReplyId = null;
+var activeReportPostId = null;
 
 if (postForm && !currentUserId()) {
   location.href = '../LogPage/auth.html';
@@ -28,6 +29,9 @@ function showPosts() {
 
 function postHtml(post, viewer) {
   var mine = post.userId === viewer;
+  var alreadyReported = viewer && getReports().some(function (report) {
+    return report.postId === post.id && report.reporterId === viewer && report.status === 'open';
+  });
   var likes = post.likedBy || [];
   var dislikes = post.dislikedBy || [];
   var comments = getComments().filter(function (item) { return item.postId === post.id; });
@@ -63,6 +67,20 @@ function postHtml(post, viewer) {
       }).join('') + '</select></label></div>';
   }
 
+  var reportControl = '';
+  if (!guestPage && viewer && !mine) {
+    reportControl = alreadyReported
+      ? '<span class="report-done">Đã báo cáo</span>'
+      : '<button class="comment-toggle" type="button" data-action="report" data-id="' + post.id + '">Báo cáo</button>';
+  }
+  var reportForm = activeReportPostId === post.id && !alreadyReported
+    ? '<form class="report-form" data-post="' + post.id + '">' +
+      '<label for="report-reason-' + post.id + '">Lý do báo cáo</label>' +
+      '<div class="report-form-row"><input id="report-reason-' + post.id + '" name="reason" maxlength="300" placeholder="Nhập lý do báo cáo..." required>' +
+      '<button class="button" type="submit">Gửi báo cáo</button>' +
+      '<button class="report-cancel" type="button" data-action="cancel-report">Hủy</button></div></form>'
+    : '';
+
   return '<article class="post"><div class="avatar">' + safeText(userName(post.userId).charAt(0).toUpperCase()) + '</div>' +
     '<div class="text"><div class="name"><strong>' + safeText(userName(post.userId)) + '</strong>' +
     '<span>' + new Date(post.createdAt).toLocaleDateString('vi-VN') + '</span></div>' +
@@ -72,7 +90,7 @@ function postHtml(post, viewer) {
     '<button class="comment-toggle" type="button" data-action="toggle-comments" data-id="' + post.id +
     '" aria-expanded="' + commentsVisible + '" aria-controls="comments-' + post.id + '">' +
     '💬 ' + comments.length + ' bình luận' + (commentsVisible ? ' · Ẩn' : '') + '</button>' +
-    (!guestPage && viewer && !mine ? '<button class="comment-toggle" type="button" data-action="report" data-id="' + post.id + '">Báo cáo</button>' : '') + '</div>' +
+    reportControl + '</div>' + reportForm +
     '<div id="comments-' + post.id + '" class="comments-panel"' + (commentsVisible ? '' : ' hidden') + '>' +
     (commentsVisible ? (!guestPage && viewer ? commentForm(post.id, '') : '') + renderComments(post, '') : '') +
     '</div></div></article>';
@@ -141,6 +159,30 @@ if (postForm) {
 
 if (postList) {
   postList.addEventListener('submit', function (event) {
+    if (event.target.classList.contains('report-form')) {
+      event.preventDefault();
+      var reportForm = event.target;
+      var reason = reportForm.elements.reason.value.trim();
+      var reporterId = currentUserId();
+      var reportedPost = getPosts().find(function (item) { return item.id === reportForm.dataset.post; });
+      if (!reporterId || !reportedPost || !canView(reportedPost, reporterId) ||
+          reportedPost.userId === reporterId || !reason) return;
+      var reports = getReports();
+      if (reports.some(function (item) {
+        return item.postId === reportedPost.id && item.reporterId === reporterId && item.status === 'open';
+      })) {
+        activeReportPostId = null;
+        showPosts();
+        return;
+      }
+      reports.push({ id: makeId('report'), postId: reportedPost.id, reporterId: reporterId,
+        reason: reason, status: 'open', createdAt: new Date().toISOString() });
+      saveReports(reports);
+      activeReportPostId = null;
+      showPosts();
+      alert('Đã gửi báo cáo.');
+      return;
+    }
     if (!event.target.classList.contains('comment-form')) return;
     event.preventDefault();
     var form = event.target;
@@ -201,6 +243,20 @@ if (postList) {
       }
       return;
     }
+    if (button.dataset.action === 'cancel-report') {
+      activeReportPostId = null;
+      showPosts();
+      return;
+    }
+    if (button.dataset.action === 'report') {
+      activeReportPostId = activeReportPostId === button.dataset.id ? null : button.dataset.id;
+      showPosts();
+      if (activeReportPostId) {
+        var reasonInput = postList.querySelector('.report-form input[name="reason"]');
+        if (reasonInput) reasonInput.focus();
+      }
+      return;
+    }
     var posts = getPosts();
     var post = posts.find(function (item) { return item.id === button.dataset.id; });
     if (!post) return;
@@ -232,20 +288,6 @@ if (postList) {
       if (action === 'dislike' && !wasDisliked) post.dislikedBy.push(currentUserId());
       post.likes = post.likedBy.length;
       post.dislikes = post.dislikedBy.length;
-    }
-    if (action === 'report' && currentUserId() && post.userId !== currentUserId()) {
-      var reason = prompt('Lý do báo cáo bài viết này?');
-      if (!reason || !reason.trim()) return;
-      var reports = getReports();
-      if (reports.some(function (item) { return item.postId === post.id && item.reporterId === currentUserId() && item.status === 'open'; })) {
-        alert('Bạn đã báo cáo bài này rồi.');
-        return;
-      }
-      reports.push({ id: makeId('report'), postId: post.id, reporterId: currentUserId(),
-        reason: reason.trim(), status: 'open', createdAt: new Date().toISOString() });
-      saveReports(reports);
-      alert('Đã gửi báo cáo.');
-      return;
     }
     savePosts(posts);
     showPosts();

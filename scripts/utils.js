@@ -22,6 +22,11 @@ function canView(post, viewerId) {
   return !!author && (author.friends || []).includes(viewerId);
 }
 function isModerator() { return !!currentUser() && currentUser().role === 'moderator'; }
+var moderatorPages = ['kiemDuyet.html', 'baoCao.html', 'thongKe.html'];
+if (moderatorPages.includes(location.pathname.split('/').pop()) && !isModerator()) {
+  document.querySelector('main').hidden = true;
+  location.replace('../TrangChu/index.html');
+}
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
   if (!isModerator()) link.hidden = true;
 });
