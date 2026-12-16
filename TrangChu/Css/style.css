@@ -85,6 +85,18 @@ h1 {
   background-color: var(--surface);
 }
 
+.guest-login-hint {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: #5f6c7b;
+  font-size: 14px;
+}
+
+.guest-login-hint a { color: var(--accent-dark); }
+
 .home-section + .home-section { margin-top: 28px; }
 .home-section > h2 { margin: 0 0 12px; font-size: 20px; }
 .home-document { padding: 18px 22px; border-bottom: 1px solid var(--border); }

@@ -4,36 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudySupporter</title>
+  <title>Trang chủ - StudySupporter</title>
   <link rel="stylesheet" href="../Css/style.css">
 </head>
 
-<body>
+<body data-guest="true">
   <header class="site-header">
     <nav class="menu" aria-label="Điều hướng chính">
       <a href="index.html" aria-current="page">Trang chủ</a>
-      <a href="discussion.html">Thảo luận</a>
-      <a href="../../tai_Spck/taiLieu.html">Tài liệu</a>
-      <span id="link-kiemDuyet" style="display: none">
-        <a href="../../tai_Spck/kiemDuyet.html">Kiểm duyệt</a>
-        <a href="../../tai_Spck/baoCao.html">Báo cáo</a>
-        <a href="../../tai_Spck/thongKe.html">Thống kê</a>
-      </span>
-      <a href="user-profile.html">Cá nhân</a>
-      <a href="../../LogPage/Html/auth.html" data-logout>Đăng xuất</a>
+      <a href="guest-discussion.html">Thảo luận</a>
+      <a href="../../tai_Spck/taiLieu.html">Tài liệu </a>
+      <a href="../../LogPage/Html/auth.html">Đăng nhập</a>
     </nav>
   </header>
 
-  <!-- Nội dung chính -->
-  <main id="home">
+  <main>
     <header>
-      <h1>Dành cho bạn</h1>
+      <h1>Trang chủ</h1>
     </header>
 
     <section class="home-section" aria-labelledby="home-discussions-title">
       <h2 id="home-discussions-title">Thảo luận</h2>
-      <div class="feed">
-        <div id="posts"><p class="form-box">Chưa có bài viết nào.</p></div>
+      <div class="feed" id="guest-posts">
+        <p class="form-box">Chưa có bài viết nào.</p>
       </div>
     </section>
 
