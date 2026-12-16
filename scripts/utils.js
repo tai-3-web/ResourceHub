@@ -22,6 +22,10 @@ function canView(post, viewerId) {
   return !!author && (author.friends || []).includes(viewerId);
 }
 function isModerator() { return !!currentUser() && currentUser().role === 'moderator'; }
+// Kiểm tra quyền truy cập vào trang admin
+var moderatorLinks = document.getElementById('link-kiemDuyet');
+if (moderatorLinks && isModerator()) moderatorLinks.style.display = 'flex';
+///
 document.querySelectorAll('a[href$="kiemDuyet.html"], a[href$="baoCao.html"], a[href$="thongKe.html"]').forEach(function (link) {
   if (!isModerator()) link.hidden = true;
 });

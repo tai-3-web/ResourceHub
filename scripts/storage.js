@@ -71,3 +71,29 @@ function migrateLocalData() {
   localStorage.setItem('schemaVersion', '2');
 }
 migrateLocalData();
+
+function ensureModeratorAccount() {
+  var email = 'admin@gmail.com';
+  var users = getUsers();
+  var moderator = users.find(function (user) { return user.email === email; });
+  if (moderator) {
+    
+    moderator.role = 'moderator';
+    moderator.password = encodePassword('123456');
+    moderator.passwordEncoded = true;
+  } else {
+    users.push({
+      id: dataId('user'),
+      email: email,
+      password: encodePassword('123456'),
+      passwordEncoded: true,
+      name: 'Admin',
+      role: 'moderator',
+      bio: '',
+      friends: [],
+      createdAt: new Date().toISOString()
+    });
+  }
+  saveUsers(users);
+}
+ensureModeratorAccount();
