@@ -13,7 +13,7 @@ function hienThiDanhSachBaoCao() {
   // 1. Vẽ bảng báo cáo đang mở (mỗi báo cáo là 1 dòng).
   if (danhSachMo.length === 0) {
     bangBaoCao.innerHTML =
-      '<tr><td colspan="5">Không có bài viết nào đang bị báo cáo.</td></tr>';
+      '<tr><td colspan="4">Không có bài viết nào đang bị báo cáo.</td></tr>';
   } else {
     let htmlMo = "";
     danhSachMo.forEach((baoCao) => {
@@ -21,23 +21,20 @@ function hienThiDanhSachBaoCao() {
 
       let tieuDe = "Bài viết không tồn tại";
       let tacGia = "";
-      let trangThai = "";
 
       if (baiViet) {
         tieuDe = baiViet.title;
         tacGia = userName(baiViet.userId);
-        trangThai = baiViet.status;
       }
 
       htmlMo += `
         <tr>
-          <td>${safeText(tieuDe)}</td>
-          <td>${safeText(tacGia)}</td>
-          <td>${safeText(trangThai)}</td>
-          <td>${safeText(baoCao.reason)}</td>
+          <td>${tieuDe}</td>
+          <td>${tacGia}</td>
+          <td>${baoCao.reason}</td>
           <td>
-            <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'ignore')">Bỏ qua</button>
-            <button type="button" onclick="xuLyBaoCao('${baoCao.postId}', 'delete')">Xóa bài</button>
+            <button type="button" class="btn-ignore" onclick="xuLyBaoCao('${baoCao.postId}', 'ignore')">Bỏ qua</button>
+            <button type="button" class="btn-delete" onclick="xuLyBaoCao('${baoCao.postId}', 'delete')">Xóa bài</button>
           </td>
         </tr>
       `;
@@ -63,11 +60,11 @@ function hienThiDanhSachBaoCao() {
 
       htmlDaXuLy += `
         <tr>
-          <td>${safeText(tieuDe)}</td>
-          <td>${safeText(baoCao.reason)}</td>
-          <td>${safeText(userName(baoCao.reporterId))}</td>
+          <td>${tieuDe}</td>
+          <td>${baoCao.reason}</td>
+          <td>${userName(baoCao.reporterId)}</td>
           <td>${new Date(baoCao.createdAt).toLocaleString()}</td>
-          <td>${safeText(baoCao.result)}</td>
+          <td>${baoCao.result}</td>
         </tr>
       `;
     });

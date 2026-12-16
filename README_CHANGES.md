@@ -20,6 +20,8 @@ Ngày 16/12/2026: lấy commit `8925ebd` mới từ nhánh `TAI`, bổ sung liê
 
 Ngày 16/12/2026: đồng bộ cấu trúc nav của `TrangChu` với `tai_Spck`, kiểm tra tài khoản thật trước khi dùng Trang chủ/Thảo luận. Làm gọn mã phần Thái: dùng mẫu HTML dễ đọc cho bài và bình luận, gom đoạn media trùng nhau, làm rõ các nhánh xử lý bài và kết bạn, bỏ CSS không còn sử dụng. Giữ nguyên tên file, hàm, biến và dữ liệu hiện có; không sửa thư mục `tai_Spck`.
 
+Ngày 16/12/2026: gộp nhánh `TAI` tại commit `b493c68`; thư mục `tai_Spck` được cập nhật đúng theo nhánh này, gồm bố cục Báo cáo và bộ lọc tài liệu mới. Phần `scripts/utils.js` giữ quyền quản trị của `DIN` và xử lý nav Tài liệu cho khách chưa đăng nhập.
+
 ## Liên kết, điều hướng và giao diện
 
 - Sửa liên kết giữa `LogPage`, `TrangChu` và `tai_Spck`, cùng các đường dẫn CSS/JavaScript; thêm script nền tảng để trang đăng ký hoạt động.

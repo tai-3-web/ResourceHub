@@ -19,24 +19,7 @@ let danhSachTaiLieu = getDocuments();
 
 // Lấy thông tin người dùng đang đăng nhập (nếu chưa đăng nhập sẽ trả về null/undefined)
 const nguoiDung = currentUser();
-const userId = nguoiDung ? nguoiDung.id : null;
-
-if (!nguoiDung) {
-  const nav = document.querySelector(".header .menu");
-  nav.querySelector('a[href$="index.html"]').href = "../TrangChu/nolog.html";
-  nav.querySelector('a[href$="discussion.html"]').hidden = true;
-  nav.querySelector('a[href$="user-profile.html"]').hidden = true;
-  nav.querySelector("[data-logout]").hidden = true;
-  document.getElementById("link-login").hidden = false;
-}
-
-function coTheXemTaiLieu(taiLieu) {
-  if (taiLieu.nguoiChiaSe === userId) return true;
-  if (taiLieu.phamViChiaSe === "public") return true;
-  if (taiLieu.phamViChiaSe !== "friends" || !userId) return false;
-  const nguoiChiaSe = findUser(taiLieu.nguoiChiaSe);
-  return !!nguoiChiaSe && (nguoiChiaSe.friends || []).includes(userId);
-}
+const userId = currentUserId();
 
 // Phân quyền giao diện theo trạng thái đăng nhập:
 // - Chưa đăng nhập (!userId) -> ẩn form chia sẻ tài liệu
@@ -98,6 +81,16 @@ function luuHoacBoLuuTaiLieu(idTaiLieu) {
 
   saveDocuments(danhSachTaiLieu);
   locTaiLieu();
+}
+
+// Chỉ cho xem tài liệu công khai, của chính mình hoặc được bạn bè chia sẻ.
+function coTheXemTaiLieu(taiLieu) {
+  if (userId && taiLieu.nguoiChiaSe === userId) return true;
+  if (taiLieu.phamViChiaSe === "public") return true;
+  if (!userId || taiLieu.phamViChiaSe !== "friends") return false;
+
+  const nguoiChiaSe = findUser(taiLieu.nguoiChiaSe);
+  return !!nguoiChiaSe && (nguoiChiaSe.friends || []).includes(userId);
 }
 
 // Hàm lọc và sắp xếp tài liệu theo các điều kiện người dùng chọn

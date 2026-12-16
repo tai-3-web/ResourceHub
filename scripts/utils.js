@@ -1,6 +1,7 @@
 function makeId(prefix) { return dataId(prefix || 'item'); }
 function currentUserId() { return localStorage.getItem('currentUser'); }
 function currentUser() { return getUsers().find(function (user) { return user.id === currentUserId(); }); }
+if (currentUserId() && !currentUser()) localStorage.removeItem('currentUser');
 function findUser(idOrEmail) {
   return getUsers().find(function (user) { return user.id === idOrEmail || user.email === idOrEmail; });
 }
@@ -28,6 +29,15 @@ function isModerator() {
 var moderator = isModerator();
 if ((location.pathname.endsWith('/TrangChu/index.html') || location.pathname.endsWith('/TrangChu/')) && !currentUser()) {
   location.replace('nolog.html');
+}
+var loginLink = document.getElementById('link-login');
+if (loginLink && !currentUser()) {
+  var nav = loginLink.parentElement;
+  nav.querySelector('a[href$="index.html"]').href = '../TrangChu/nolog.html';
+  nav.querySelector('a[href$="discussion.html"]').hidden = true;
+  nav.querySelector('a[href$="user-profile.html"]').hidden = true;
+  nav.querySelector('[data-logout]').hidden = true;
+  loginLink.hidden = false;
 }
 var moderatorPages = ['kiemDuyet.html', 'baoCao.html', 'thongKe.html'];
 if (moderatorPages.includes(location.pathname.split('/').pop()) && !moderator) {
