@@ -1,5 +1,5 @@
 body {
-  background-color: #f5f5f5;
+  background-color: var(--page-bg);
 }
 
 main {
@@ -22,15 +22,16 @@ main h1 {
 
 .thongKe p {
   padding: 16px 20px;
-  background: #ffffff;
-  border: 1px solid #d8dee4;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
   border-radius: 8px;
   flex: 1;
 }
 
 .thongKe strong {
   display: block;
-  color: #0f5c6e;
+  color: var(--accent-dark);
   font-size: 26px;
 }
 
@@ -38,8 +39,8 @@ main h1 {
   margin-bottom: 20px;
   padding: 16px 20px;
   overflow-x: auto;
-  background: #ffffff;
-  border: 1px solid #d8dee4;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 
@@ -58,15 +59,15 @@ main h1 {
 .panel th,
 .panel td {
   padding: 10px;
-  border: 1px solid #d8dee4;
+  border: 1px solid var(--border);
   text-align: left;
 }
 
 .panel th {
-  background: #eef4f6;
+  background: var(--accent);
 }
 
 .panel tbody tr:nth-child(even) {
-  background: #f8fafb;
+  background: var(--accent-soft);
 }
 

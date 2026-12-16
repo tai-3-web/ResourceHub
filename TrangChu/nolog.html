@@ -12,7 +12,8 @@
   <header class="site-header">
     <nav class="menu" aria-label="Điều hướng chính">
       <a href="nolog.html" aria-current="page">Trang chủ</a>
-      <a href="../tai_Spck/taiLieu.html">Tài liệu công khai</a>
+      <a href="guest-discussion.html">Thảo luận</a>
+      <a href="../tai_Spck/taiLieu.html">Tài liệu </a>
       <a href="../LogPage/auth.html">Đăng nhập</a>
     </nav>
   </header>
@@ -22,14 +23,23 @@
       <h1>Trang chủ</h1>
     </header>
 
-    <section class="feed" id="guest-posts" aria-label="Bài viết công khai">
-      <p class="form-box">Chưa có bài viết nào.</p>
+    <section class="home-section" aria-labelledby="home-discussions-title">
+      <h2 id="home-discussions-title">Thảo luận</h2>
+      <div class="feed" id="guest-posts">
+        <p class="form-box">Chưa có bài viết nào.</p>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-documents-title">
+      <h2 id="home-documents-title">Tài liệu</h2>
+      <div class="feed" id="home-documents"></div>
     </section>
   </main>
   <script src="../scripts/storage.js"></script>
   <script src="../scripts/utils.js"></script>
   <script src="../scripts/validation.js"></script>
   <script src="../scripts/disscussion.js"></script>
+  <script src="../scripts/home-documents.js"></script>
 </body>
 
 </html>

@@ -30,15 +30,23 @@
       <h1>Dành cho bạn</h1>
     </header>
 
-    <section class="feed">
-      <!-- Bài viết mới sẽ xuất hiện ở đây -->
-      <div id="posts"><p class="form-box">Chưa có bài viết nào.</p></div>
+    <section class="home-section" aria-labelledby="home-discussions-title">
+      <h2 id="home-discussions-title">Thảo luận</h2>
+      <div class="feed">
+        <div id="posts"><p class="form-box">Chưa có bài viết nào.</p></div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-documents-title">
+      <h2 id="home-documents-title">Tài liệu</h2>
+      <div class="feed" id="home-documents"></div>
     </section>
   </main>
   <script src="../scripts/storage.js"></script>
   <script src="../scripts/utils.js"></script>
   <script src="../scripts/validation.js"></script>
   <script src="../scripts/disscussion.js"></script>
+  <script src="../scripts/home-documents.js"></script>
 </body>
 
 </html>

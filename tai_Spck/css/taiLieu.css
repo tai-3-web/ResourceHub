@@ -17,15 +17,15 @@
 }
 
 .khung-noi-dung {
-  background: #ffffff;
-  border: 1px solid #d8dee4;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px 20px;
   margin-bottom: 20px;
 }
 
 .khung-noi-dung fieldset {
-  border: 1px solid #d8dee4;
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px 16px 16px;
 }
@@ -40,11 +40,11 @@
   display: block;
   margin: 9px 0 3px;
   font-size: 15px;
-  color: #6263a6;
+  color: var(--accent-dark);
 }
 
 .container select:hover {
-  border-color: #0f5c6e;
+  border-color: var(--accent-hover);
 }
 
 .container input[type="text"],
@@ -53,7 +53,7 @@
 .container select {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d8dee4;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 14px;
 }
@@ -69,8 +69,8 @@
 }
 
 button {
-  background-color: #007bff;
-  color: #ffffff;
+  background-color: var(--accent);
+  color: var(--text);
   border: none;
   padding: 5px 20px;
   margin-top: 10px;
@@ -79,8 +79,8 @@ button {
   font-size: 14px;
 }
 .btn:hover {
-  background: #e6f2f4;
-  color: blue;
+  background: var(--accent-hover);
+  color: var(--text);
 }
 
 /* Thanh lọc */
@@ -101,11 +101,11 @@ button {
 .item {
   position: relative;
   list-style: none;
-  border: 1px solid black;
+  border: 1px solid var(--border);
   border-radius: 5px;
   margin-bottom: 10px;
   padding: 10px;
-  background-color: rgb(228, 227, 184);
+  background-color: var(--accent-soft);
 }
 
 .btn-luuTaiLieu {
@@ -119,17 +119,17 @@ button {
   margin: 10px 8px 0 0;
   padding: 5px 12px;
   border-radius: 4px;
-  background-color: #007bff;
-  color: #ffffff;
+  background-color: var(--accent);
+  color: var(--text);
   text-decoration: none;
 }
 
 .btn-moTaiLieu:hover {
-  background-color: #e6f2f4;
-  color: blue;
+  background-color: var(--accent-hover);
+  color: var(--text);
 }
 
 .btn-luuTaiLieu:hover {
-  background-color: #ffffff;
-  color: #0f5c6e;
+  background-color: var(--surface);
+  color: var(--accent-dark);
 }
