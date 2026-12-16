@@ -83,6 +83,16 @@ function luuHoacBoLuuTaiLieu(idTaiLieu) {
   locTaiLieu();
 }
 
+// Chỉ cho xem tài liệu công khai, của chính mình hoặc được bạn bè chia sẻ.
+function coTheXemTaiLieu(taiLieu) {
+  if (userId && taiLieu.nguoiChiaSe === userId) return true;
+  if (taiLieu.phamViChiaSe === "public") return true;
+  if (!userId || taiLieu.phamViChiaSe !== "friends") return false;
+
+  const nguoiChiaSe = findUser(taiLieu.nguoiChiaSe);
+  return !!nguoiChiaSe && (nguoiChiaSe.friends || []).includes(userId);
+}
+
 // Hàm lọc và sắp xếp tài liệu theo các điều kiện người dùng chọn
 function locTaiLieu() {
   const tuKhoa = oNhapTimKiem.value.toLowerCase();
@@ -166,4 +176,4 @@ formChiaSe.addEventListener("submit", function (suKien) {
 // =========================================================================
 // 5. KHỞI CHẠY BAN ĐẦU
 // =========================================================================
-hienThiDanhSach(danhSachTaiLieu);
+locTaiLieu();
