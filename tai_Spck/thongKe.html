@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thống kê</title>
-    <link rel="stylesheet" href="css/tai_style.css">
-    <link rel="stylesheet" href="css/thongKe.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/tai_style.css" />
+    <link rel="stylesheet" href="css/thongKe.css" />
+  </head>
+  <body>
     <header class="header">
       <nav class="menu">
         <a href="../TrangChu/Html/trangchu.html">Trang chủ</a>
@@ -23,46 +23,65 @@
       </nav>
     </header>
 
-  <main>
-    <h1>Thống kê cộng đồng</h1>
+    <main>
+      <h1>Thống kê cộng đồng</h1>
 
-    <div id="thongKe" class="thongKe"></div>
+      <div id="thongKe" class="thongKe"></div>
 
-    <section class="panel">
+      <section class="panel">
         <table>
-            <caption>5 bài hữu ích nhất (nhiều lượt thích nhất)</caption>
-            <thead>
-                <tr>
-                  <th>Hạng</th>
-                  <th>Tiêu đề</th>
-                  <th>Tác giả</th>
-                  <th>Lượt thích</th>
-                  <th>Bình luận</th>
-                </tr>
-            </thead>
-            <tbody id="top-posts-body"></tbody>
+          <caption>
+            5 bài hữu ích nhất (nhiều lượt thích nhất)
+          </caption>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Tiêu đề</th>
+              <th>Tác giả</th>
+              <th>Lượt thích</th>
+              <th>Bình luận</th>
+            </tr>
+          </thead>
+          <tbody id="top-posts-body"></tbody>
         </table>
-    </section>
+      </section>
 
-    <section class="panel">
-      <table>
-        <caption>5 tài liệu được lưu nhiều nhất</caption>
-        <thead>
-          <tr>
-            <th>Hạng</th>
-            <th>Tiêu đề</th>
-            <th>Người chia sẻ</th>
-            <th>Lượt lưu</th>
-          </tr>
-        </thead>
-        <tbody id="top-resources-body"></tbody>
-      </table>
-    </section>
+      <section class="panel">
+        <table>
+          <caption>
+            5 tài liệu được lưu nhiều nhất
+          </caption>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Tiêu đề</th>
+              <th>Người chia sẻ</th>
+              <th>Lượt lưu</th>
+            </tr>
+          </thead>
+          <tbody id="top-resources-body"></tbody>
+        </table>
+      </section>
+    </main>
 
-  </main>
+    <footer class="footer">
+      <div class="footer-content">
+        <div>
+          <h3>ShareEdu</h3>
+          <p>Nền tảng chia sẻ tài liệu và trao đổi kiến thức học tập.</p>
+        </div>
+        <div>
+          <h3>Thông tin</h3>
+          <p>Môn học: Nền tảng phát triển Web</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ShareEdu</p>
+      </div>
+    </footer>
 
-  <script src="../TrangChu/scripts/storage.js"></script>
-  <script src="../TrangChu/scripts/utils.js"></script>
-  <script src="js/thongKe.js"></script>
-</body>
+    <script src="../TrangChu/scripts/storage.js"></script>
+    <script src="../TrangChu/scripts/utils.js"></script>
+    <script src="js/thongKe.js"></script>
+  </body>
 </html>

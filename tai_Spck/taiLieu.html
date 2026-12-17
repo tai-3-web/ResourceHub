@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -27,8 +27,8 @@
     <main class="container">
       <h1>Tài liệu học tập</h1>
       <p id="login-hint" class="khung-noi-dung" style="display: none">
-        Bạn chưa đăng nhập. <a href="../LogPage/Html/auth.html">Đăng nhập</a> để chia
-        sẻ và lưu tài liệu.
+        Bạn chưa đăng nhập. <a href="../LogPage/Html/auth.html">Đăng nhập</a> để
+        chia sẻ và lưu tài liệu.
       </p>
       <section id="share-section" class="khung-noi-dung">
         <form id="form-taiLieu">
@@ -36,13 +36,30 @@
             <legend>Chia sẻ tài liệu</legend>
 
             <label for="tenTaiLieu">Tên tài liệu:</label>
-            <input type="text" id="tenTaiLieu" name="tenTaiLieu" placeholder="Nhập tên tài liệu..." required />
+            <input
+              type="text"
+              id="tenTaiLieu"
+              name="tenTaiLieu"
+              placeholder="Nhập tên tài liệu..."
+              required
+            />
 
             <label for="moTaTaiLieu">Mô tả tài liệu:</label>
-            <textarea id="moTaTaiLieu" name="moTaTaiLieu" placeholder="Nhập mô tả tài liệu..." required></textarea>
+            <textarea
+              id="moTaTaiLieu"
+              name="moTaTaiLieu"
+              placeholder="Nhập mô tả tài liệu..."
+              required
+            ></textarea>
 
             <label for="linkTaiLieu">Link tài liệu:</label>
-            <input type="url" id="linkTaiLieu" name="linkTaiLieu" placeholder="Nhập link tài liệu..." required />
+            <input
+              type="url"
+              id="linkTaiLieu"
+              name="linkTaiLieu"
+              placeholder="Nhập link tài liệu..."
+              required
+            />
 
             <div class="form-row">
               <div>
@@ -123,6 +140,22 @@
       <div class="resultCount" id="resultCount"></div>
       <ul id="list"></ul>
     </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div>
+          <h3>ShareEdu</h3>
+          <p>Nền tảng chia sẻ tài liệu và trao đổi kiến thức học tập.</p>
+        </div>
+        <div>
+          <h3>Thông tin</h3>
+          <p>Môn học: Nền tảng phát triển Web</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ShareEdu</p>
+      </div>
+    </footer>
     <script src="../TrangChu/scripts/storage.js"></script>
     <script src="../TrangChu/scripts/utils.js"></script>
     <script src="js/taiLieu.js"></script>

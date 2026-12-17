@@ -17,15 +17,15 @@
 }
 
 .khung-noi-dung {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid #d8dee4;
   border-radius: 8px;
   padding: 16px 20px;
   margin-bottom: 20px;
 }
 
 .khung-noi-dung fieldset {
-  border: 1px solid var(--border);
+  border: 1px solid #d8dee4;
   border-radius: 6px;
   padding: 12px 16px 16px;
 }
@@ -40,11 +40,11 @@
   display: block;
   margin: 9px 0 3px;
   font-size: 15px;
-  color: var(--accent-dark);
+  color: #0f5c6e;
 }
 
 .container select:hover {
-  border-color: var(--accent-hover);
+  border-color: #6bb8d1;
 }
 
 .container input[type="text"],
@@ -53,7 +53,7 @@
 .container select {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid #d8dee4;
   border-radius: 4px;
   font-size: 14px;
 }
@@ -69,8 +69,8 @@
 }
 
 button {
-  background-color: var(--accent);
-  color: var(--text);
+  background-color: #88cae0;
+  color: #1f2933;
   border: none;
   padding: 5px 20px;
   margin-top: 10px;
@@ -79,8 +79,8 @@ button {
   font-size: 14px;
 }
 .btn:hover {
-  background: var(--accent-hover);
-  color: var(--text);
+  background: #6bb8d1;
+  color: #1f2933;
 }
 
 /* Thanh lọc */
@@ -101,11 +101,11 @@ button {
 .item {
   position: relative;
   list-style: none;
-  border: 1px solid var(--border);
+  border: 1px solid #d8dee4;
   border-radius: 5px;
   margin-bottom: 10px;
   padding: 10px;
-  background-color: var(--accent-soft);
+  background-color: #e8f6fa;
 }
 
 .btn-luuTaiLieu {
@@ -119,17 +119,17 @@ button {
   margin: 10px 8px 0 0;
   padding: 5px 12px;
   border-radius: 4px;
-  background-color: var(--accent);
-  color: var(--text);
+  background-color: #88cae0;
+  color: #1f2933;
   text-decoration: none;
 }
 
 .btn-moTaiLieu:hover {
-  background-color: var(--accent-hover);
-  color: var(--text);
+  background-color: #6bb8d1;
+  color: #1f2933;
 }
 
 .btn-luuTaiLieu:hover {
-  background-color: var(--surface);
-  color: var(--accent-dark);
+  background-color: #ffffff;
+  color: #0f5c6e;
 }
