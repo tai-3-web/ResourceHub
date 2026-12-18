@@ -5,6 +5,7 @@ var openComments = new Set();
 var activeReplyId = null;
 var activeReportPostId = null;
 
+// Khách chỉ xem bài công khai; trang có biểu mẫu cần đăng nhập.
 if (postForm && !currentUser()) {
   location.href = '../../LogPage/Html/auth.html';
 } else if (postList) {
@@ -31,56 +32,55 @@ function mediaHtml(mediaUrl, imageClass, imageAlt, linkText) {
     : '<a class="media-link" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer">' + linkText + '</a>';
 }
 
+// Mỗi phần của một bài viết được tạo bởi một hàm nhỏ.
+function reactionHtml(post, viewer) {
+  if (!guestPage && viewer) {
+    return `<button class="reaction" type="button" data-action="like" data-id="${post.id}" aria-pressed="${(post.likedBy || []).includes(viewer)}">👍 <strong>${post.likes || 0}</strong></button>
+      <button class="reaction" type="button" data-action="dislike" data-id="${post.id}" aria-pressed="${(post.dislikedBy || []).includes(viewer)}">👎 <strong>${post.dislikes || 0}</strong></button>`;
+  }
+  return `<span class="reaction">👍 <strong>${post.likes || 0}</strong></span>
+    <span class="reaction">👎 <strong>${post.dislikes || 0}</strong></span>`;
+}
+
+function ownerControlsHtml(post, viewer) {
+  if (post.userId !== viewer || !postForm) return '';
+  return `<div class="post-controls">
+    <button class="button" data-action="edit" data-id="${post.id}">Sửa</button>
+    <button class="button" data-action="delete" data-id="${post.id}">Xóa</button>
+    <label>Hiển thị <select data-scope="${post.id}">${['public', 'friends', 'private'].map(function (scope) {
+      return `<option value="${scope}"${scope === post.scope ? ' selected' : ''}>${scope}</option>`;
+    }).join('')}</select></label>
+  </div>`;
+}
+
+function reportActionHtml(post, viewer, mine, alreadyReported) {
+  if (guestPage || !viewer || mine) return '';
+  return alreadyReported
+    ? '<span class="report-done">Đã báo cáo</span>'
+    : `<button class="comment-toggle" type="button" data-action="report" data-id="${post.id}">Báo cáo</button>`;
+}
+
+function reportFormHtml(post, alreadyReported) {
+  if (activeReportPostId !== post.id || alreadyReported) return '';
+  return `<form class="report-form" data-post="${post.id}">
+    <label for="report-reason-${post.id}">Lý do báo cáo</label>
+    <div class="report-form-row">
+      <input id="report-reason-${post.id}" name="reason" maxlength="300" placeholder="Nhập lý do báo cáo..." required>
+      <button class="button" type="submit">Gửi báo cáo</button>
+      <button class="report-cancel" type="button" data-action="cancel-report">Hủy</button>
+    </div>
+  </form>`;
+}
+
 function postHtml(post, viewer) {
   var mine = post.userId === viewer;
   var alreadyReported = viewer && getReports().some(function (report) {
     return report.postId === post.id && report.reporterId === viewer && report.status === 'open';
   });
-  var likes = post.likedBy || [];
-  var dislikes = post.dislikedBy || [];
   var comments = getComments().filter(function (item) { return item.postId === post.id; });
   var commentsVisible = openComments.has(post.id);
   var media = mediaHtml(post.mediaUrl, 'post-image', 'Ảnh đính kèm', 'Xem ảnh/video đính kèm');
   var authorName = userName(post.userId);
-  var actions = '';
-
-  if (!guestPage && viewer) {
-    actions = `
-      <button class="reaction" type="button" data-action="like" data-id="${post.id}" aria-pressed="${likes.includes(viewer)}">👍 <strong>${post.likes || 0}</strong></button>
-      <button class="reaction" type="button" data-action="dislike" data-id="${post.id}" aria-pressed="${dislikes.includes(viewer)}">👎 <strong>${post.dislikes || 0}</strong></button>`;
-  } else {
-    actions = `<span class="reaction">👍 <strong>${post.likes || 0}</strong></span>
-      <span class="reaction">👎 <strong>${post.dislikes || 0}</strong></span>`;
-  }
-
-  var controls = '';
-  if (mine && postForm) {
-    controls = `
-      <div class="post-controls">
-        <button class="button" data-action="edit" data-id="${post.id}">Sửa</button>
-        <button class="button" data-action="delete" data-id="${post.id}">Xóa</button>
-        <label>Hiển thị <select data-scope="${post.id}">${['public', 'friends', 'private'].map(function (scope) {
-          return `<option value="${scope}"${scope === post.scope ? ' selected' : ''}>${scope}</option>`;
-        }).join('')}</select></label>
-      </div>`;
-  }
-
-  var reportControl = '';
-  if (!guestPage && viewer && !mine) {
-    reportControl = alreadyReported
-      ? '<span class="report-done">Đã báo cáo</span>'
-      : `<button class="comment-toggle" type="button" data-action="report" data-id="${post.id}">Báo cáo</button>`;
-  }
-  var reportForm = activeReportPostId === post.id && !alreadyReported
-    ? `<form class="report-form" data-post="${post.id}">
-        <label for="report-reason-${post.id}">Lý do báo cáo</label>
-        <div class="report-form-row">
-          <input id="report-reason-${post.id}" name="reason" maxlength="300" placeholder="Nhập lý do báo cáo..." required>
-          <button class="button" type="submit">Gửi báo cáo</button>
-          <button class="report-cancel" type="button" data-action="cancel-report">Hủy</button>
-        </div>
-      </form>`
-    : '';
 
   return `<article class="post">
     <div class="avatar">${safeText(authorName.charAt(0).toUpperCase())}</div>
@@ -89,13 +89,13 @@ function postHtml(post, viewer) {
       <p class="muted">#${safeText(post.title)} · ${safeText(post.topic || 'Khác')} · ${post.scope} · ${post.status}</p>
       ${mine && post.moderatorNote ? `<p class="muted">Ghi chú kiểm duyệt: ${safeText(post.moderatorNote)}</p>` : ''}
       <p class="post-content">${safeText(post.content)}</p>
-      ${media}${controls}
+      ${media}${ownerControlsHtml(post, viewer)}
       <div class="post-toolbar">
-        ${actions}
+        ${reactionHtml(post, viewer)}
         <button class="comment-toggle" type="button" data-action="toggle-comments" data-id="${post.id}" aria-expanded="${commentsVisible}" aria-controls="comments-${post.id}">💬 ${comments.length} bình luận${commentsVisible ? ' · Ẩn' : ''}</button>
-        ${reportControl}
+        ${reportActionHtml(post, viewer, mine, alreadyReported)}
       </div>
-      ${reportForm}
+      ${reportFormHtml(post, alreadyReported)}
       <div id="comments-${post.id}" class="comments-panel"${commentsVisible ? '' : ' hidden'}>
         ${commentsVisible ? (!guestPage && viewer ? commentForm(post.id, '') : '') + renderComments(post, '') : ''}
       </div>
@@ -104,10 +104,12 @@ function postHtml(post, viewer) {
 }
 
 function commentForm(postId, parentId) {
+  var placeholder = parentId ? 'Viết câu trả lời...' : 'Viết bình luận...';
+  var label = parentId ? 'Viết câu trả lời' : 'Viết bình luận';
   return `<form class="comment-form" data-post="${postId}" data-parent="${parentId}">
     <span class="comment-avatar" aria-hidden="true">${safeText(userName(currentUserId()).charAt(0).toUpperCase())}</span>
     <div class="comment-compose">
-      <input name="content" placeholder="${parentId ? 'Viết câu trả lời...' : 'Viết bình luận...'}" aria-label="${parentId ? 'Viết câu trả lời' : 'Viết bình luận'}" required>
+      <input name="content" placeholder="${placeholder}" aria-label="${label}" required>
       <details class="comment-attachment">
         <summary title="Thêm liên kết ảnh hoặc video" aria-label="Thêm liên kết ảnh hoặc video">📷</summary>
         <input name="mediaUrl" type="url" placeholder="Dán liên kết ảnh/video" aria-label="Liên kết ảnh hoặc video">
@@ -123,18 +125,20 @@ function renderComments(post, parentId) {
   }).map(function (comment) {
     var link = mediaHtml(comment.mediaUrl, 'comment-image', 'Ảnh trong bình luận', 'Xem ảnh/video');
     var replyOpen = activeReplyId === comment.id;
+    var authorName = userName(comment.userId);
+    var canReply = !guestPage && !!currentUserId();
     return `<div class="comment-thread">
       <div class="comment-row">
-        <span class="comment-avatar" aria-hidden="true">${safeText(userName(comment.userId).charAt(0).toUpperCase())}</span>
+        <span class="comment-avatar" aria-hidden="true">${safeText(authorName.charAt(0).toUpperCase())}</span>
         <div class="comment-body">
-          <div class="comment-bubble"><strong>${safeText(userName(comment.userId))}</strong><p>${safeText(comment.content)}</p>${link}</div>
+          <div class="comment-bubble"><strong>${safeText(authorName)}</strong><p>${safeText(comment.content)}</p>${link}</div>
           <div class="comment-meta">
             <time>${new Date(comment.createdAt || post.createdAt).toLocaleDateString('vi-VN')}</time>
-            ${!guestPage && currentUserId() ? `<button type="button" data-action="reply-comment" data-id="${post.id}" data-comment="${comment.id}" aria-expanded="${replyOpen}">Trả lời</button>` : ''}
+            ${canReply ? `<button type="button" data-action="reply-comment" data-id="${post.id}" data-comment="${comment.id}" aria-expanded="${replyOpen}">Trả lời</button>` : ''}
           </div>
         </div>
       </div>
-      ${replyOpen && !guestPage && currentUserId() ? commentForm(post.id, comment.id) : ''}
+      ${replyOpen && canReply ? commentForm(post.id, comment.id) : ''}
       <div class="comment-replies">${renderComments(post, comment.id)}</div>
     </div>`;
   }).join('');
@@ -167,6 +171,7 @@ function submitPost(event) {
 
 if (postForm) postForm.addEventListener('submit', submitPost);
 
+// Xử lý dữ liệu do người dùng gửi.
 function submitReport(form) {
   var reason = form.elements.reason.value.trim();
   var reporterId = currentUserId();
@@ -260,6 +265,7 @@ function handlePostAction(button, action) {
   showPosts();
 }
 
+// Bắt sự kiện ở danh sách để các nút vẫn hoạt động sau khi vẽ lại bài viết.
 if (postList) {
   postList.addEventListener('submit', function (event) {
     if (event.target.classList.contains('report-form')) {

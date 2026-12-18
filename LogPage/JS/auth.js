@@ -1,4 +1,5 @@
-// Tệp này dùng cho cả trang đăng ký và đăng nhập.
+// Dùng chung cho đăng ký và đăng nhập.
+// Trang đăng ký có ô xác nhận mật khẩu; trang đăng nhập thì không.
 var form = document.querySelector('form');
 var confirmInput = document.querySelector('#confirm-password');
 
@@ -27,9 +28,15 @@ function registerUser(email, password, emailInput) {
 
   var users = getUsers();
   users.push({
-    id: dataId('user'), email: email, password: encodePassword(password),
-    passwordEncoded: true, name: email.split('@')[0], role: 'user',
-    bio: '', friends: [], createdAt: new Date().toISOString()
+    id: dataId('user'),
+    email: email,
+    password: encodePassword(password),
+    passwordEncoded: true,
+    name: email.split('@')[0],
+    role: 'user',
+    bio: '',
+    friends: [],
+    createdAt: new Date().toISOString()
   });
   saveUsers(users);
   alert('Đăng ký thành công!');
@@ -46,6 +53,7 @@ function loginUser(email, password, passwordInput) {
 }
 
 form.addEventListener('submit', function (event) {
+  // Chặn tải lại trang để tự kiểm tra dữ liệu trước khi lưu.
   event.preventDefault();
   clearErrors();
 
@@ -56,6 +64,9 @@ form.addEventListener('submit', function (event) {
 
   if (!validEmail(email)) return showError(emailInput, 'Email không hợp lệ');
   if (!validPassword(password)) return showError(passwordInput, 'Mật khẩu cần ít nhất 6 ký tự');
-  if (confirmInput) registerUser(email, password, emailInput);
-  else loginUser(email, password, passwordInput);
+  if (confirmInput) {
+    registerUser(email, password, emailInput);
+  } else {
+    loginUser(email, password, passwordInput);
+  }
 });

@@ -57,6 +57,7 @@ profileForm && profileForm.addEventListener('submit', function (event) {
 });
 
 function friendIds(user, users) {
+  // Dữ liệu cũ có thể lưu email thay vì id; đổi về id và bỏ mục trùng.
   var ids = [];
   (user.friends || []).forEach(function (reference) {
     var person = users.find(function (item) {
@@ -86,6 +87,7 @@ function makeFriendRow(labelText, buttons) {
 }
 
 function showFriends() {
+  // Đọc dữ liệu mới mỗi lần vẽ để thấy lời mời từ tab/tài khoản khác.
   var list = document.querySelector('#friends-list');
   var requestList = document.querySelector('#friend-requests');
   var users = getUsers();
@@ -150,6 +152,7 @@ function respondToFriendRequest(requestId, accepted) {
   });
   if (!request) return;
   if (accepted) {
+    // Kết bạn phải cập nhật danh sách của cả hai người.
     var users = getUsers();
     var me = users.find(function (item) { return item.id === userId; });
     var sender = users.find(function (item) { return item.id === request.senderId; });

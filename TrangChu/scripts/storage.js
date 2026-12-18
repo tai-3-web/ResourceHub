@@ -1,4 +1,4 @@
-// Kho dữ liệu chung cho các trang. Dữ liệu chỉ tồn tại trong trình duyệt hiện tại.
+// Kho dữ liệu chung. Mỗi loại dữ liệu nằm dưới một khóa trong localStorage.
 function readData(key, fallback) {
   try {
     var value = JSON.parse(localStorage.getItem(key));
@@ -26,6 +26,7 @@ function migrateLocalData() {
   if (localStorage.getItem('schemaVersion') === '2') return;
   var users = getUsers();
   var userIds = {};
+  // Tạo id cho người dùng cũ và nhớ email tương ứng với id mới.
   users.forEach(function (user) {
     if (!user.id) user.id = dataId('user');
     userIds[user.email] = user.id;
@@ -40,9 +41,11 @@ function migrateLocalData() {
     }
   });
   saveUsers(users);
+  // Chuyển người đang đăng nhập từ email sang id nếu cần.
   var current = localStorage.getItem('currentUser');
   if (userIds[current]) localStorage.setItem('currentUser', userIds[current]);
   var comments = getComments();
+  // Chuyển bài viết và bình luận cũ sang cấu trúc hiện tại.
   var posts = getPosts().map(function (post) {
     post.userId = post.userId || userIds[post.authorId] || post.authorId;
     delete post.authorId;
@@ -63,6 +66,7 @@ function migrateLocalData() {
   });
   savePosts(posts);
   saveComments(comments);
+  // Tài liệu cũ cũng cần đổi người chia sẻ và người đã lưu về id.
   saveDocuments(getDocuments().map(function (item) {
     item.nguoiChiaSe = userIds[item.nguoiChiaSe] || item.nguoiChiaSe;
     item.savedBy = (item.savedBy || []).map(function (id) { return userIds[id] || id; });

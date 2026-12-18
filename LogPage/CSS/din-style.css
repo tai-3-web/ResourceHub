@@ -1,15 +1,16 @@
-@import url('../../theme.css');
-
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: var(--page-bg);
-    color: var(--text);
+    background: #f5f5f5;
+    color: #1f2933;
 }
 
-a { color: var(--accent-dark); }
+a { color: #0f5c6e; }
 
 /* ============================================================
    TRANG ĐĂNG KÝ (dangky.html)
@@ -17,12 +18,13 @@ a { color: var(--accent-dark); }
    - Dùng body > form để căn giữa, không ảnh hưởng auth.html
    ============================================================ */
 body > form {
+    width: calc(100% - 32px);
     max-width: 420px;
     margin: 80px auto;
     padding: 32px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--accent);
+    background: #ffffff;
+    border: 1px solid #d8dee4;
+    border-top: 4px solid #88cae0;
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(15, 92, 110, 0.06);
 }
@@ -32,7 +34,7 @@ body > form {
    ============================================================ */
 .auth {
     display: flex;
-    min-height: 100vh;
+    flex: 1;
 }
 
 /* --- Cột trái --- */
@@ -94,7 +96,7 @@ body > form {
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
-    background: var(--surface);
+    background: #ffffff;
 }
 
 .auth-form {
@@ -145,14 +147,14 @@ legend {
     padding: 10px 12px;
     font-size: 15px;
     font-family: inherit;
-    border: 1px solid var(--border);
+    border: 1px solid #d8dee4;
     border-radius: 6px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-form input:focus {
-    border-color: var(--accent-hover);
+    border-color: #6bb8d1;
     box-shadow: 0 0 0 3px rgba(136, 202, 224, 0.32);
 }
 
@@ -177,13 +179,30 @@ legend {
     font-size: 16px;
     font-weight: bold;
     font-family: inherit;
-    color: var(--text);
-    background: var(--accent);
+    color: #1f2933;
+    background: #88cae0;
     border: none;
     border-radius: 6px;
     cursor: pointer;
     transition: background 0.2s;
 }
 
-.btn:hover { background: var(--accent-hover); }
+.btn:hover { background: #6bb8d1; }
 
+.footer {
+  margin-top: auto;
+  padding: 13px 24px;
+  background: #ffffff;
+  border-top: 3px solid #88cae0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-content div { flex: 1; }
+.footer h3, .footer p { margin: 0; }
+.footer-bottom { margin-top: 10px; font-size: 14px; }
