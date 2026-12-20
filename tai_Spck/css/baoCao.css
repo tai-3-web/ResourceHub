@@ -3,12 +3,14 @@ body {
 }
 
 main {
+  width: 100%;
   max-width: 1200px;
   margin: 24px auto;
   padding: 0 16px 32px;
 }
 
 main h1 {
+  color: #1f2933;
   margin-bottom: 16px;
   font-size: 28px;
   font-weight: 600;
@@ -29,6 +31,7 @@ main h2 {
 
 .panel table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
 }
 

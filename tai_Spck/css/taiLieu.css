@@ -1,3 +1,11 @@
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px 32px;
+  flex: 1;
+}
+
 .container {
   max-width: 1200px;
   margin: 24px auto;
@@ -24,6 +32,10 @@
   margin-bottom: 20px;
 }
 
+.khung-noi-dung:hover {
+  border-color: #88cae0;
+}
+
 .khung-noi-dung fieldset {
   border: 1px solid #d8dee4;
   border-radius: 6px;
@@ -41,6 +53,7 @@
   margin: 9px 0 3px;
   font-size: 15px;
   color: #0f5c6e;
+  font-weight: 600;
 }
 
 .container select:hover {
@@ -78,9 +91,10 @@ button {
   cursor: pointer;
   font-size: 14px;
 }
-.btn:hover {
-  background: #6bb8d1;
-  color: #1f2933;
+
+#form-taiLieu button:hover {
+  background: #ebe4e4;
+  color: #1a293a;
 }
 
 /* Thanh lọc */
@@ -88,6 +102,11 @@ button {
   display: flex;
   gap: 15px;
   align-items: center;
+}
+
+.thanh-bo-loc > div {
+  flex: 1;
+  min-width: 180px;
 }
 
 .check-row {
@@ -108,6 +127,17 @@ button {
   background-color: #e8f6fa;
 }
 
+.item:hover {
+  background-color: #d1e2e8;
+}
+
+.item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #0f5c6e;
+  font-size: 17px;
+}
+
 .btn-luuTaiLieu {
   position: absolute;
   right: 20px;
@@ -125,8 +155,8 @@ button {
 }
 
 .btn-moTaiLieu:hover {
-  background-color: #6bb8d1;
-  color: #1f2933;
+  background-color: #ffffff;
+  color: #0f5c6e;
 }
 
 .btn-luuTaiLieu:hover {
