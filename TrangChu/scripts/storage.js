@@ -3,11 +3,25 @@ function readData(key, fallback) {
   try {
     var value = JSON.parse(localStorage.getItem(key));
     return value === null ? fallback : value;
-  } catch (error) { return fallback; }
+  } catch (error) {
+    return fallback;
+  }
 }
-function saveData(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
-function dataId(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-function encodePassword(value) { return btoa(unescape(encodeURIComponent(value))); }
+
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function dataId(prefix) {
+  var time = Date.now().toString(36);
+  var random = Math.random().toString(36).slice(2, 8);
+  return prefix + '_' + time + random;
+}
+
+// Base64 chỉ đổi cách biểu diễn mật khẩu cho bản demo; đây không phải mã hóa bảo mật.
+function encodePassword(value) {
+  return btoa(unescape(encodeURIComponent(value)));
+}
 function getUsers() { return readData('users', []); }
 function saveUsers(value) { saveData('users', value); }
 function getPosts() { return readData('posts', []); }
@@ -49,10 +63,20 @@ function migrateLocalData() {
   var posts = getPosts().map(function (post) {
     post.userId = post.userId || userIds[post.authorId] || post.authorId;
     delete post.authorId;
-    post.scope = ({ Public: 'public', Friends: 'friends', 'Only Me': 'private' })[post.scope] || post.scope || 'public';
+    var oldScopes = { Public: 'public', Friends: 'friends', 'Only Me': 'private' };
+    post.scope = oldScopes[post.scope] || post.scope || 'public';
     post.topic = post.topic || 'Khác';
-    post.likedBy = Array.isArray(post.likes) ? post.likes.map(function (id) { return userIds[id] || id; }) : (post.likedBy || []);
-    post.dislikedBy = Array.isArray(post.dislikes) ? post.dislikes.map(function (id) { return userIds[id] || id; }) : (post.dislikedBy || []);
+    // Phiên bản cũ lưu danh sách người bấm thích ở likes/dislikes.
+    if (Array.isArray(post.likes)) {
+      post.likedBy = post.likes.map(function (id) { return userIds[id] || id; });
+    } else {
+      post.likedBy = post.likedBy || [];
+    }
+    if (Array.isArray(post.dislikes)) {
+      post.dislikedBy = post.dislikes.map(function (id) { return userIds[id] || id; });
+    } else {
+      post.dislikedBy = post.dislikedBy || [];
+    }
     post.likes = post.likedBy.length;
     post.dislikes = post.dislikedBy.length;
     (post.comments || []).forEach(function (comment) {
