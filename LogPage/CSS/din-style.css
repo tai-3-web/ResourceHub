@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -10,14 +12,16 @@ body {
     color: #1f2933;
 }
 
-a { color: #0f5c6e; }
+a {
+    color: #0f5c6e;
+}
 
 /* ============================================================
    TRANG ĐĂNG KÝ (dangky.html)
    - Chỉ có 1 <form> là con trực tiếp của <body>
    - Dùng body > form để căn giữa, không ảnh hưởng auth.html
    ============================================================ */
-body > form {
+body>form {
     width: calc(100% - 32px);
     max-width: 420px;
     margin: 80px auto;
@@ -62,7 +66,9 @@ body > form {
     font-weight: bold;
 }
 
-.brand:hover { text-decoration: none; }
+.brand:hover {
+    text-decoration: none;
+}
 
 /* Đẩy .auth-label ra giữa theo chiều dọc */
 .auth-label {
@@ -118,7 +124,8 @@ fieldset {
     border: 0;
     padding: 0;
     margin: 0;
-    min-width: 0; /* cần cho fieldset trên Firefox */
+    min-width: 0;
+    /* cần cho fieldset trên Firefox */
 }
 
 legend {
@@ -128,12 +135,16 @@ legend {
     margin-bottom: 20px;
 }
 
-.auth-form legend { display: none; }
+.auth-form legend {
+    display: none;
+}
 
 /* ============================================================
    Ô INPUT
    ============================================================ */
-.input-form { margin-bottom: 16px; }
+.input-form {
+    margin-bottom: 16px;
+}
 
 .input-form label {
     display: block;
@@ -187,22 +198,34 @@ legend {
     transition: background 0.2s;
 }
 
-.btn:hover { background: #6bb8d1; }
+.btn:hover {
+    background: #6bb8d1;
+}
 
 .footer {
-  margin-top: auto;
-  padding: 13px 24px;
-  background: #ffffff;
-  border-top: 3px solid #88cae0;
+    margin-top: auto;
+    padding: 13px 24px;
+    background: #ffffff;
+    border-top: 3px solid #88cae0;
 }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.footer-content div { flex: 1; }
-.footer h3, .footer p { margin: 0; }
-.footer-bottom { margin-top: 10px; font-size: 14px; }
+.footer-content div {
+    flex: 1;
+}
+
+.footer h3,
+.footer p {
+    margin: 0;
+}
+
+.footer-bottom {
+    margin-top: 10px;
+    font-size: 14px;
+}
