@@ -1,15 +1,14 @@
-// =========================================================================
 // 1. KHAI BÁO CÁC PHẦN TỬ DOM (Lấy các thẻ HTML để JavaScript điều khiển)
 // =========================================================================
-const danhSachHienThi = document.getElementById("list");             // Thẻ chứa danh sách tài liệu
-const phanTuSoKetQua = document.getElementById("resultCount");       // Thẻ hiển thị "Tìm thấy X kết quả"
-const formChiaSe = document.getElementById("form-taiLieu");          // Biểu mẫu thêm tài liệu mới
-const oNhapTimKiem = document.getElementById("timKiemTaiLieu");      // Ô nhập từ khóa tìm kiếm
-const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu");  // Dropdown lọc theo loại tài liệu
-const locPhamVi = document.getElementById("boLocPhamViChiaSe");      // Dropdown lọc theo phạm vi chia sẻ
-const luaChonSapXep = document.getElementById("sapXep");             // Dropdown chọn kiểu sắp xếp
-const chiHienThiDaLuu = document.getElementById("only-saved");       // Checkbox "Chỉ hiện tài liệu đã lưu"
-const chiHienThiDaChiaSe = document.getElementById("only-shared");   // Checkbox "Chỉ hiện tài liệu tôi chia sẻ"
+const danhSachHienThi = document.getElementById("list"); // Thẻ chứa danh sách tài liệu
+const phanTuSoKetQua = document.getElementById("resultCount"); // Thẻ hiển thị "Tìm thấy X kết quả"
+const formChiaSe = document.getElementById("form-taiLieu"); // Biểu mẫu thêm tài liệu mới
+const oNhapTimKiem = document.getElementById("timKiemTaiLieu"); // Ô nhập từ khóa tìm kiếm
+const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu"); // Dropdown lọc theo loại tài liệu
+const locPhamVi = document.getElementById("boLocPhamViChiaSe"); // Dropdown lọc theo phạm vi chia sẻ
+const luaChonSapXep = document.getElementById("sapXep"); // Dropdown chọn kiểu sắp xếp
+const chiHienThiDaLuu = document.getElementById("only-saved"); // Checkbox "Chỉ hiện tài liệu đã lưu"
+const chiHienThiDaChiaSe = document.getElementById("only-shared"); // Checkbox "Chỉ hiện tài liệu tôi chia sẻ"
 
 // =========================================================================
 // 2. KHỞI TẠO DỮ LIỆU & KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
@@ -47,7 +46,8 @@ function hienThiDanhSach(danhSach) {
       const daLuu = (taiLieu.savedBy || []).includes(userId);
       let nhanNutLuu = "Lưu";
       if (daLuu) nhanNutLuu = "Đã lưu";
-      nutLuu = `<button type="button" class="btn-luuTaiLieu" onclick="luuHoacBoLuuTaiLieu('${taiLieu.id}')">${nhanNutLuu}</button>`;
+      nutLuu = `<button type="button" class="btn-luuTaiLieu" onclick="luuHoacBoLuuTaiLieu('${taiLieu.id}')">
+      ${nhanNutLuu}</button>`;
     }
 
     // Cộng dồn mã HTML của từng tài liệu vào biến html
@@ -98,18 +98,17 @@ function locTaiLieu() {
   const tuKhoa = oNhapTimKiem.value.toLowerCase();
 
   // Lọc các tài liệu thỏa mãn đồng thời tất cả điều kiện
-  const ketQua = danhSachTaiLieu.filter((taiLieu) =>
-    coTheXemTaiLieu(taiLieu) &&
-    (locLoaiTaiLieu.value === "all" ||
-      taiLieu.loaiTaiLieu === locLoaiTaiLieu.value) &&
-    (locPhamVi.value === "all" ||
-      taiLieu.phamViChiaSe === locPhamVi.value) &&
-    (taiLieu.tenTaiLieu.toLowerCase().includes(tuKhoa) ||
-      taiLieu.moTaTaiLieu.toLowerCase().includes(tuKhoa)) &&
-    (!chiHienThiDaLuu.checked ||
-      (userId && (taiLieu.savedBy || []).includes(userId))) &&
-    (!chiHienThiDaChiaSe.checked ||
-      taiLieu.nguoiChiaSe === userId)
+  const ketQua = danhSachTaiLieu.filter(
+    (taiLieu) =>
+      coTheXemTaiLieu(taiLieu) &&
+      (locLoaiTaiLieu.value === "all" ||
+        taiLieu.loaiTaiLieu === locLoaiTaiLieu.value) &&
+      (locPhamVi.value === "all" || taiLieu.phamViChiaSe === locPhamVi.value) &&
+      (taiLieu.tenTaiLieu.toLowerCase().includes(tuKhoa) ||
+        taiLieu.moTaTaiLieu.toLowerCase().includes(tuKhoa)) &&
+      (!chiHienThiDaLuu.checked ||
+        (userId && (taiLieu.savedBy || []).includes(userId))) &&
+      (!chiHienThiDaChiaSe.checked || taiLieu.nguoiChiaSe === userId),
   );
 
   // Sắp xếp danh sách đã lọc theo lựa chọn
@@ -159,9 +158,13 @@ formChiaSe.addEventListener("submit", function (suKien) {
     ngayTao: new Date().toISOString(),
   };
 
-  // Kiểm tra bắt buộc nhập tên và mô tả
-  if (taiLieuMoi.tenTaiLieu === "" || taiLieuMoi.moTaTaiLieu === "") {
-    alert("Vui lòng nhập tên và mô tả tài liệu.");
+  // Kiểm tra bắt buộc nhập tên, mô tả và link tài liệu
+  if (
+    taiLieuMoi.tenTaiLieu === "" ||
+    taiLieuMoi.moTaTaiLieu === "" ||
+    taiLieuMoi.linkTaiLieu === ""
+  ) {
+    alert("Vui lòng nhập đầy đủ thông tin tài liệu.");
     return;
   }
 

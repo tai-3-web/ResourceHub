@@ -3,6 +3,7 @@ body {
 }
 
 main {
+  width: 100%;
   max-width: 1200px;
   margin: 24px auto;
   padding: 0 16px 32px;
@@ -68,5 +69,10 @@ main h1 {
 }
 
 .panel tbody tr:nth-child(even) {
+  background: #f8fbfc;
+}
+
+
+.panel tbody tr:hover {
   background: #e8f6fa;
 }

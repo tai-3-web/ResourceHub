@@ -2,10 +2,26 @@ body {
     background-color: #f5f5f5;
 }
 
+main {
+  width: 100%;
+  max-width: 1500px;
+  margin: 24px auto;
+  padding: 0 16px 32px;
+}
 main > h2 {
   margin: 24px 24px 0;
 }
-label {
+
+.panel {
+  margin: 16px 24px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  width: 400
+}
+
+.panel > label {
   margin-left: 40px;
   margin-top: 10px;
 }
@@ -21,12 +37,13 @@ label {
   background: #88cae0;
 }
 
-div > .result-kiemDuyet {
+.panel > .result-kiemDuyet {
   margin-left: 40px;
 }
 
 .result-kiemDuyet {
-  margin-top: 8px;
+  margin-top: 10px;
+  color: #5f6c7b;
 }
 
 
@@ -37,17 +54,14 @@ div > .result-kiemDuyet {
   align-items: flex-start;
 }
 
-
-
-
-
 .kiemDuyet-table {
   width: 100%;
   flex: 2;
 }
 
 .kiemDuyet-table table {
-  width: 100%;;
+  width: 100%;
+    min-width: 720px;
   border-collapse: collapse;
   background: #ffffff;
 }
@@ -62,46 +76,32 @@ caption {
   border: 1px solid #d8dee4;
   padding: 10px;
   text-align: left;
-  vertical-align: middle;
 }
 
 .kiemDuyet-table th {
   background: #88cae0;
 }
 
+.kiemDuyet-table tbody tr:nth-child(even) {
+  background: #f8fbfc;
+}
+
+.kiemDuyet-table tbody tr:hover {
+  background: #e8f6fa;
+}
+
 .nhom-nut-thao-tac {
   white-space: nowrap;
 }
 
-.nhom-nut-thao-tac button,
-.nut-duyet,
-.nut-tu-choi,
-.nut-xem,
-.nut-yeu-cau-sua {
-  margin: 2px;
-  padding: 5px 10px;
-}
-
-.nut-duyet {
-  background: #198754;
-}
-
-.nut-tu-choi {
-  background: #dc3545;
-}
-
-.nut-xem,
-.nut-yeu-cau-sua {
-  background: #88cae0;
-}
-
-.empty-state {
+.trang-thai-trong {
   text-align: center;
   color: #6c757d;
 }
 
 #hienThiChiTiet {
   flex: 1;
+   min-width: 260px;
   padding: 16px;
   border: 1px solid #d8dee4;
   border-radius: 8px;
@@ -116,6 +116,10 @@ caption {
   margin-bottom: 6px;
 }
 
+.noi-dung-bai-viet {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
 
 
 .nhom-nut-thao-tac button {
@@ -127,11 +131,13 @@ caption {
   cursor: pointer;
 }
 
-.nut-xem,
-.nut-yeu-cau-sua { background: #88cae0; color: #1f2933; }
+.nut-xem
+ { background: #88cae0; color: #1f2933; }
 
 .nut-duyet { background: #198754; }
 .nut-tu-choi { background: #dc3545; }
+
+.nut-yeu-cau-sua { background: #ffc107; color: #1f2933; }
 
 .nhom-nut-thao-tac button:hover {
   background: #e8f6fa;

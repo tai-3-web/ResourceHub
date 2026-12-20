@@ -8,6 +8,9 @@ body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   color: #1f2933;
   line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 a {
@@ -23,6 +26,7 @@ a {
   align-items: center;
   flex-wrap: wrap;
   gap: 24px;
+  width: 100%;
 }
 
 .header .menu {
@@ -49,10 +53,14 @@ a {
   gap: 30px;
 }
 
+
+
 .footer {
   background: #ffffff;
   border-top: 3px solid #88cae0;
   padding: 13px 24px;
+  width: 100%;
+  margin-top: auto;
 }
 
 .footer-content {

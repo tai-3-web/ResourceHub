@@ -11,6 +11,7 @@ const phanTuChiTiet = document.getElementById("hienThiChiTiet");
 
 // Trả về bản sao danh sách đã sắp xếp theo thời gian đăng.
 function layDanhSachBaiDaSapXep() {
+
   const danhSachBai = [...danhSachBaiChoDuyet];
 
   if (locThoiGian.value === "oldTime") {
@@ -35,7 +36,7 @@ function hienThiDanhSachBaiChoDuyet() {
     // Hiện thông báo nếu hàng chờ đang trống.
     thanBangBaiViet.innerHTML = `
       <tr>
-        <td colspan="4" class="empty-state">Không có bài viết nào đang chờ kiểm duyệt.</td>
+        <td colspan="4" class="trang-thai-trong">Không có bài viết nào đang chờ kiểm duyệt.</td>
       </tr>
     `;
     phanTuChiTiet.innerHTML = "<p>Không có bài viết được chọn.</p>";
@@ -79,7 +80,7 @@ function hienThiChiTietBaiViet(maBaiViet) {
     <h3>${baiViet.title}</h3>
     <p><strong>Tác giả:</strong> ${userName(baiViet.userId)}</p>
     <p><strong>Đăng lúc:</strong> ${new Date(baiViet.createdAt).toLocaleString()}</p>
-    <p>${baiViet.content}</p>
+    <p class="noi-dung-bai-viet">${baiViet.content}</p>
     ${ghiChu}
   `;
 }
