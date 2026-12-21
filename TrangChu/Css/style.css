@@ -10,7 +10,9 @@ body {
   line-height: 1.6;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 /* Thanh điều hướng đầu trang, cùng bố cục với tai_Spck */
 .site-header {
@@ -42,7 +44,9 @@ body {
   text-decoration: none;
 }
 
-.site-header .menu a[hidden] { display: none; }
+.site-header .menu a[hidden] {
+  display: none;
+}
 
 .site-header .menu a:hover,
 .site-header .menu a:focus-visible {
@@ -67,7 +71,7 @@ main {
   padding: 0 16px 32px;
 }
 
-main > header {
+main>header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -97,15 +101,42 @@ h1 {
   font-size: 14px;
 }
 
-.guest-login-hint a { color: #0f5c6e; }
+.guest-login-hint a {
+  color: #0f5c6e;
+}
 
-.home-section + .home-section { margin-top: 28px; }
-.home-section > h2 { margin: 0 0 12px; font-size: 20px; }
-.home-document { padding: 18px 22px; border-bottom: 1px solid #d8dee4; }
-.home-document:last-child { border-bottom: 0; }
-.home-document h3 { margin: 0 0 6px; font-size: 18px; }
-.home-document p { margin: 0 0 8px; white-space: pre-wrap; }
-.home-document a { color: #0f5c6e; font-weight: 600; }
+.home-section+.home-section {
+  margin-top: 28px;
+}
+
+.home-section>h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.home-document {
+  padding: 18px 22px;
+  border-bottom: 1px solid #d8dee4;
+}
+
+.home-document:last-child {
+  border-bottom: 0;
+}
+
+.home-document h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.home-document p {
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+}
+
+.home-document a {
+  color: #0f5c6e;
+  font-weight: 600;
+}
 
 .avatar {
   width: 38px;
@@ -130,7 +161,10 @@ h1 {
   cursor: pointer;
 }
 
-.button:hover, .button:focus-visible { background: #6bb8d1; }
+.button:hover,
+.button:focus-visible {
+  background: #6bb8d1;
+}
 
 /* Bài viết */
 .post {
@@ -174,7 +208,10 @@ h1 {
   object-fit: contain;
 }
 
-.media-link { display: inline-block; margin: 8px 0; }
+.media-link {
+  display: inline-block;
+  margin: 8px 0;
+}
 
 /* Nút Like và Dislike */
 .post-toolbar {
@@ -201,7 +238,8 @@ button.reaction {
   cursor: pointer;
 }
 
-button.reaction:hover, button.reaction[aria-pressed="true"] {
+button.reaction:hover,
+button.reaction[aria-pressed="true"] {
   background: #e8f6fa;
   border-color: #88cae0;
 }
@@ -212,17 +250,46 @@ button.reaction:hover, button.reaction[aria-pressed="true"] {
   border-bottom: 1px solid #d8dee4;
 }
 
-.form-box h2, .section-title {
+.form-box h2,
+.section-title {
   margin: 0 0 18px;
   font-size: 19px;
 }
 
-.compose-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-.compose-heading h2 { margin: 0; }
-.form-box .section-toggle { padding: 8px 12px; border: 1px solid #88cae0; border-radius: 6px; background: #ffffff; color: #0f5c6e; cursor: pointer; font: inherit; }
-.form-box .section-toggle:hover, .form-box .section-toggle:focus-visible { background: #e8f6fa; }
-#discussion-form-content { margin-top: 18px; }
-#discussion-form-content[hidden] { display: none; }
+.compose-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.compose-heading h2 {
+  margin: 0;
+}
+
+.form-box .section-toggle {
+  padding: 8px 12px;
+  border: 1px solid #88cae0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f5c6e;
+  cursor: pointer;
+  font: inherit;
+}
+
+.form-box .section-toggle:hover,
+.form-box .section-toggle:focus-visible {
+  background: #e8f6fa;
+}
+
+#discussion-form-content {
+  margin-top: 18px;
+}
+
+#discussion-form-content[hidden] {
+  display: none;
+}
 
 .compose-actions {
   display: flex;
@@ -231,11 +298,32 @@ button.reaction:hover, button.reaction[aria-pressed="true"] {
   margin-top: 14px;
 }
 
-.compose-actions label { margin: 0; }
-.compose-actions label span { display: block; margin-bottom: 5px; font-size: 13px; color: #64748b; }
-.compose-actions .media-field { flex: 1; min-width: 0; }
-.compose-actions .scope-field { width: 135px; flex: none; }
-.compose-actions .button { flex: none; margin: 0; height: 42px; }
+.compose-actions label {
+  margin: 0;
+}
+
+.compose-actions label span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.compose-actions .media-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.compose-actions .scope-field {
+  width: 135px;
+  flex: none;
+}
+
+.compose-actions .button {
+  flex: none;
+  margin: 0;
+  height: 42px;
+}
 
 .post-controls {
   display: flex;
@@ -245,8 +333,17 @@ button.reaction:hover, button.reaction[aria-pressed="true"] {
   margin-top: 10px;
 }
 
-.post-controls label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
-.post-controls .button { margin: 0; padding: 5px 9px; }
+.post-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.post-controls .button {
+  margin: 0;
+  padding: 5px 9px;
+}
 
 .section-title {
   padding: 20px 22px 0;
@@ -257,7 +354,10 @@ label {
   margin: 14px 0 6px;
 }
 
-form input, form textarea, form select, .post input {
+form input,
+form textarea,
+form select,
+.post input {
   width: 100%;
   padding: 10px;
   border: 1px solid #cbd5e1;
@@ -267,11 +367,13 @@ form input, form textarea, form select, .post input {
   font: inherit;
 }
 
-form .button, .post .button {
+form .button,
+.post .button {
   margin-top: 14px;
 }
 
-.muted, .friends span {
+.muted,
+.friends span {
   color: #64748b;
 }
 
@@ -305,11 +407,33 @@ form .button, .post .button {
   background: #f8fafc;
 }
 
-.report-form label { margin: 0 0 6px; font-weight: 600; }
-.report-form-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.report-form-row input { flex: 1 1 220px; }
-.report-form-row .button { margin: 0; }
-.report-cancel { padding: 8px 12px; border: 0; background: transparent; color: #0f5c6e; cursor: pointer; }
+.report-form label {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.report-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.report-form-row input {
+  flex: 1 1 220px;
+}
+
+.report-form-row .button {
+  margin: 0;
+}
+
+.report-cancel {
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #0f5c6e;
+  cursor: pointer;
+}
 
 .comments-panel[hidden] {
   display: none;
@@ -362,10 +486,27 @@ form .button, .post .button {
   outline: none;
 }
 
-.comment-attachment summary { padding: 4px; cursor: pointer; list-style: none; }
-.comment-attachment summary::-webkit-details-marker { display: none; }
-.comment-attachment[open] { flex-basis: 100%; order: 2; }
-.comment-attachment input { width: 100%; margin-top: 4px; background: #fff; }
+.comment-attachment summary {
+  padding: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.comment-attachment summary::-webkit-details-marker {
+  display: none;
+}
+
+.comment-attachment[open] {
+  flex-basis: 100%;
+  order: 2;
+}
+
+.comment-attachment input {
+  width: 100%;
+  margin-top: 4px;
+  background: #fff;
+}
+
 .comment-send {
   padding: 5px 9px;
   border: 0;
@@ -376,18 +517,73 @@ form .button, .post .button {
   cursor: pointer;
 }
 
-.comment-thread { margin: 10px 0; }
-.comment-row { display: flex; align-items: flex-start; gap: 8px; }
-.comment-body { min-width: 0; }
-.comment-bubble { padding: 8px 12px; border-radius: 14px; background: #f1f5f9; }
-.comment-bubble strong { font-size: 13px; }
-.comment-bubble p { margin: 2px 0 0; white-space: pre-wrap; }
-.comment-image img { display: block; max-width: 180px; max-height: 180px; margin-top: 7px; border-radius: 8px; }
-.comment-meta { display: flex; gap: 14px; align-items: center; margin: 3px 0 0 12px; color: #64748b; font-size: 12px; }
-.comment-meta button { padding: 0; border: 0; background: none; color: #475569; font: inherit; font-weight: bold; cursor: pointer; }
-.comment-meta button:hover { text-decoration: underline; }
-.comment-replies { margin-left: 40px; }
-.comment-thread > .comment-form { margin-left: 40px; }
+.comment-thread {
+  margin: 10px 0;
+}
+
+.comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.comment-body {
+  min-width: 0;
+}
+
+.comment-bubble {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #f1f5f9;
+}
+
+.comment-bubble strong {
+  font-size: 13px;
+}
+
+.comment-bubble p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+
+.comment-image img {
+  display: block;
+  max-width: 180px;
+  max-height: 180px;
+  margin-top: 7px;
+  border-radius: 8px;
+}
+
+.comment-meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 3px 0 0 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.comment-meta button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #475569;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comment-meta button:hover {
+  text-decoration: underline;
+}
+
+.comment-replies {
+  margin-left: 40px;
+}
+
+.comment-thread>.comment-form {
+  margin-left: 40px;
+}
 
 .post select {
   width: auto;
@@ -405,7 +601,8 @@ form .button, .post .button {
   padding: 22px;
 }
 
-.profile-head h2, .profile-head p {
+.profile-head h2,
+.profile-head p {
   margin: 4px 0;
 }
 
@@ -423,7 +620,8 @@ form .button, .post .button {
   text-align: center;
 }
 
-.stats strong, .stats span {
+.stats strong,
+.stats span {
   display: block;
 }
 
@@ -464,14 +662,41 @@ form .button, .post .button {
 
 /* Màn hình điện thoại */
 @media (max-width: 700px) {
-  .site-header { padding: 12px 16px; }
-  .site-header .menu { gap: 10px 16px; }
-  main { width: 100%; padding: 0 12px 24px; }
-  .post, .form-box, .profile-head { padding-left: 16px; padding-right: 16px; }
-  .compose-actions { flex-wrap: wrap; }
-  .compose-actions .media-field { flex-basis: 100%; }
-  .compose-actions .scope-field { flex: 1; }
-  .stats { flex-direction: column; }
+  .site-header {
+    padding: 12px 16px;
+  }
+
+  .site-header .menu {
+    gap: 10px 16px;
+  }
+
+  main {
+    width: 100%;
+    padding: 0 12px 24px;
+  }
+
+  .post,
+  .form-box,
+  .profile-head {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .compose-actions {
+    flex-wrap: wrap;
+  }
+
+  .compose-actions .media-field {
+    flex-basis: 100%;
+  }
+
+  .compose-actions .scope-field {
+    flex: 1;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
 }
 
 .footer {
@@ -488,6 +713,16 @@ form .button, .post .button {
   gap: 20px;
 }
 
-.footer-content div { flex: 1; }
-.footer h3, .footer p { margin: 0; }
-.footer-bottom { margin-top: 10px; font-size: 14px; }
+.footer-content div {
+  flex: 1;
+}
+
+.footer h3,
+.footer p {
+  margin: 0;
+}
+
+.footer-bottom {
+  margin-top: 10px;
+  font-size: 14px;
+}
