@@ -1,9 +1,21 @@
 var postForm = document.querySelector('#discussion-form');
 var postList = document.querySelector('#discussion-list') || document.querySelector('#posts') || document.querySelector('#guest-posts');
+var discussionSearch = document.querySelector('#discussion-search');
 var guestPage = document.body.dataset.guest === 'true';
 var openComments = new Set();
 var activeReplyId = null;
 var activeReportPostId = null;
+
+// Chỉ bài đã duyệt và đúng phạm vi chia sẻ mới hiện với người xem.
+function canView(post, viewerId) {
+  if (post.userId === viewerId) return true;
+  if (post.status !== 'approved') return false;
+  if (post.scope === 'public') return true;
+  if (post.scope === 'private' || !viewerId) return false;
+  var author = findUser(post.userId);
+  if (!author) return false;
+  return (author.friends || []).includes(viewerId);
+}
 
 // Khách chỉ xem bài công khai; trang có biểu mẫu cần đăng nhập.
 if (postForm && !currentUser()) {
@@ -12,15 +24,26 @@ if (postForm && !currentUser()) {
   showPosts();
 }
 
+if (discussionSearch) discussionSearch.addEventListener('input', showPosts);
+
 function showPosts() {
   var user = currentUser();
   var viewer = guestPage || !user ? null : user.id;
-  var posts = getPosts().filter(function (post) {
+  var visiblePosts = getPosts().filter(function (post) {
     return canView(post, viewer);
   }).reverse();
+  var posts = visiblePosts;
+  if (discussionSearch) {
+    var keyword = discussionSearch.value.trim().toLocaleLowerCase('vi');
+    if (keyword) posts = visiblePosts.filter(function (post) {
+      var text = [post.title, post.topic, post.content].join(' ').toLocaleLowerCase('vi');
+      return text.includes(keyword);
+    });
+  }
 
   if (!posts.length) {
-    postList.innerHTML = '<p class="form-box">Chưa có bài viết nào.</p>';
+    postList.innerHTML = '<p class="form-box">' +
+      (visiblePosts.length ? 'Không tìm thấy bài thảo luận phù hợp.' : 'Chưa có bài viết nào.') + '</p>';
     return;
   }
   postList.innerHTML = posts.map(function (post) {

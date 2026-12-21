@@ -1,46 +1,14 @@
-// Thông tin người đang đăng nhập được lưu bằng id trong localStorage.
-function makeId(prefix) {
-  return dataId(prefix || 'item');
-}
-
-function currentUserId() {
-  return localStorage.getItem('currentUser');
-}
-
-function currentUser() {
-  return getUsers().find(function (user) {
-    return user.id === currentUserId();
-  });
-}
-
+// Xử lý quyền truy cập và điều hướng chung của các trang.
 if (currentUserId() && !currentUser()) {
   localStorage.removeItem('currentUser');
 }
 
-function findUser(idOrEmail) {
-  return getUsers().find(function (user) { return user.id === idOrEmail || user.email === idOrEmail; });
-}
-function userName(id) {
-  var user = findUser(id);
-  if (user) return user.name || user.email;
-  return id || 'Người dùng';
-}
 function safeText(value) {
   var box = document.createElement('div');
   box.textContent = value == null ? '' : String(value);
   return box.innerHTML;
 }
 
-// Chỉ bài đã duyệt và đúng phạm vi chia sẻ mới hiện với người xem.
-function canView(post, viewerId) {
-  if (post.userId === viewerId) return true;
-  if (post.status !== 'approved') return false;
-  if (post.scope === 'public') return true;
-  if (post.scope === 'private' || !viewerId) return false;
-  var author = findUser(post.userId);
-  if (!author) return false;
-  return (author.friends || []).includes(viewerId);
-}
 function isModerator() {
   var user = currentUser();
   if (!user) return false;

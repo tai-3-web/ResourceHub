@@ -349,6 +349,35 @@ button.reaction[aria-pressed="true"] {
   padding: 20px 22px 0;
 }
 
+.discussion-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 22px;
+}
+
+.discussion-heading .section-title {
+  margin: 0;
+  padding: 0;
+}
+
+.discussion-heading label {
+  margin: 0;
+  width: min(100%, 320px);
+  font-size: 14px;
+}
+
+.discussion-heading input {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
 label {
   display: block;
   margin: 14px 0 6px;

@@ -18,6 +18,10 @@ function dataId(prefix) {
   return prefix + '_' + time + random;
 }
 
+function makeId(prefix) {
+  return dataId(prefix || 'item');
+}
+
 // Base64 chỉ đổi cách biểu diễn mật khẩu cho bản demo; đây không phải mã hóa bảo mật.
 function encodePassword(value) {
   return btoa(unescape(encodeURIComponent(value)));
@@ -34,6 +38,29 @@ function getReports() { return readData('reports', []); }
 function saveReports(value) { saveData('reports', value); }
 function getFriendRequests() { return readData('friendRequests', []); }
 function saveFriendRequests(value) { saveData('friendRequests', value); }
+
+// Các hàm đọc thông tin người dùng từ localStorage.
+function currentUserId() {
+  return localStorage.getItem('currentUser');
+}
+
+function currentUser() {
+  return getUsers().find(function (user) {
+    return user.id === currentUserId();
+  });
+}
+
+function findUser(idOrEmail) {
+  return getUsers().find(function (user) {
+    return user.id === idOrEmail || user.email === idOrEmail;
+  });
+}
+
+function userName(id) {
+  var user = findUser(id);
+  if (user) return user.name || user.email;
+  return id || 'Người dùng';
+}
 
 // Chuyển dữ liệu phiên bản cũ một lần; giữ nguyên mọi bản ghi hiện có.
 function migrateLocalData() {
