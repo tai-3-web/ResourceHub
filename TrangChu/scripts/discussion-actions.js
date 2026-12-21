@@ -70,31 +70,45 @@ function toggleReaction(post, action, userId) {
   post.dislikes = post.dislikedBy.length;
 }
 
+// Mỗi thao tác với bài viết có một hàm riêng để dễ theo dõi.
+function editPost(post, posts) {
+  if (post.userId !== currentUserId()) return;
+  var content = prompt('Sửa nội dung:', post.content);
+  if (content === null || !hasText(content)) return;
+  post.content = content.trim();
+  post.updatedAt = new Date().toISOString();
+  if (post.status === 'needs_edit' || post.status === 'rejected') {
+    post.status = 'pending';
+    post.moderatorNote = '';
+  }
+  savePosts(posts);
+  showPosts();
+}
+
+function deletePost(post, posts) {
+  if (post.userId !== currentUserId() || !confirm('Xóa bài viết này?')) return;
+  var remainingPosts = posts.filter(function (item) { return item.id !== post.id; });
+  var remainingComments = getComments().filter(function (item) { return item.postId !== post.id; });
+  saveComments(remainingComments);
+  savePosts(remainingPosts);
+  showPosts();
+}
+
+function reactToPost(post, posts, action) {
+  var userId = currentUserId();
+  if (!userId) return;
+  toggleReaction(post, action, userId);
+  savePosts(posts);
+  showPosts();
+}
+
 function handlePostAction(button, action) {
   var posts = getPosts();
   var post = posts.find(function (item) { return item.id === button.dataset.id; });
   if (!post) return;
-
-  if (action === 'edit') {
-    if (post.userId !== currentUserId()) return;
-    var content = prompt('Sửa nội dung:', post.content);
-    if (content === null || !hasText(content)) return;
-    post.content = content.trim();
-    post.updatedAt = new Date().toISOString();
-    if (post.status === 'needs_edit' || post.status === 'rejected') {
-      post.status = 'pending';
-      post.moderatorNote = '';
-    }
-  } else if (action === 'delete') {
-    if (post.userId !== currentUserId() || !confirm('Xóa bài viết này?')) return;
-    posts = posts.filter(function (item) { return item.id !== post.id; });
-    saveComments(getComments().filter(function (item) { return item.postId !== post.id; }));
-  } else if ((action === 'like' || action === 'dislike') && currentUserId()) {
-    toggleReaction(post, action, currentUserId());
-  } else return;
-
-  savePosts(posts);
-  showPosts();
+  if (action === 'edit') editPost(post, posts);
+  if (action === 'delete') deletePost(post, posts);
+  if (action === 'like' || action === 'dislike') reactToPost(post, posts, action);
 }
 
 function toggleComments(postId) {

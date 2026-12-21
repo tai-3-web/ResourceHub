@@ -62,12 +62,10 @@ function userName(id) {
   return id || 'Người dùng';
 }
 
-// Chuyển dữ liệu phiên bản cũ một lần; giữ nguyên mọi bản ghi hiện có.
-function migrateLocalData() {
-  if (localStorage.getItem('schemaVersion') === '2') return;
+// Chuẩn hóa tài khoản và ghi nhớ email cũ tương ứng với id mới.
+function migrateUsers() {
   var users = getUsers();
   var userIds = {};
-  // Tạo id cho người dùng cũ và nhớ email tương ứng với id mới.
   users.forEach(function (user) {
     if (!user.id) user.id = dataId('user');
     userIds[user.email] = user.id;
@@ -85,44 +83,70 @@ function migrateLocalData() {
   // Chuyển người đang đăng nhập từ email sang id nếu cần.
   var current = localStorage.getItem('currentUser');
   if (userIds[current]) localStorage.setItem('currentUser', userIds[current]);
+  return userIds;
+}
+
+// Đổi danh sách lượt thích cũ thành danh sách id người dùng.
+function migratePostReactions(post, userIds) {
+  if (Array.isArray(post.likes)) {
+    post.likedBy = post.likes.map(function (id) { return userIds[id] || id; });
+  } else {
+    post.likedBy = post.likedBy || [];
+  }
+  if (Array.isArray(post.dislikes)) {
+    post.dislikedBy = post.dislikes.map(function (id) { return userIds[id] || id; });
+  } else {
+    post.dislikedBy = post.dislikedBy || [];
+  }
+  post.likes = post.likedBy.length;
+  post.dislikes = post.dislikedBy.length;
+}
+
+// Chuyển bình luận nằm trong bài viết ra danh sách bình luận riêng.
+function migratePostComments(post, comments, userIds) {
+  (post.comments || []).forEach(function (comment) {
+    if (comments.some(function (item) { return item.id === comment.id; })) return;
+    comments.push({ id: comment.id || dataId('comment'), postId: post.id,
+      userId: userIds[comment.authorId] || comment.authorId, parentId: comment.parentId || null,
+      content: comment.content, mediaUrl: comment.mediaUrl || '', createdAt: comment.createdAt || post.createdAt });
+  });
+  delete post.comments;
+}
+
+// Đi qua từng bài viết, chuyển lượt thích và bình luận rồi lưu lại.
+function migratePosts(userIds) {
   var comments = getComments();
-  // Chuyển bài viết và bình luận cũ sang cấu trúc hiện tại.
-  var posts = getPosts().map(function (post) {
+  var posts = getPosts();
+  var oldScopes = { Public: 'public', Friends: 'friends', 'Only Me': 'private' };
+  posts.forEach(function (post) {
     post.userId = post.userId || userIds[post.authorId] || post.authorId;
     delete post.authorId;
-    var oldScopes = { Public: 'public', Friends: 'friends', 'Only Me': 'private' };
     post.scope = oldScopes[post.scope] || post.scope || 'public';
     post.topic = post.topic || 'Khác';
-    // Phiên bản cũ lưu danh sách người bấm thích ở likes/dislikes.
-    if (Array.isArray(post.likes)) {
-      post.likedBy = post.likes.map(function (id) { return userIds[id] || id; });
-    } else {
-      post.likedBy = post.likedBy || [];
-    }
-    if (Array.isArray(post.dislikes)) {
-      post.dislikedBy = post.dislikes.map(function (id) { return userIds[id] || id; });
-    } else {
-      post.dislikedBy = post.dislikedBy || [];
-    }
-    post.likes = post.likedBy.length;
-    post.dislikes = post.dislikedBy.length;
-    (post.comments || []).forEach(function (comment) {
-      if (comments.some(function (item) { return item.id === comment.id; })) return;
-      comments.push({ id: comment.id || dataId('comment'), postId: post.id,
-        userId: userIds[comment.authorId] || comment.authorId, parentId: comment.parentId || null,
-        content: comment.content, mediaUrl: comment.mediaUrl || '', createdAt: comment.createdAt || post.createdAt });
-    });
-    delete post.comments;
-    return post;
+    migratePostReactions(post, userIds);
+    migratePostComments(post, comments, userIds);
   });
   savePosts(posts);
   saveComments(comments);
-  // Tài liệu cũ cũng cần đổi người chia sẻ và người đã lưu về id.
-  saveDocuments(getDocuments().map(function (item) {
+}
+
+// Cập nhật người chia sẻ và người đã lưu tài liệu.
+function migrateDocuments(userIds) {
+  var documents = getDocuments();
+  documents.forEach(function (item) {
     item.nguoiChiaSe = userIds[item.nguoiChiaSe] || item.nguoiChiaSe;
     item.savedBy = (item.savedBy || []).map(function (id) { return userIds[id] || id; });
-    return item;
-  }));
+  });
+  saveDocuments(documents);
+}
+
+// Chỉ chạy một lần với dữ liệu cũ trong localStorage.
+function migrateLocalData() {
+  if (localStorage.getItem('schemaVersion') === '2') return;
+  // Chuyển lần lượt tài khoản, bài viết và tài liệu.
+  var userIds = migrateUsers();
+  migratePosts(userIds);
+  migrateDocuments(userIds);
   localStorage.setItem('schemaVersion', '2');
 }
 migrateLocalData();

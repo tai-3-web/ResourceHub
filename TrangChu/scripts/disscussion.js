@@ -159,16 +159,13 @@ function commentForm(postId, parentId) {
   </form>`;
 }
 
-function renderComments(post, parentId, comments) {
-  // Mỗi lần chỉ vẽ bình luận có parentId khớp; sau đó vẽ tiếp câu trả lời của nó.
-  var html = '';
-  comments.forEach(function (comment) {
-    if ((comment.parentId || '') !== parentId) return;
-    var link = mediaHtml(comment.mediaUrl, 'comment-image', 'Ảnh trong bình luận', 'Xem ảnh/video');
-    var replyOpen = activeReplyId === comment.id;
-    var authorName = userName(comment.userId);
-    var canReply = !guestPage && !!currentUserId();
-    html += `<div class="comment-thread">
+// Vẽ một bình luận; phần bên dưới nó là các câu trả lời.
+function renderComment(post, comment, comments) {
+  var link = mediaHtml(comment.mediaUrl, 'comment-image', 'Ảnh trong bình luận', 'Xem ảnh/video');
+  var replyOpen = activeReplyId === comment.id;
+  var authorName = userName(comment.userId);
+  var canReply = !guestPage && !!currentUserId();
+  return `<div class="comment-thread">
       <div class="comment-row">
         <span class="comment-avatar" aria-hidden="true">${safeText(authorName.charAt(0).toUpperCase())}</span>
         <div class="comment-body">
@@ -182,6 +179,16 @@ function renderComments(post, parentId, comments) {
       ${replyOpen && canReply ? commentForm(post.id, comment.id) : ''}
       <div class="comment-replies">${renderComments(post, comment.id, comments)}</div>
     </div>`;
+}
+
+// Tìm các bình luận nằm ngay dưới parentId, rồi vẽ từng bình luận.
+// parentId rỗng là bình luận gốc; parentId là id bình luận thì đó là câu trả lời.
+// renderComment gọi lại hàm này để vẽ các cấp trả lời tiếp theo.
+function renderComments(post, parentId, comments) {
+  var html = '';
+  comments.forEach(function (comment) {
+    if ((comment.parentId || '') !== parentId) return;
+    html += renderComment(post, comment, comments);
   });
   return html;
 }
