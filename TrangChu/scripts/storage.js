@@ -22,7 +22,6 @@ function makeId(prefix) {
   return dataId(prefix || 'item');
 }
 
-// Base64 chỉ đổi cách biểu diễn mật khẩu cho bản demo; đây không phải mã hóa bảo mật.
 function encodePassword(value) {
   return btoa(unescape(encodeURIComponent(value)));
 }
@@ -62,23 +61,33 @@ function userName(id) {
   return id || 'Người dùng';
 }
 
+// Nếu danh sách cũ chứa email, đổi email đó thành ID người dùng.
+function replaceOldUserIds(oldList, userIds) {
+  var newList = [];
+  for (var oldId of oldList || []) {
+    newList.push(userIds[oldId] || oldId);
+  }
+  return newList;
+}
+
 // Chuẩn hóa tài khoản và ghi nhớ email cũ tương ứng với id mới.
 function migrateUsers() {
   var users = getUsers();
   var userIds = {};
-  users.forEach(function (user) {
+  // Cần có ID của tất cả mọi người trước khi đổi danh sách bạn bè.
+  for (var user of users) {
     if (!user.id) user.id = dataId('user');
     userIds[user.email] = user.id;
-  });
-  users.forEach(function (user) {
+  }
+  for (var user of users) {
     if (!user.role) user.role = 'user';
     if (!user.createdAt) user.createdAt = new Date().toISOString();
-    user.friends = (user.friends || []).map(function (friend) { return userIds[friend] || friend; });
+    user.friends = replaceOldUserIds(user.friends, userIds);
     if (user.password && !user.passwordEncoded) {
       user.password = encodePassword(user.password);
       user.passwordEncoded = true;
     }
-  });
+  }
   saveUsers(users);
   // Chuyển người đang đăng nhập từ email sang id nếu cần.
   var current = localStorage.getItem('currentUser');
@@ -89,12 +98,12 @@ function migrateUsers() {
 // Đổi danh sách lượt thích cũ thành danh sách id người dùng.
 function migratePostReactions(post, userIds) {
   if (Array.isArray(post.likes)) {
-    post.likedBy = post.likes.map(function (id) { return userIds[id] || id; });
+    post.likedBy = replaceOldUserIds(post.likes, userIds);
   } else {
     post.likedBy = post.likedBy || [];
   }
   if (Array.isArray(post.dislikes)) {
-    post.dislikedBy = post.dislikes.map(function (id) { return userIds[id] || id; });
+    post.dislikedBy = replaceOldUserIds(post.dislikes, userIds);
   } else {
     post.dislikedBy = post.dislikedBy || [];
   }
@@ -104,12 +113,15 @@ function migratePostReactions(post, userIds) {
 
 // Chuyển bình luận nằm trong bài viết ra danh sách bình luận riêng.
 function migratePostComments(post, comments, userIds) {
-  (post.comments || []).forEach(function (comment) {
-    if (comments.some(function (item) { return item.id === comment.id; })) return;
-    comments.push({ id: comment.id || dataId('comment'), postId: post.id,
+  for (var comment of post.comments || []) {
+    var alreadySaved = comments.find(function (item) { return item.id === comment.id; });
+    if (alreadySaved) continue;
+    comments.push({
+      id: comment.id || dataId('comment'), postId: post.id,
       userId: userIds[comment.authorId] || comment.authorId, parentId: comment.parentId || null,
-      content: comment.content, mediaUrl: comment.mediaUrl || '', createdAt: comment.createdAt || post.createdAt });
-  });
+      content: comment.content, mediaUrl: comment.mediaUrl || '', createdAt: comment.createdAt || post.createdAt
+    });
+  }
   delete post.comments;
 }
 
@@ -118,14 +130,14 @@ function migratePosts(userIds) {
   var comments = getComments();
   var posts = getPosts();
   var oldScopes = { Public: 'public', Friends: 'friends', 'Only Me': 'private' };
-  posts.forEach(function (post) {
+  for (var post of posts) {
     post.userId = post.userId || userIds[post.authorId] || post.authorId;
     delete post.authorId;
     post.scope = oldScopes[post.scope] || post.scope || 'public';
     post.topic = post.topic || 'Khác';
     migratePostReactions(post, userIds);
     migratePostComments(post, comments, userIds);
-  });
+  }
   savePosts(posts);
   saveComments(comments);
 }
@@ -133,10 +145,10 @@ function migratePosts(userIds) {
 // Cập nhật người chia sẻ và người đã lưu tài liệu.
 function migrateDocuments(userIds) {
   var documents = getDocuments();
-  documents.forEach(function (item) {
+  for (var item of documents) {
     item.nguoiChiaSe = userIds[item.nguoiChiaSe] || item.nguoiChiaSe;
-    item.savedBy = (item.savedBy || []).map(function (id) { return userIds[id] || id; });
-  });
+    item.savedBy = replaceOldUserIds(item.savedBy, userIds);
+  }
   saveDocuments(documents);
 }
 

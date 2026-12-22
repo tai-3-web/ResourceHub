@@ -92,8 +92,10 @@ function sendFriendRequest(friendId) {
       (item.senderId === friendId && item.receiverId === userId);
   });
   if (alreadyRequested) return;
-  requests.push({ id: dataId('friendRequest'), senderId: userId, receiverId: friendId,
-    createdAt: new Date().toISOString() });
+  requests.push({
+    id: dataId('friendRequest'), senderId: userId, receiverId: friendId,
+    createdAt: new Date().toISOString()
+  });
   saveFriendRequests(requests);
   showFriends();
 }
