@@ -265,3 +265,50 @@ function seedSampleScenarios() {
   localStorage.setItem('sampleScenariosSeededV3', '1');
 }
 seedSampleScenarios();
+
+// Bổ sung tài liệu để cả bốn tài khoản mẫu đều thử được bộ lọc phạm vi.
+function seedDocumentScopeExamples() {
+  if (localStorage.getItem('sampleDocumentScopesSeededV1') === '1') return;
+
+  var users = getUsers();
+  function sampleUser(email) {
+    return users.find(function (user) { return user.email === email; });
+  }
+  var an = sampleUser('an@example.com');
+  var binh = sampleUser('binh@example.com');
+  var chi = sampleUser('chi@example.com');
+  var dung = sampleUser('dung@example.com');
+  if (!an || !binh || !chi || !dung) return;
+
+  // Hai cặp bạn bè giúp thử tài liệu phạm vi "Bạn bè" từ cả hai phía.
+  an.friends = an.friends || [];
+  binh.friends = binh.friends || [];
+  if (!an.friends.includes(binh.id)) an.friends.push(binh.id);
+  if (!binh.friends.includes(an.id)) binh.friends.push(an.id);
+  saveUsers(users);
+
+  var image = new URL('LogPage/Images/logo.png', document.currentScript.src).href;
+  var documents = getDocuments();
+  var samples = [
+    { id: 'sample_document_friends_an', owner: an, title: 'Tài liệu An chia sẻ cho bạn bè', scope: 'friends' },
+    { id: 'sample_document_friends_binh', owner: binh, title: 'Tài liệu Bình chia sẻ cho bạn bè', scope: 'friends' },
+    { id: 'sample_document_friends_dung', owner: dung, title: 'Tài liệu Dũng chia sẻ cho bạn bè', scope: 'friends' },
+    { id: 'sample_document_private_an', owner: an, title: 'Tài liệu riêng của An', scope: 'private' },
+    { id: 'sample_document_private_binh', owner: binh, title: 'Tài liệu riêng của Bình', scope: 'private' },
+    { id: 'sample_document_private_dung', owner: dung, title: 'Tài liệu riêng của Dũng', scope: 'private' }
+  ];
+
+  samples.forEach(function (sample) {
+    if (documents.some(function (item) { return item.id === sample.id; })) return;
+    documents.push({
+      id: sample.id, tenTaiLieu: sample.title,
+      moTaTaiLieu: sample.scope === 'private' ? 'Chỉ chủ tài liệu xem được.' : 'Chỉ bạn bè xem được.',
+      linkTaiLieu: image, loaiTaiLieu: 'document', phamViChiaSe: sample.scope,
+      nguoiChiaSe: sample.owner.id, tenNguoiChiaSe: sample.owner.name,
+      savedBy: [], ngayTao: new Date().toISOString()
+    });
+  });
+  saveDocuments(documents);
+  localStorage.setItem('sampleDocumentScopesSeededV1', '1');
+}
+seedDocumentScopeExamples();

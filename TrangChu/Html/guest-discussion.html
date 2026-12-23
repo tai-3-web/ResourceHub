@@ -28,9 +28,20 @@
     <section class="feed" aria-label="Bài thảo luận công khai">
       <div class="discussion-heading">
         <h2 class="section-title">Bài thảo luận</h2>
-        <label for="discussion-search">Tìm bài thảo luận
-          <input id="discussion-search" type="search" placeholder="Nhập chủ đề hoặc nội dung...">
-        </label>
+        <div class="discussion-filters">
+          <label for="discussion-topic-filter">Lọc theo loại
+            <select id="discussion-topic-filter">
+              <option value="all">Tất cả</option>
+              <option value="Lập trình">Lập trình</option>
+              <option value="Web">Web</option>
+              <option value="Toán">Toán</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </label>
+          <label for="discussion-search">Tìm bài thảo luận
+            <input id="discussion-search" type="search" placeholder="Nhập chủ đề hoặc nội dung...">
+          </label>
+        </div>
       </div>
       <div id="discussion-list"><p class="form-box">Chưa có bài viết nào.</p></div>
     </section>

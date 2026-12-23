@@ -1,4 +1,9 @@
 // Xử lý quyền truy cập và điều hướng chung của các trang.
+// Trang dành cho khách bắt đầu phiên xem không đăng nhập, kể cả khi trước đó đã dùng tài khoản admin.
+if (document.body.dataset.guest === 'true') {
+  localStorage.removeItem('currentUser');
+}
+
 if (currentUserId() && !currentUser()) {
   localStorage.removeItem('currentUser');
 }
