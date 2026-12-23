@@ -102,6 +102,19 @@ function reactToPost(post, posts, action) {
   showPosts();
 }
 
+function savePost(post, posts) {
+  var userId = currentUserId();
+  if (!userId || !canView(post, userId)) return;
+  post.savedBy = post.savedBy || [];
+  if (post.savedBy.includes(userId)) {
+    post.savedBy = post.savedBy.filter(function (id) { return id !== userId; });
+  } else {
+    post.savedBy.push(userId);
+  }
+  savePosts(posts);
+  showPosts();
+}
+
 function handlePostAction(button, action) {
   var posts = getPosts();
   var post = posts.find(function (item) { return item.id === button.dataset.id; });
@@ -109,6 +122,7 @@ function handlePostAction(button, action) {
   if (action === 'edit') editPost(post, posts);
   if (action === 'delete') deletePost(post, posts);
   if (action === 'like' || action === 'dislike') reactToPost(post, posts, action);
+  if (action === 'save') savePost(post, posts);
 }
 
 function toggleComments(postId) {

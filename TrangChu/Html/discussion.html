@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thảo luận - StudySupporter</title>
-  <link rel="stylesheet" href="../Css/style.css">
+  <link rel="stylesheet" href="../Css/style.css?v=20261223-3">
 </head>
 
-<body>
+<body data-page="discussion">
   <header class="site-header">
     <nav class="menu" aria-label="Điều hướng chính">
       <a href="trangchu.html">Trang chủ</a>
@@ -30,40 +30,23 @@
     </header>
     <section class="feed">
       <div class="form-box">
-        <div class="compose-heading">
-          <h2>Tạo bài thảo luận</h2>
-          <div class="compose-tools">
-            <label class="compose-filter" for="discussion-topic-filter">Lọc theo loại
-              <select id="discussion-topic-filter">
-                <option value="all">Tất cả</option>
-                <option value="Lập trình">Lập trình</option>
-                <option value="Web">Web</option>
-                <option value="Toán">Toán</option>
-                <option value="Khác">Khác</option>
-              </select>
-            </label>
-            <button class="section-toggle" type="button" data-toggle-section aria-controls="discussion-form-content" aria-expanded="false" data-open-label="Mở phần tạo bài" data-close-label="Đóng phần tạo bài">Mở phần tạo bài</button>
-          </div>
-        </div>
-        <div id="discussion-form-content" hidden>
+        <h2>Tạo bài thảo luận</h2>
         <form id="discussion-form">
           <label for="title">Chủ đề</label>
-          <input id="title" name="title" type="text" placeholder="Ví dụ: Ôn thi Lập trình mạng">
+          <input id="title" name="title" type="text" placeholder="Ví dụ: Cách ôn thi hiệu quả">
 
-          <label for="topic">Lĩnh vực</label>
-          <select id="topic" name="topic">
-            <option value="Lập trình">Lập trình</option>
-            <option value="Web">Web</option>
-            <option value="Toán">Toán</option>
-            <option value="Khác">Khác</option>
+          <label for="post-kind">Loại bài</label>
+          <select id="post-kind" name="kind">
+            <option value="knowledge">Kiến thức</option>
+            <option value="question">Câu hỏi</option>
           </select>
 
           <label for="content">Nội dung</label>
           <textarea id="content" name="content" rows="4" placeholder="Viết câu hỏi hoặc chia sẻ của bạn..."></textarea>
 
           <div class="compose-actions">
-            <label class="media-field" for="mediaUrl"><span>Ảnh</span>
-              <input id="mediaUrl" name="mediaUrl" type="url" placeholder="Dán liên kết ảnh hoặc video">
+            <label class="media-field" for="mediaUrl"><span>Đính kèm</span>
+              <input id="mediaUrl" name="mediaUrl" type="url" placeholder="Dán liên kết tài liệu, video, ảnh...">
             </label>
             <label class="scope-field" for="scope"><span>Hiển thị</span>
               <select id="scope" name="scope">
@@ -76,15 +59,49 @@
           </div>
         </form>
         <p class="muted">Bài mới sẽ chờ kiểm duyệt; bạn vẫn có thể xem bài của mình.</p>
+      </div>
+    </section>
+
+    <section class="discussion-filter-panel" aria-label="Bộ lọc bài thảo luận">
+      <div class="discussion-filters">
+        <div>
+          <label for="discussion-search">Tìm kiếm bài thảo luận:</label>
+          <input id="discussion-search" type="search" placeholder="Nhập từ khóa...">
+        </div>
+        <div>
+          <label for="discussion-type-filter">Lọc theo loại:</label>
+          <select id="discussion-type-filter">
+            <option value="all">Tất cả</option>
+            <option value="knowledge">Kiến thức</option>
+            <option value="question">Câu hỏi</option>
+          </select>
+        </div>
+        <div>
+          <label for="discussion-scope-filter">Lọc theo phạm vi:</label>
+          <select id="discussion-scope-filter">
+            <option value="all">Tất cả</option>
+            <option value="public">Công khai</option>
+            <option value="friends">Bạn bè</option>
+            <option value="private">Riêng tư</option>
+          </select>
+        </div>
+        <div>
+          <label for="discussion-sort">Sắp xếp theo:</label>
+          <select id="discussion-sort">
+            <option value="newest">Mới nhất</option>
+            <option value="oldest">Cũ nhất</option>
+            <option value="name">Tên (A → Z)</option>
+          </select>
         </div>
       </div>
-
-      <div class="discussion-heading">
-        <h2 class="section-title">Bài thảo luận</h2>
-        <label for="discussion-search">Tìm bài thảo luận
-          <input id="discussion-search" type="search" placeholder="Nhập chủ đề hoặc nội dung...">
-        </label>
+      <div class="discussion-check-row">
+        <label><input id="discussion-only-saved" type="checkbox"> Chỉ hiển thị bài thảo luận đã lưu</label>
+        <label><input id="discussion-only-shared" type="checkbox"> Chỉ hiển thị bài thảo luận đã chia sẻ</label>
       </div>
+    </section>
+
+    <section class="feed" aria-label="Bài thảo luận">
+      <div class="discussion-heading"><h2 class="section-title">Bài thảo luận</h2></div>
       <div id="discussion-list"></div>
     </section>
   </main>
@@ -105,13 +122,12 @@
   </footer>
 
   <script src="../scripts/storage.js"></script>
-  <script src="../../test-data.js"></script>
+  <script src="../../test-data.js?v=20261223-4"></script>
   <script src="../scripts/utils.js"></script>
   <script src="../scripts/validation.js"></script>
-  <script src="../scripts/disscussion.js"></script>
-  <script src="../scripts/discussion-create.js"></script>
-  <script src="../scripts/discussion-actions.js"></script>
-  <script src="../scripts/toggle-sections.js"></script>
+  <script src="../scripts/disscussion.js?v=20261223-4"></script>
+  <script src="../scripts/discussion-create.js?v=20261223-4"></script>
+  <script src="../scripts/discussion-actions.js?v=20261223-3"></script>
 </body>
 
 </html>

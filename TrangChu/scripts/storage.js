@@ -134,7 +134,6 @@ function migratePosts(userIds) {
     post.userId = post.userId || userIds[post.authorId] || post.authorId;
     delete post.authorId;
     post.scope = oldScopes[post.scope] || post.scope || 'public';
-    post.topic = post.topic || 'Khác';
     migratePostReactions(post, userIds);
     migratePostComments(post, comments, userIds);
   }

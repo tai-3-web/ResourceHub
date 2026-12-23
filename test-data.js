@@ -47,17 +47,17 @@ function seedSamplePosts() {
   var posts = getPosts();
   var samples = [
     {
-      id: 'sample_post_1', title: 'Mẹo ôn tập Lập trình mạng', topic: 'Lập trình',
+      id: 'sample_post_1', title: 'Mẹo ôn tập Lập trình mạng',
       content: 'Mình chia bài học thành từng chủ đề nhỏ và tự làm câu hỏi sau mỗi buổi. Bạn có cách ôn tập nào hiệu quả hơn không?',
       status: 'approved', scope: 'public'
     },
     {
-      id: 'sample_post_2', title: 'Hỏi về JavaScript bất đồng bộ', topic: 'Web',
+      id: 'sample_post_2', title: 'Hỏi về JavaScript bất đồng bộ',
       content: 'Mình đang tìm hiểu Promise và async/await. Có ví dụ đơn giản nào để phân biệt hai cách dùng này không?',
       status: 'approved', scope: 'public'
     },
     {
-      id: 'sample_post_3', title: 'Bài mẫu chờ kiểm duyệt', topic: 'Khác',
+      id: 'sample_post_3', title: 'Bài mẫu chờ kiểm duyệt',
       content: 'Bài viết này dùng để thử chức năng duyệt hoặc từ chối bài thảo luận.',
       status: 'pending', scope: 'public'
     }
@@ -67,7 +67,7 @@ function seedSamplePosts() {
     if (posts.some(function (post) { return post.id === sample.id; })) return;
     var createdAt = new Date(Date.now() - (samples.length - index) * 3600000).toISOString();
     posts.push({
-      id: sample.id, userId: admin.id, title: sample.title, topic: sample.topic,
+      id: sample.id, userId: admin.id, title: sample.title,
       content: sample.content, status: sample.status, scope: sample.scope,
       mediaUrl: '', moderatorNote: '', createdAt: createdAt, updatedAt: createdAt,
       likes: 0, dislikes: 0, likedBy: [], dislikedBy: []
@@ -175,25 +175,25 @@ function seedSampleScenarios() {
   var sampleImage = new URL('LogPage/Images/logo.png', document.currentScript.src).href;
   var now = new Date().toISOString();
   var postSamples = [
-    { id: 'sample_post_friends', userId: chi.id, title: 'Nhóm bạn cùng ôn tập', topic: 'Khác',
+    { id: 'sample_post_friends', userId: chi.id, title: 'Nhóm bạn cùng ôn tập',
       content: 'Bài này chỉ bạn bè của Chi nhìn thấy. Đăng nhập Dũng để kiểm tra.',
       status: 'approved', scope: 'friends', mediaUrl: '', likedBy: [dung.id] },
-    { id: 'sample_post_private', userId: chi.id, title: 'Ghi chú cá nhân', topic: 'Khác',
+    { id: 'sample_post_private', userId: chi.id, title: 'Ghi chú cá nhân',
       content: 'Bài riêng tư này chỉ Chi xem được.',
       status: 'approved', scope: 'private', mediaUrl: '' },
-    { id: 'sample_post_needs_edit', userId: an.id, title: 'Bài cần chỉnh sửa', topic: 'Web',
+    { id: 'sample_post_needs_edit', userId: an.id, title: 'Bài cần chỉnh sửa',
       content: 'Đăng nhập An để sửa bài rồi gửi kiểm duyệt lại.',
       status: 'needs_edit', scope: 'public', mediaUrl: '', moderatorNote: 'Bổ sung ví dụ cụ thể.' },
-    { id: 'sample_post_rejected', userId: binh.id, title: 'Bài đã bị từ chối', topic: 'Khác',
+    { id: 'sample_post_rejected', userId: binh.id, title: 'Bài đã bị từ chối',
       content: 'Đăng nhập Bình để xem ghi chú và sửa bài.',
       status: 'rejected', scope: 'public', mediaUrl: '', moderatorNote: 'Cần viết rõ nội dung hơn.' },
-    { id: 'sample_post_pending_v2', userId: dung.id, title: 'Bài đang chờ duyệt', topic: 'Lập trình',
+    { id: 'sample_post_pending_v2', userId: dung.id, title: 'Bài đang chờ duyệt',
       content: 'Đăng nhập quản trị để thử duyệt, từ chối hoặc yêu cầu sửa bài này.',
       status: 'pending', scope: 'public', mediaUrl: '' },
-    { id: 'sample_post_image', userId: dung.id, title: 'Bài có ảnh đính kèm', topic: 'Web',
+    { id: 'sample_post_image', userId: dung.id, title: 'Bài có ảnh đính kèm',
       content: 'Dùng bài này để thử cách hiển thị ảnh và bình luận.',
       status: 'approved', scope: 'public', mediaUrl: sampleImage, likedBy: [an.id, chi.id] },
-    { id: 'sample_post_video', userId: binh.id, title: 'Bài có liên kết video', topic: 'Web',
+    { id: 'sample_post_video', userId: binh.id, title: 'Bài có liên kết video',
       content: 'Dùng bài này để thử nút mở liên kết video.',
       status: 'approved', scope: 'public', mediaUrl: 'https://www.youtube.com/watch?v=PkZNo7MFNFg',
       dislikedBy: [chi.id] }
@@ -312,3 +312,74 @@ function seedDocumentScopeExamples() {
   localStorage.setItem('sampleDocumentScopesSeededV1', '1');
 }
 seedDocumentScopeExamples();
+
+// Bổ sung loại bài và bài đã lưu cho bộ lọc Thảo luận, kể cả dữ liệu mẫu đã tạo từ trước.
+function seedDiscussionFilterExamples() {
+  if (localStorage.getItem('sampleDiscussionFiltersSeededV1') === '1') return;
+
+  var users = getUsers();
+  var an = users.find(function (user) { return user.email === 'an@example.com'; });
+  var chi = users.find(function (user) { return user.email === 'chi@example.com'; });
+  var dung = users.find(function (user) { return user.email === 'dung@example.com'; });
+  if (!an || !chi || !dung) return;
+
+  var posts = getPosts();
+  var examples = [
+    { id: 'sample_post_1', kind: 'knowledge', savedBy: [an.id] },
+    { id: 'sample_post_2', kind: 'question', savedBy: [an.id] },
+    { id: 'sample_post_3', kind: 'knowledge', savedBy: [] },
+    { id: 'sample_post_friends', kind: 'knowledge', savedBy: [dung.id] },
+    { id: 'sample_post_private', kind: 'knowledge', savedBy: [chi.id] },
+    { id: 'sample_post_needs_edit', kind: 'knowledge', savedBy: [] },
+    { id: 'sample_post_rejected', kind: 'knowledge', savedBy: [] },
+    { id: 'sample_post_pending_v2', kind: 'question', savedBy: [] },
+    { id: 'sample_post_image', kind: 'knowledge', savedBy: [an.id, chi.id] },
+    { id: 'sample_post_video', kind: 'knowledge', savedBy: [] }
+  ];
+
+  examples.forEach(function (example) {
+    var post = posts.find(function (item) { return item.id === example.id; });
+    if (!post) return; // Không tạo lại bài mẫu mà người dùng đã xóa.
+    if (!post.kind) post.kind = example.kind;
+    if (!Array.isArray(post.savedBy)) post.savedBy = example.savedBy;
+  });
+
+  // Câu hỏi ở ba phạm vi để thử kết hợp các bộ lọc.
+  var publicTime = new Date(Date.now() - 10800000).toISOString();
+  var friendsTime = new Date(Date.now() - 7200000).toISOString();
+  var privateTime = new Date(Date.now() - 3600000).toISOString();
+  if (!posts.some(function (post) { return post.id === 'sample_post_question_public'; })) {
+    posts.push({
+      id: 'sample_post_question_public', userId: an.id,
+      title: 'Hỏi cách dùng Promise', content: 'Khi nào nên dùng Promise trong JavaScript?',
+      kind: 'question', scope: 'public', status: 'approved',
+      mediaUrl: '', moderatorNote: '', likes: 0, dislikes: 0,
+      likedBy: [], dislikedBy: [], savedBy: [dung.id],
+      createdAt: publicTime, updatedAt: publicTime
+    });
+  }
+  if (!posts.some(function (post) { return post.id === 'sample_post_question_friends'; })) {
+    posts.push({
+      id: 'sample_post_question_friends', userId: chi.id,
+      title: 'Hỏi bạn bè về bài tập Web', content: 'Có ai giúp mình xem lại bài tập Web không?',
+      kind: 'question', scope: 'friends', status: 'approved',
+      mediaUrl: '', moderatorNote: '', likes: 0, dislikes: 0,
+      likedBy: [], dislikedBy: [], savedBy: [dung.id],
+      createdAt: friendsTime, updatedAt: friendsTime
+    });
+  }
+  if (!posts.some(function (post) { return post.id === 'sample_post_question_private'; })) {
+    posts.push({
+      id: 'sample_post_question_private', userId: an.id,
+      title: 'Câu hỏi ôn tập riêng', content: 'Mình cần ôn lại phần nào trước kỳ thi?',
+      kind: 'question', scope: 'private', status: 'approved',
+      mediaUrl: '', moderatorNote: '', likes: 0, dislikes: 0,
+      likedBy: [], dislikedBy: [], savedBy: [an.id],
+      createdAt: privateTime, updatedAt: privateTime
+    });
+  }
+
+  savePosts(posts);
+  localStorage.setItem('sampleDiscussionFiltersSeededV1', '1');
+}
+seedDiscussionFilterExamples();

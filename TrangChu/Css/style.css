@@ -71,6 +71,10 @@ main {
   padding: 0 16px 32px;
 }
 
+body[data-page="discussion"] main {
+  width: min(100%, 1200px);
+}
+
 main>header {
   display: flex;
   align-items: center;
@@ -256,64 +260,60 @@ button.reaction[aria-pressed="true"] {
   font-size: 19px;
 }
 
-.compose-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.compose-heading h2 {
-  margin: 0;
-}
-
-.compose-tools,
-.discussion-filters {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.compose-filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 14px;
-}
-
-.compose-filter select,
-.discussion-filters select {
-  padding: 8px 10px;
-  border: 1px solid #cbd5e1;
+.discussion-filter-panel {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid #d8dee4;
   border-radius: 8px;
   background: #ffffff;
-  font: inherit;
 }
 
-.form-box .section-toggle {
-  padding: 8px 12px;
-  border: 1px solid #88cae0;
-  border-radius: 6px;
-  background: #ffffff;
+.discussion-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.discussion-filters>div {
+  flex: 1;
+  min-width: 180px;
+}
+
+.discussion-filters label {
+  display: block;
+  margin: 9px 0 3px;
   color: #0f5c6e;
-  cursor: pointer;
-  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.form-box .section-toggle:hover,
-.form-box .section-toggle:focus-visible {
-  background: #e8f6fa;
+.discussion-filters input,
+.discussion-filters select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d8dee4;
+  border-radius: 4px;
+  background: #ffffff;
+  font: 14px "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
-#discussion-form-content {
-  margin-top: 18px;
+.discussion-check-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin-top: 10px;
 }
 
-#discussion-form-content[hidden] {
-  display: none;
+.discussion-check-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #0f5c6e;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .compose-actions {
@@ -386,30 +386,6 @@ button.reaction[aria-pressed="true"] {
 .discussion-heading .section-title {
   margin: 0;
   padding: 0;
-}
-
-.discussion-heading label {
-  margin: 0;
-  width: min(100%, 320px);
-  font-size: 14px;
-}
-
-.discussion-heading input {
-  display: block;
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.discussion-filters label {
-  width: min(100%, 250px);
-}
-
-.discussion-filters select {
-  display: block;
-  width: 100%;
 }
 
 label {

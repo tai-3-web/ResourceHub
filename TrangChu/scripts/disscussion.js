@@ -1,7 +1,11 @@
 var postForm = document.querySelector('#discussion-form');
 var postList = document.querySelector('#discussion-list') || document.querySelector('#posts') || document.querySelector('#guest-posts');
 var discussionSearch = document.querySelector('#discussion-search');
-var discussionTopicFilter = document.querySelector('#discussion-topic-filter');
+var discussionTypeFilter = document.querySelector('#discussion-type-filter');
+var discussionScopeFilter = document.querySelector('#discussion-scope-filter');
+var discussionSort = document.querySelector('#discussion-sort');
+var discussionOnlySaved = document.querySelector('#discussion-only-saved');
+var discussionOnlyShared = document.querySelector('#discussion-only-shared');
 var guestPage = document.body.dataset.guest === 'true';
 var openComments = new Set();
 var activeReplyId = null;
@@ -26,26 +30,57 @@ if (postForm && !currentUser()) {
 }
 
 if (discussionSearch) discussionSearch.addEventListener('input', showPosts);
-if (discussionTopicFilter) discussionTopicFilter.addEventListener('change', showPosts);
+if (discussionTypeFilter) discussionTypeFilter.addEventListener('change', showPosts);
+if (discussionScopeFilter) discussionScopeFilter.addEventListener('change', showPosts);
+if (discussionSort) discussionSort.addEventListener('change', showPosts);
+if (discussionOnlySaved) discussionOnlySaved.addEventListener('change', showPosts);
+if (discussionOnlyShared) discussionOnlyShared.addEventListener('change', showPosts);
+
+// Bài cũ chưa có loại được nhận diện theo tiêu đề và nội dung.
+function postKind(post) {
+  if (post.kind === 'knowledge' || post.kind === 'question') return post.kind;
+  var title = (post.title || '').trim().toLowerCase();
+  return title.startsWith('hỏi') || title.includes('?') ? 'question' : 'knowledge';
+}
 
 function showPosts() {
   var user = currentUser();
   var viewer = guestPage || !user ? null : user.id;
   var visiblePosts = getPosts().filter(function (post) {
     return canView(post, viewer);
-  }).reverse();
-  var posts = visiblePosts;
-  if (discussionTopicFilter && discussionTopicFilter.value !== 'all') {
+  });
+  var posts = visiblePosts.slice();
+  if (discussionTypeFilter && discussionTypeFilter.value !== 'all') {
     posts = posts.filter(function (post) {
-      return (post.topic || 'Khác') === discussionTopicFilter.value;
+      return postKind(post) === discussionTypeFilter.value;
+    });
+  }
+  if (discussionScopeFilter && discussionScopeFilter.value !== 'all') {
+    posts = posts.filter(function (post) {
+      return post.scope === discussionScopeFilter.value;
     });
   }
   if (discussionSearch) {
     var keyword = discussionSearch.value.trim().toLocaleLowerCase('vi');
     if (keyword) posts = posts.filter(function (post) {
-      var text = [post.title, post.topic, post.content].join(' ').toLocaleLowerCase('vi');
+      var text = [post.title, post.content].join(' ').toLocaleLowerCase('vi');
       return text.includes(keyword);
     });
+  }
+  if (discussionOnlySaved && discussionOnlySaved.checked) {
+    posts = posts.filter(function (post) {
+      return viewer && (post.savedBy || []).includes(viewer);
+    });
+  }
+  if (discussionOnlyShared && discussionOnlyShared.checked) {
+    posts = posts.filter(function (post) { return viewer && post.userId === viewer; });
+  }
+  if (discussionSort && discussionSort.value === 'oldest') {
+    posts.sort(function (a, b) { return new Date(a.createdAt) - new Date(b.createdAt); });
+  } else if (discussionSort && discussionSort.value === 'name') {
+    posts.sort(function (a, b) { return (a.title || '').localeCompare(b.title || '', 'vi'); });
+  } else {
+    posts.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
   }
 
   if (!posts.length) {
@@ -61,13 +96,9 @@ function showPosts() {
 function mediaHtml(mediaUrl, imageClass, imageAlt, linkText) {
   if (!mediaUrl || !validUrl(mediaUrl)) return '';
   var mediaLink = safeText(mediaUrl);
-  // Bỏ phần sau dấu ? rồi kiểm tra đuôi file ảnh.
-  var path = mediaUrl.split('?')[0].toLowerCase();
+  var path = mediaUrl.split('?')[0].split('#')[0].toLowerCase();
   var imageExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif'];
-  var isImage = imageExtensions.some(function (extension) {
-    return path.endsWith(extension);
-  });
-  if (isImage) {
+  if (imageExtensions.some(function (extension) { return path.endsWith(extension); })) {
     return '<a class="' + imageClass + '" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer"><img src="' + mediaLink + '" alt="' + imageAlt + '" loading="lazy"></a>';
   }
   return '<a class="media-link" href="' + mediaLink + '" target="_blank" rel="noopener noreferrer">' + linkText + '</a>';
@@ -81,6 +112,12 @@ function reactionHtml(post, viewer) {
   }
   return `<span class="reaction">👍 <strong>${post.likes || 0}</strong></span>
     <span class="reaction">👎 <strong>${post.dislikes || 0}</strong></span>`;
+}
+
+function saveButtonHtml(post, viewer) {
+  if (guestPage || !viewer) return '';
+  var saved = (post.savedBy || []).includes(viewer);
+  return `<button class="reaction" type="button" data-action="save" data-id="${post.id}" aria-pressed="${saved}">${saved ? 'Đã lưu' : 'Lưu'}</button>`;
 }
 
 function ownerControlsHtml(post, viewer) {
@@ -121,7 +158,7 @@ function postHtml(post, viewer) {
   });
   var comments = getComments().filter(function (item) { return item.postId === post.id; });
   var commentsVisible = openComments.has(post.id);
-  var media = mediaHtml(post.mediaUrl, 'post-image', 'Ảnh đính kèm', 'Xem ảnh/video đính kèm');
+  var media = mediaHtml(post.mediaUrl, 'post-image', 'Ảnh đính kèm', 'Mở liên kết đính kèm');
   var authorName = userName(post.userId);
   var commentsHtml = '';
   if (commentsVisible) {
@@ -133,12 +170,13 @@ function postHtml(post, viewer) {
     <div class="avatar">${safeText(authorName.charAt(0).toUpperCase())}</div>
     <div class="text">
       <div class="name"><strong>${safeText(authorName)}</strong><span>${new Date(post.createdAt).toLocaleDateString('vi-VN')}</span></div>
-      <p class="muted">#${safeText(post.title)} · ${safeText(post.topic || 'Khác')} · ${post.scope} · ${post.status}</p>
+      <p class="muted">#${safeText(post.title)} · ${postKind(post) === 'question' ? 'Câu hỏi' : 'Kiến thức'} · ${post.scope} · ${post.status}</p>
       ${mine && post.moderatorNote ? `<p class="muted">Ghi chú kiểm duyệt: ${safeText(post.moderatorNote)}</p>` : ''}
       <p class="post-content">${safeText(post.content)}</p>
       ${media}${ownerControlsHtml(post, viewer)}
       <div class="post-toolbar">
         ${reactionHtml(post, viewer)}
+        ${saveButtonHtml(post, viewer)}
         <button class="comment-toggle" type="button" data-action="toggle-comments" data-id="${post.id}" aria-expanded="${commentsVisible}" aria-controls="comments-${post.id}">💬 ${comments.length} bình luận${commentsVisible ? ' · Ẩn' : ''}</button>
         ${reportActionHtml(post, viewer, mine, alreadyReported)}
       </div>
