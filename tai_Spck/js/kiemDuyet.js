@@ -1,15 +1,12 @@
-// Lấy các bài viết đang có trạng thái chờ kiểm duyệt.
 let danhSachBaiChoDuyet = getPosts().filter(
   (baiViet) => baiViet.status === "pending",
 );
 
-// Lấy các phần tử HTML dùng để hiển thị và lọc danh sách.
 const thanBangBaiViet = document.getElementById("data-tbody");
 const locThoiGian = document.getElementById("timeFilter");
 const phanTuSoLuong = document.getElementById("count-kiemDuyet");
 const phanTuChiTiet = document.getElementById("hienThiChiTiet");
 
-// Trả về bản sao danh sách đã sắp xếp theo thời gian đăng.
 function layDanhSachBaiDaSapXep() {
 
   const danhSachBai = [...danhSachBaiChoDuyet];
@@ -27,13 +24,11 @@ function layDanhSachBaiDaSapXep() {
   return danhSachBai;
 }
 
-// Hiển thị danh sách bài viết đang chờ kiểm duyệt.
 function hienThiDanhSachBaiChoDuyet() {
   const danhSachBai = layDanhSachBaiDaSapXep();
   phanTuSoLuong.textContent = danhSachBai.length;
 
   if (danhSachBai.length === 0) {
-    // Hiện thông báo nếu hàng chờ đang trống.
     thanBangBaiViet.innerHTML = `
       <tr>
         <td colspan="4" class="trang-thai-trong">Không có bài viết nào đang chờ kiểm duyệt.</td>
@@ -43,7 +38,6 @@ function hienThiDanhSachBaiChoDuyet() {
     return;
   }
 
-  // Tạo một dòng cho mỗi bài viết cùng các nút thao tác.
   let html = "";
   danhSachBai.forEach((baiViet) => {
     html += `
@@ -63,14 +57,12 @@ function hienThiDanhSachBaiChoDuyet() {
   thanBangBaiViet.innerHTML = html;
 }
 
-// Tìm bài viết theo mã và hiển thị nội dung chi tiết.
 function hienThiChiTietBaiViet(maBaiViet) {
   const baiViet = getPosts().find(
     (baiTrongDanhSach) => baiTrongDanhSach.id === maBaiViet,
   );
   if (!baiViet) return;
 
-  // Hiển thị thông tin bài viết và ghi chú kiểm duyệt nếu có.
   let ghiChu = "";
   if (baiViet.moderatorNote) {
     ghiChu = `<p><strong>Ghi chú kiểm duyệt:</strong> ${baiViet.moderatorNote}</p>`;
@@ -85,7 +77,6 @@ function hienThiChiTietBaiViet(maBaiViet) {
   `;
 }
 
-// Lưu yêu cầu chỉnh sửa và chuyển bài viết sang trạng thái cần sửa.
 function yeuCauChinhSuaBaiViet(maBaiViet) {
   const danhSachBaiViet = getPosts();
   const baiViet = danhSachBaiViet.find(
@@ -93,7 +84,6 @@ function yeuCauChinhSuaBaiViet(maBaiViet) {
   );
   if (!baiViet) return;
 
-  // Yêu cầu người kiểm duyệt nhập nội dung cần tác giả chỉnh sửa.
   const noiDungYeuCau = prompt("Bạn muốn tác giả chỉnh sửa nội dung nào?");
   if (noiDungYeuCau === null || noiDungYeuCau.trim() === "") {
     return;
@@ -103,7 +93,6 @@ function yeuCauChinhSuaBaiViet(maBaiViet) {
   baiViet.status = "needs_edit";
   savePosts(danhSachBaiViet);
 
-  // Cập nhật hàng chờ vì bài viết này không còn ở trạng thái pending.
   danhSachBaiChoDuyet = danhSachBaiViet.filter(
     (baiTrongDanhSach) => baiTrongDanhSach.status === "pending",
   );
@@ -112,7 +101,6 @@ function yeuCauChinhSuaBaiViet(maBaiViet) {
   hienThiChiTietBaiViet(maBaiViet);
 }
 
-// Duyệt hoặc từ chối bài viết, sau đó lưu trạng thái mới.
 function xuLyBaiChoDuyet(maBaiViet, thaoTac) {
   const danhSachBaiViet = getPosts();
   const baiViet = danhSachBaiViet.find(
@@ -122,7 +110,6 @@ function xuLyBaiChoDuyet(maBaiViet, thaoTac) {
     return;
   }
 
-  // Chọn trạng thái dựa trên thao tác của người kiểm duyệt.
   if (thaoTac === "duyet") {
     baiViet.status = "approved";
   } else {
@@ -132,15 +119,12 @@ function xuLyBaiChoDuyet(maBaiViet, thaoTac) {
 
   savePosts(danhSachBaiViet);
 
-  // Cập nhật hàng chờ để bỏ bài viết vừa xử lý.
   danhSachBaiChoDuyet = danhSachBaiViet.filter(
     (baiTrongDanhSach) => baiTrongDanhSach.status === "pending",
   );
   hienThiDanhSachBaiChoDuyet();
 }
 
-// Vẽ lại danh sách khi người dùng đổi thứ tự thời gian.
 locThoiGian.addEventListener("change", hienThiDanhSachBaiChoDuyet);
 
-// Hiển thị hàng chờ ngay khi trang được mở.
 hienThiDanhSachBaiChoDuyet();

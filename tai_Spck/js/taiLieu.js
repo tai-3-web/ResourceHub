@@ -1,29 +1,19 @@
-// 1. KHAI BÁO CÁC PHẦN TỬ DOM (Lấy các thẻ HTML để JavaScript điều khiển)
-// =========================================================================
-const danhSachHienThi = document.getElementById("list"); // Thẻ chứa danh sách tài liệu
-const phanTuSoKetQua = document.getElementById("resultCount"); // Thẻ hiển thị "Tìm thấy X kết quả"
-const formChiaSe = document.getElementById("form-taiLieu"); // Biểu mẫu thêm tài liệu mới
-const oNhapTimKiem = document.getElementById("timKiemTaiLieu"); // Ô nhập từ khóa tìm kiếm
-const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu"); // Dropdown lọc theo loại tài liệu
-const locPhamVi = document.getElementById("boLocPhamViChiaSe"); // Dropdown lọc theo phạm vi chia sẻ
-const luaChonSapXep = document.getElementById("sapXep"); // Dropdown chọn kiểu sắp xếp
-const chiHienThiDaLuu = document.getElementById("only-saved"); // Checkbox "Chỉ hiện tài liệu đã lưu"
-const chiHienThiDaChiaSe = document.getElementById("only-shared"); // Checkbox "Chỉ hiện tài liệu tôi chia sẻ"
+const danhSachHienThi = document.getElementById("list");
+const phanTuSoKetQua = document.getElementById("resultCount");
+const formChiaSe = document.getElementById("form-taiLieu");
+const oNhapTimKiem = document.getElementById("timKiemTaiLieu");
+const locLoaiTaiLieu = document.getElementById("boLocLoaiTaiLieu");
+const locPhamVi = document.getElementById("boLocPhamViChiaSe");
+const luaChonSapXep = document.getElementById("sapXep");
+const chiHienThiDaLuu = document.getElementById("only-saved");
+const chiHienThiDaChiaSe = document.getElementById("only-shared");
 
-// =========================================================================
-// 2. KHỞI TẠO DỮ LIỆU & KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
-// =========================================================================
-// Lấy danh sách tài liệu đã lưu từ hàm dùng chung
 let danhSachTaiLieu = getDocuments();
 
-// Lấy thông tin người dùng đang đăng nhập (nếu chưa đăng nhập sẽ trả về null/undefined)
 const nguoiDung = currentUser();
 const userId = currentUserId();
 
-// Phân quyền giao diện theo trạng thái đăng nhập:
-// - Chưa đăng nhập (!userId) -> ẩn form chia sẻ tài liệu
 document.getElementById("share-section").hidden = !userId;
-// - Đã đăng nhập -> ẩn dòng nhắc nhở đăng nhập ("none"), ngược lại hiện ra ("block")
 const logHint = document.getElementById("login-hint");
 if (userId) {
   logHint.style.display = "none";
@@ -31,16 +21,10 @@ if (userId) {
   logHint.style.display = "block";
 }
 
-// =========================================================================
-// 3. CÁC HÀM XỬ LÝ CHÍNH (FUNCTIONS)
-// =========================================================================
-
-// Hàm vẽ danh sách tài liệu ra giao diện HTML
 function hienThiDanhSach(danhSach) {
   let html = "";
 
   danhSach.forEach((taiLieu) => {
-    // Chỉ tạo nút "Lưu / Đã lưu" nếu người dùng đã đăng nhập
     let nutLuu = "";
     if (userId) {
       const daLuu = (taiLieu.savedBy || []).includes(userId);
@@ -50,7 +34,6 @@ function hienThiDanhSach(danhSach) {
       ${nhanNutLuu}</button>`;
     }
 
-    // Cộng dồn mã HTML của từng tài liệu vào biến html
     html += `<li class="item">
       <strong>${taiLieu.tenTaiLieu}</strong>
       <div>${taiLieu.moTaTaiLieu}</div>
@@ -59,12 +42,10 @@ function hienThiDanhSach(danhSach) {
     </li>`;
   });
 
-  // Đổ toàn bộ chuỗi HTML vào danh sách và cập nhật số lượng kết quả
   danhSachHienThi.innerHTML = html;
   phanTuSoKetQua.textContent = `Tìm thấy ${danhSach.length} kết quả `;
 }
 
-// Hàm xử lý khi người dùng bấm nút "Lưu" hoặc "Đã lưu"
 function luuHoacBoLuuTaiLieu(idTaiLieu) {
   if (!userId) return;
 
@@ -83,7 +64,6 @@ function luuHoacBoLuuTaiLieu(idTaiLieu) {
   locTaiLieu();
 }
 
-// Chỉ cho xem tài liệu công khai, của chính mình hoặc được bạn bè chia sẻ.
 function coTheXemTaiLieu(taiLieu) {
   if (userId && taiLieu.nguoiChiaSe === userId) return true;
   if (taiLieu.phamViChiaSe === "public") return true;
@@ -93,11 +73,9 @@ function coTheXemTaiLieu(taiLieu) {
   return !!nguoiChiaSe && (nguoiChiaSe.friends || []).includes(userId);
 }
 
-// Hàm lọc và sắp xếp tài liệu theo các điều kiện người dùng chọn
 function locTaiLieu() {
   const tuKhoa = oNhapTimKiem.value.toLowerCase();
 
-  // Lọc các tài liệu thỏa mãn đồng thời tất cả điều kiện
   const ketQua = danhSachTaiLieu.filter(
     (taiLieu) =>
       coTheXemTaiLieu(taiLieu) &&
@@ -111,7 +89,6 @@ function locTaiLieu() {
       (!chiHienThiDaChiaSe.checked || taiLieu.nguoiChiaSe === userId),
   );
 
-  // Sắp xếp danh sách đã lọc theo lựa chọn
   if (luaChonSapXep.value === "newest") {
     ketQua.sort((a, b) => new Date(b.ngayTao) - new Date(a.ngayTao));
   } else if (luaChonSapXep.value === "oldest") {
@@ -123,11 +100,6 @@ function locTaiLieu() {
   hienThiDanhSach(ketQua);
 }
 
-// =========================================================================
-// 4. LẮNG NGHE SỰ KIỆN TƯƠNG TÁC CỦA NGƯỜI DÙNG
-// =========================================================================
-
-// Gọi hàm lọc mỗi khi người dùng nhập từ khóa hoặc thay đổi bộ lọc/sắp xếp
 oNhapTimKiem.addEventListener("input", locTaiLieu);
 locLoaiTaiLieu.addEventListener("change", locTaiLieu);
 locPhamVi.addEventListener("change", locTaiLieu);
@@ -135,16 +107,14 @@ luaChonSapXep.addEventListener("change", locTaiLieu);
 chiHienThiDaLuu.addEventListener("change", locTaiLieu);
 chiHienThiDaChiaSe.addEventListener("change", locTaiLieu);
 
-// Xử lý sự kiện gửi form chia sẻ tài liệu mới
 formChiaSe.addEventListener("submit", function (suKien) {
-  suKien.preventDefault(); // Ngăn trang web bị tải lại khi bấm nút Submit
+  suKien.preventDefault();
 
   if (!userId || !nguoiDung) {
     alert("Vui lòng đăng nhập để chia sẻ tài liệu.");
     return;
   }
 
-  // Tạo đối tượng tài liệu mới từ dữ liệu người dùng nhập trên form
   const taiLieuMoi = {
     id: makeId("taiLieu"),
     tenTaiLieu: document.getElementById("tenTaiLieu").value.trim(),
@@ -158,7 +128,6 @@ formChiaSe.addEventListener("submit", function (suKien) {
     ngayTao: new Date().toISOString(),
   };
 
-  // Kiểm tra bắt buộc nhập tên, mô tả và link tài liệu
   if (
     taiLieuMoi.tenTaiLieu === "" ||
     taiLieuMoi.moTaTaiLieu === "" ||
@@ -168,7 +137,6 @@ formChiaSe.addEventListener("submit", function (suKien) {
     return;
   }
 
-  // Thêm vào mảng, lưu lại dữ liệu, xóa trắng form và vẽ lại danh sách
   danhSachTaiLieu.push(taiLieuMoi);
   saveDocuments(danhSachTaiLieu);
   formChiaSe.reset();
@@ -176,7 +144,4 @@ formChiaSe.addEventListener("submit", function (suKien) {
   alert("Chia sẻ tài liệu thành công!");
 });
 
-// =========================================================================
-// 5. KHỞI CHẠY BAN ĐẦU
-// =========================================================================
 locTaiLieu();
